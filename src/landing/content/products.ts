@@ -124,18 +124,18 @@ export const AI_CHAT_DEMO = {
 } as const;
 
 export const FEATURE_IMAGES = {
-  market: '/assets/products/market-fundamentals.png',
-  portfolio: '/assets/products/portfolio.jpg',
-  paperTrading: '/assets/products/paper-trading.png',
-  dashboard: '/assets/products/dashboard-home.png',
+  market: '/assets/products/market-fundamentals.webp',
+  portfolio: '/assets/products/portfolio.webp',
+  paperTrading: '/assets/products/paper-trading.webp',
+  dashboard: '/assets/products/dashboard-home.webp',
 } as const;
 
 export const PRODUCT_SHOTS = {
-  dashboard: '/assets/products/dashboard-home.png',
-  portfolio: '/assets/products/portfolio.jpg',
-  trade: '/assets/products/paper-trading.png',
-  market: '/assets/products/market-fundamentals.png',
-  marketWatchlist: '/assets/products/market-watchlist.jpg',
+  dashboard: '/assets/products/dashboard-home.webp',
+  portfolio: '/assets/products/portfolio.webp',
+  trade: '/assets/products/paper-trading.webp',
+  market: '/assets/products/market-fundamentals.webp',
+  marketWatchlist: '/assets/products/market-watchlist.webp',
 } as const;
 
 export const HANDSHAKE_VIDEO = {

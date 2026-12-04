@@ -2,7 +2,8 @@ import { motion } from 'motion/react';
 import { Target, Users, Lightbulb } from 'lucide-react';
 
 /** About block for the continuous home scroll (and /about route). */
-export default function AboutSection() {
+export default function AboutSection({ asPage = false }: { asPage?: boolean }) {
+  const TitleTag = asPage ? 'h1' : 'h2';
   return (
     <section id="about" className="scroll-mt-20 border-t border-white/5 bg-navy-950 text-white">
       <div className="relative overflow-hidden border-b border-white/5 px-4 pb-16 pt-24 sm:px-6 lg:px-8">
@@ -17,12 +18,16 @@ export default function AboutSection() {
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-electric-sky">
               Company
             </p>
-            <h2 className="mb-4 font-display text-4xl font-black tracking-tight lg:text-5xl">
+            <TitleTag className="mb-4 font-display text-4xl font-black tracking-tight lg:text-5xl">
               About ASRAX Technologies
-            </h2>
+            </TitleTag>
             <p className="text-base leading-relaxed text-slate-300">
               Building the next generation of Fintech applications. We empower businesses with
               secure, scalable, and innovative financial technology solutions.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-slate-300">
+              ASRAX builds AM Investment — a workspace for portfolio tracking, market insights, and
+              trade journaling for individual investors.
             </p>
           </motion.div>
         </div>

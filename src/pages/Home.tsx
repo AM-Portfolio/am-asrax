@@ -1,4 +1,5 @@
 import { Suspense, lazy } from 'react';
+import PageSeo from '../components/PageSeo';
 
 const LandingExperience = lazy(() => import('../landing/LandingExperience'));
 
@@ -12,8 +13,15 @@ function LandingFallback() {
 
 export default function Home() {
   return (
-    <Suspense fallback={<LandingFallback />}>
-      <LandingExperience />
-    </Suspense>
+    <>
+      <PageSeo
+        path="/"
+        title="ASRAX — Financial intelligence. Just ask."
+        description="ASRAX is a financial intelligence workspace — portfolio, market, trade journal, and AI chat in one calm place. Finance, understood. Just ask."
+      />
+      <Suspense fallback={<LandingFallback />}>
+        <LandingExperience />
+      </Suspense>
+    </>
   );
 }

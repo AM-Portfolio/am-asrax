@@ -1,0 +1,8 @@
+# ASRAX marketing site (asrax.in)
+# Ops: Cloudflare AI Crawl Control must NOT inject Content-Signal lines.
+# Origin robots.txt must be served as-is for PageSpeed SEO 100.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://asrax.in/sitemap.xml

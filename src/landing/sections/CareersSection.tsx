@@ -25,7 +25,8 @@ const perks = [
 ];
 
 /** Careers block for the continuous home scroll (and /careers route). */
-export default function CareersSection() {
+export default function CareersSection({ asPage = false }: { asPage?: boolean }) {
+  const TitleTag = asPage ? 'h1' : 'h2';
   return (
     <section id="careers" className="scroll-mt-20 border-t border-white/5 bg-navy-950 text-white">
       <div className="relative overflow-hidden border-b border-white/5 px-4 pb-16 pt-24 sm:px-6 lg:px-8">
@@ -39,12 +40,19 @@ export default function CareersSection() {
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-electric-sky">
               Careers
             </p>
-            <h2 className="mb-4 font-display text-4xl font-black tracking-tight lg:text-5xl">
+            <TitleTag className="mb-4 font-display text-4xl font-black tracking-tight lg:text-5xl">
               Build the Future of Finance
-            </h2>
+            </TitleTag>
             <p className="text-base leading-relaxed text-slate-300">
               We&apos;re looking for passionate builders, thinkers, and innovators to join our
               mission in revolutionizing Fintech with secure, scalable technology.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-slate-400">
+              Send your resume to{' '}
+              <a className="text-electric-sky underline" href="mailto:admin@asrax.in">
+                admin@asrax.in
+              </a>{' '}
+              when roles open.
             </p>
           </motion.div>
         </div>

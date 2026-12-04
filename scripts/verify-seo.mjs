@@ -1,0 +1,86 @@
+/**
+ * Local post-build checks for SEO 10/10 definition (code side).
+ * Ops remaining: Cloudflare robots injection off, deploy, GSC sitemap, live PSI.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist');
+let failed = 0;
+
+function ok(msg) {
+  console.log(`OK  ${msg}`);
+}
+function bad(msg) {
+  console.error(`FAIL ${msg}`);
+  failed += 1;
+}
+
+function mustExist(rel) {
+  const p = path.join(dist, rel);
+  if (fs.existsSync(p)) ok(rel);
+  else bad(`missing ${rel}`);
+  return p;
+}
+
+function mustContain(rel, needles) {
+  const p = mustExist(rel);
+  if (!fs.existsSync(p)) return;
+  const html = fs.readFileSync(p, 'utf8');
+  for (const n of needles) {
+    if (html.includes(n)) ok(`${rel} contains ${JSON.stringify(n)}`);
+    else bad(`${rel} missing ${JSON.stringify(n)}`);
+  }
+}
+
+mustExist('robots.txt');
+mustExist('sitemap.xml');
+mustExist('llms.txt');
+mustExist('fonts/plus-jakarta-sans-latin-400-normal.woff2');
+
+const robots = fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8');
+if (/^Content-Signal:/m.test(robots)) bad('robots.txt has Content-Signal directive');
+else ok('robots.txt has no Content-Signal directive');
+if (robots.includes('Sitemap: https://asrax.in/sitemap.xml')) ok('robots Sitemap line');
+else bad('robots Sitemap line');
+if (/Disallow:\s*\//.test(robots) && !robots.includes('User-agent: *\nAllow: /')) {
+  // Allow-all policy: no Disallow blocks expected
+}
+if (/^User-agent: GPTBot/m.test(robots)) bad('robots still blocks GPTBot (want Allow-all)');
+else ok('robots allows AI crawlers (no GPTBot block)');
+
+const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
+if (sitemap.includes('<lastmod>2026-12-04</lastmod>')) ok('sitemap lastmod today');
+else bad('sitemap lastmod not 2026-12-04');
+if (sitemap.includes('am.asrax.in')) bad('sitemap must not list private app host');
+else ok('sitemap excludes am.asrax.in');
+
+mustContain('about/index.html', [
+  '<h1>About ASRAX Technologies</h1>',
+  'canonical" href="https://asrax.in/about"',
+  'id="seo-static"',
+]);
+mustContain('features/index.html', ['<h1>See everything as you scroll</h1>', 'id="seo-static"']);
+mustContain('am-investment/index.html', ['<h1>AM Investment</h1>', 'id="seo-static"']);
+mustContain('index.html', [
+  'sameAs',
+  'asrax-technologies-private-limited',
+  'og:image:width',
+  '1920',
+]);
+
+const llms = fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8');
+if (llms.startsWith('# ASRAX') && llms.includes('[Features]')) ok('llms.txt structure');
+else bad('llms.txt structure');
+
+if (failed) {
+  console.error(`\n${failed} check(s) failed`);
+  process.exit(1);
+}
+console.log('\nAll local SEO verify checks passed.');
+console.log('Ops still required after deploy:');
+console.log('  1) Cloudflare: disable AI Crawl Control Content-Signal injection for asrax.in');
+console.log('  2) Re-run PageSpeed mobile — expect SEO 100, Perf >= 90');
+console.log('  3) GSC: submit https://asrax.in/sitemap.xml');
+console.log('  4) Optional: Claude Code /seo audit https://asrax.in');

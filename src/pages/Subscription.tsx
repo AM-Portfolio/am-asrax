@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Check } from 'lucide-react';
+import PageSeo from '../components/PageSeo';
 
 export default function Subscription() {
   const [isAnnual, setIsAnnual] = useState(true);
@@ -133,6 +134,11 @@ export default function Subscription() {
     <div className={`min-h-[calc(100vh-4rem)] flex items-center py-6 relative overflow-hidden transition-colors duration-300 ${
       isDark ? 'bg-slate-950 text-white' : 'bg-gradient-to-br from-slate-50 via-slate-100/50 to-slate-50 text-slate-900'
     }`}>
+      <PageSeo
+        path="/subscription"
+        title="ASRAX Subscription plans"
+        description="Compare ASRAX Free and Pro plans for portfolio tracking, market data, trade journal, and AI document tools."
+      />
       {/* Animated glowing orbs in the background */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <motion.div
@@ -166,7 +172,20 @@ export default function Subscription() {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full flex flex-col justify-center relative z-10">
-        
+        <header className="mb-6 text-center">
+          <h1 className={`font-display text-3xl font-black tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            ASRAX subscription plans
+          </h1>
+          <p className={`mx-auto mt-3 max-w-2xl text-sm leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            Compare Free and Pro for portfolio tracking, market data, trade journal, and AI document tools.
+            Continue in the app at{' '}
+            <a className="text-electric-sky underline" href="https://am.asrax.in">
+              am.asrax.in
+            </a>
+            .
+          </p>
+        </header>
+
         {/* Toggle switch */}
         <div className="flex justify-center mb-8">
           <div className={`relative flex items-center p-0.5 rounded-full backdrop-blur-md border ${
