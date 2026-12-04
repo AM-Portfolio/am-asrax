@@ -6,8 +6,11 @@ on:
     paths:
       - "src/**"
       - "public/**"
+      - "scripts/**"
       - "package.json"
+      - "package-lock.json"
       - "vite.config.ts"
+      - "index.html"
       - "helm/**"
       - "Dockerfile"
       - "nginx.conf"
@@ -18,9 +21,15 @@ on:
     paths:
       - "src/**"
       - "public/**"
+      - "scripts/**"
       - "package.json"
+      - "package-lock.json"
       - "vite.config.ts"
+      - "index.html"
       - "helm/**"
+      - "Dockerfile"
+      - "nginx.conf"
+      - ".github/workflows/**"
 
   workflow_dispatch:
 
@@ -41,5 +50,8 @@ jobs:
       build_context: "."
       dev_namespace: "am-apps-dev"
       prod_namespace: "am-apps-prod"
-      deploy_prod: true
+      # Contabo Environment Approve matrix (dev/preprod/prod/dr on main).
+      # deploy_prod is a no-op in central-build-publish; prod rolls here on Approve.
+      contabo_approve: true
+      contabo_wait_preprod: false
     secrets: inherit
