@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { Twitter, Linkedin } from 'lucide-react';
+import { Linkedin } from 'lucide-react';
 
-const LINKEDIN_URL =
+export const LINKEDIN_URL =
   'https://www.linkedin.com/company/asrax-technologies-private-limited/';
 
 export default function Footer() {
@@ -12,7 +12,7 @@ export default function Footer() {
           <div className="col-span-1 md:col-span-2">
             <Link to="/" className="group mb-4 flex items-center gap-2.5">
               <img
-                src="/brand-a.png"
+                src="/brand-a.webp"
                 alt="ASRAX Logo"
                 className="h-10 w-10 rounded-[10px] object-cover opacity-95 shadow-[0_0_20px_rgba(56,189,248,0.2)] transition-opacity group-hover:opacity-100"
                 width={40}
@@ -28,15 +28,6 @@ export default function Footer() {
               secure, scalable, and innovative financial technology solutions.
             </p>
             <div className="mt-6 flex space-x-4">
-              <a
-                href="https://twitter.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="ASRAX on X (Twitter)"
-                className="rounded-full border border-slate-800/80 bg-slate-900/40 p-2 text-slate-500 transition-all hover:border-slate-700 hover:bg-slate-800/60 hover:text-electric-sky"
-              >
-                <Twitter size={18} />
-              </a>
               <a
                 href={LINKEDIN_URL}
                 target="_blank"

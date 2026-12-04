@@ -1,4 +1,5 @@
 import { ArrowRight, BarChart3, BriefcaseBusiness, LineChart } from 'lucide-react';
+import PageSeo from '../components/PageSeo';
 
 const capabilities = [
   {
@@ -21,6 +22,11 @@ const capabilities = [
 export default function AmInvestment() {
   return (
     <article className="mx-auto w-full max-w-5xl px-6 pb-20 pt-28 sm:px-10">
+      <PageSeo
+        path="/am-investment"
+        title="AM Investment by ASRAX — Portfolio & market workspace"
+        description="AM Investment is ASRAX's financial intelligence platform for portfolio tracking, market insights, and trade journaling — open the app at am.asrax.in."
+      />
       <header className="max-w-3xl">
         <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-electric-sky">
           ASRAX financial tools

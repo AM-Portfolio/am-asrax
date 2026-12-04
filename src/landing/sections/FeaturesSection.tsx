@@ -97,7 +97,8 @@ function FeatureRow({ feature, index }: { feature: FeatureItem; index: number })
 }
 
 /** Features block for the continuous home scroll (and /features route). */
-export default function FeaturesSection() {
+export default function FeaturesSection({ asPage = false }: { asPage?: boolean }) {
+  const TitleTag = asPage ? 'h1' : 'h2';
   return (
     <section id="features" className="scroll-mt-20 border-t border-white/5 bg-navy-950 text-white">
       <div className="relative overflow-hidden px-4 pb-16 pt-24 sm:px-6 lg:px-8">
@@ -110,11 +111,15 @@ export default function FeaturesSection() {
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-electric-sky">
               Product
             </p>
-            <h2 className="font-display text-4xl font-black tracking-tight sm:text-5xl">
+            <TitleTag className="font-display text-4xl font-black tracking-tight sm:text-5xl">
               See everything as you scroll
-            </h2>
+            </TitleTag>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-300">
               Portfolio, market, paper trading, and AI chat — one financial intelligence workspace.
+            </p>
+            <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-slate-400">
+              Track indices and research frames, understand holdings and allocation, practice with
+              paper trading, and review today&apos;s movers on one dashboard.
             </p>
           </motion.div>
         </div>

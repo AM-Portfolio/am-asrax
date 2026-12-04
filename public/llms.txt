@@ -1,0 +1,25 @@
+# ASRAX
+
+> ASRAX is a financial intelligence workspace — portfolio tracking, market insights, trade journaling, and AI chat in one calm place. Tagline: Finance, understood. Just ask.
+
+ASRAX Technologies builds AM Investment (`https://am.asrax.in`), a login-required product for individual investors. This site (`https://asrax.in`) is the public marketing and legal home. Private app screens after login are not intended for search indexing.
+
+## Product
+
+- [Home](https://asrax.in/): Brand story — connect with intelligence around your money
+- [Features](https://asrax.in/features): Portfolio analytics, market insights, paper trading, dashboard overview
+- [AM Investment](https://asrax.in/am-investment): Product summary and link to the authenticated app
+- [Subscription](https://asrax.in/subscription): Free and Pro plan comparison
+- [About](https://asrax.in/about): Company mission, vision, and leadership
+- [Careers](https://asrax.in/careers): Open roles and how to apply
+
+## Legal
+
+- [Privacy Policy](https://asrax.in/privacy-policy.html)
+- [Terms of Service](https://asrax.in/terms-of-service.html)
+
+## Contact
+
+- Email: admin@asrax.in
+- LinkedIn: https://www.linkedin.com/company/asrax-technologies-private-limited/
+- App (authenticated): https://am.asrax.in
