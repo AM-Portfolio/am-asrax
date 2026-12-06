@@ -47,6 +47,7 @@ const ROUTES = [
       'ASRAX brings you and AI together around your money — clear, calm, and always on your side.',
       'Portfolio tracking, market insights, trade journaling, and AI chat in one financial intelligence workspace.',
       'Open AM Investment at https://am.asrax.in after you create an account.',
+      'AM Investment is also available on Google Play for Android and on the App Store for iPhone.',
     ],
     faqs: HOME_FAQS,
   },
@@ -112,7 +113,7 @@ const ROUTES = [
     paragraphs: [
       'AM Investment is a financial intelligence platform by ASRAX for tracking investment portfolios, exploring market information, and reviewing trade activity.',
       'It brings portfolio tracking, market insights, and trade journaling together in a single workspace for individual investors.',
-      'Open AM Investment at https://am.asrax.in.',
+      'Open AM Investment at https://am.asrax.in. It is also available on Google Play for Android and on the App Store for iPhone.',
     ],
   },
 ];
@@ -212,6 +213,8 @@ function seoBlock({ h1, paragraphs, path, faqs }) {
         <li><a href="/subscription">Subscription</a></li>
         <li><a href="/am-investment">AM Investment</a></li>
 ${INTENT_LINKS}
+        <li><a href="https://play.google.com/store/apps/details?id=com.asrax.aminvestment" rel="noopener">AM Investment on Google Play (Android)</a></li>
+        <li><a href="https://apps.apple.com/in/app/am-portfolio/id6814531859" rel="noopener">AM Investment on the App Store (iPhone)</a></li>
         <li><a href="/privacy-policy.html">Privacy Policy</a></li>
         <li><a href="/terms-of-service.html">Terms of Service</a></li>
       </ul>

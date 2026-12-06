@@ -16,6 +16,7 @@ import AboutSection from './sections/AboutSection';
 import FeaturesSection from './sections/FeaturesSection';
 import CareersSection from './sections/CareersSection';
 import FaqSection from './sections/FaqSection';
+import AppDownloadSection from './sections/AppDownloadSection';
 import Footer from '../components/Footer';
 
 function contentFor(id: ProductSceneId) {
@@ -154,6 +155,7 @@ function Continuations() {
       <AboutSection />
       <FeaturesSection />
       <CareersSection />
+      <AppDownloadSection />
       <FaqSection />
       <Footer />
     </>

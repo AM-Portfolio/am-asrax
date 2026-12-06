@@ -17,6 +17,11 @@ export const HOME_FAQS: FaqItem[] = [
       'AM Investment is the ASRAX product for individual investors. You sign in at am.asrax.in to track portfolios, explore market information, review trade activity, and ask questions in plain language.',
   },
   {
+    question: 'Is there a mobile app?',
+    answer:
+      'Yes. AM Investment is available on Google Play for Android and on the App Store for iPhone. You can also use it on the web at am.asrax.in.',
+  },
+  {
     question: 'Do I need an account to use it?',
     answer:
       'Market information such as dashboards and analysis is guest-browsable, while personal workspaces such as your portfolio, trade journal, and AI assistant require you to sign in.',

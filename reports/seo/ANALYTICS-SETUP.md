@@ -14,7 +14,7 @@ Record the final choice here: `GA4 — property: ______  Measurement ID: G-_____
 3. GA4 Admin → Data Streams → Configure tag settings → **Configure your domains**: add `asrax.in` and `am.asrax.in`.
 4. Update the Privacy Policy (below) **before** deploying with an ID set.
 5. Deploy, accept the banner on the live site, confirm events in GA4 DebugView/Realtime.
-6. Mark conversions in GA4: `cta_click`, `app_link_click`, `download_click`.
+6. Mark conversions in GA4: `cta_click`, `app_link_click`, `download_click`, `store_click`.
 
 ## Events sent (public site)
 | Event | Fields | Fired when |
@@ -25,6 +25,7 @@ Record the final choice here: `GA4 — property: ______  Measurement ID: G-_____
 | `app_link_click` | `feature`, `location`, `access` | capability page "Open AM Investment" |
 | `pricing_view` | — | /subscription viewed |
 | `download_click` | `has_ref` (true/false only) | /download opened (referral code is never sent) |
+| `store_click` | `store` (app_store / google_play), `location` | a Google Play or App Store badge is clicked |
 | `related_intent_click` | `from`, `to` | related capability link clicked |
 
 Anything else — unknown events or fields, query strings, referral codes, anything containing `@` — is dropped in code.

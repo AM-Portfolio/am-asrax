@@ -22,6 +22,11 @@ ASRAX Technologies builds AM Investment (`https://am.asrax.in`), a login-require
 - [About](https://asrax.in/about): Company mission, vision, and leadership
 - [Careers](https://asrax.in/careers): Open roles and how to apply
 
+## Mobile apps
+
+- [AM Investment on Google Play](https://play.google.com/store/apps/details?id=com.asrax.aminvestment): Android app
+- [AM Investment on the App Store](https://apps.apple.com/in/app/am-portfolio/id6814531859): iPhone app (listed in the store as "AM Portfolio")
+
 ## Legal
 
 - [Privacy Policy](https://asrax.in/privacy-policy.html)

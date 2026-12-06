@@ -34,6 +34,7 @@ const EVENT_SCHEMA: Record<string, readonly string[]> = {
   pricing_view: [],
   download_click: ['has_ref'],
   related_intent_click: ['from', 'to'],
+  store_click: ['store', 'location'],
 };
 
 const MAX_VALUE_LENGTH = 100;

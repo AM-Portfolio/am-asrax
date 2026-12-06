@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Linkedin } from 'lucide-react';
+import StoreBadges from './StoreBadges';
 import { ANALYTICS_ENABLED } from '../lib/analytics';
 import { OPEN_CONSENT_EVENT } from './ConsentBanner';
 
@@ -29,6 +30,7 @@ export default function Footer() {
               Building the next generation of Fintech applications. We empower businesses with
               secure, scalable, and innovative financial technology solutions.
             </p>
+            <StoreBadges location="footer" className="mt-6" />
             <div className="mt-6 flex space-x-4">
               <a
                 href={LINKEDIN_URL}

@@ -1,3 +1,4 @@
+import StoreBadges from '../components/StoreBadges';
 import { track } from '../lib/analytics';
 import { ArrowRight, BarChart3, BriefcaseBusiness, LineChart } from 'lucide-react';
 import PageSeo from '../components/PageSeo';
@@ -47,6 +48,7 @@ export default function AmInvestment() {
         >
           Open AM Investment <ArrowRight size={18} />
         </a>
+        <StoreBadges location="am_investment" className="mt-6" />
       </header>
 
       <section aria-labelledby="capabilities-title" className="mt-16">

@@ -91,6 +91,8 @@ mustContain('index.html', [
   '"@type":"FAQPage"',
   'sameAs',
   'asrax-technologies-private-limited',
+  'play.google.com/store/apps/details?id=com.asrax.aminvestment',
+  'apps.apple.com/in/app/am-portfolio/id6814531859',
   'og:image:width',
   '1920',
 ]);
@@ -98,6 +100,8 @@ mustContain('index.html', [
 const llms = fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8');
 if (llms.startsWith('# ASRAX') && llms.includes('[Features]')) ok('llms.txt structure');
 else bad('llms.txt structure');
+if (llms.includes('play.google.com/store/apps/details?id=com.asrax.aminvestment') && llms.includes('apps.apple.com/in/app/am-portfolio/id6814531859')) ok('llms.txt store links');
+else bad('llms.txt store links');
 for (const slug of p0Paths) {
   if (llms.includes(`https://asrax.in/${slug}`)) ok(`llms.txt includes /${slug}`);
   else bad(`llms.txt missing /${slug}`);
