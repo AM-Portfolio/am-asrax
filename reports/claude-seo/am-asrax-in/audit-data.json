@@ -1,0 +1,232 @@
+{
+  "meta": {
+    "audit_id": "am-asrax-in-20261205",
+    "domain": "am.asrax.in",
+    "url": "https://am.asrax.in",
+    "audit_date": "2026-12-05",
+    "auditor": "Claude SEO (claude-seo v2.7.1) + Claude Code",
+    "business_type": "Authenticated SaaS Application",
+    "industry": "FinTech / Financial Intelligence Platform",
+    "authentication_note": "am.asrax.in is a login-required Flutter/Dart web application. This audit covers only the publicly observable, unauthenticated surface. No login was attempted. No authenticated routes, portfolio data, trade data, AI conversations, or account information was accessed or audited."
+  },
+  "summary": {
+    "health_score": 12,
+    "health_grade": "F",
+    "critical_count": 3,
+    "high_count": 5,
+    "medium_count": 3,
+    "low_count": 2,
+    "note": "Score reflects indexing safety risk, not marketing SEO. For a login-gated app the goal is PREVENTION of indexing, not optimization for ranking. The score is low because the app is currently unprotected from crawler indexing.",
+    "top_risk": "No robots.txt — authenticated routes including /app/portfolio, /app/trade, /app/ai-chat are open to crawling",
+    "quick_wins": [
+      "Add robots.txt with Disallow: / to prevent all crawling",
+      "Add X-Robots-Tag: noindex header",
+      "Add <meta name='robots' content='noindex, nofollow'> to the Flutter app index.html"
+    ]
+  },
+  "technical": {
+    "score": 10,
+    "https": true,
+    "tls_valid": true,
+    "tls_days_remaining": 43,
+    "tls_issuer": "Let's Encrypt (YE2)",
+    "hsts": false,
+    "csp": false,
+    "x_content_type_options": false,
+    "x_frame_options": false,
+    "referrer_policy": false,
+    "cache_control": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0",
+    "app_framework": "Flutter/Dart Web",
+    "entrypoint": "main.dart.js + canvaskit.wasm",
+    "base_href": "/"
+  },
+  "crawlability": {
+    "robots_txt_serves_valid": false,
+    "robots_txt_behavior": "Returns the Flutter SPA shell HTML (200 text/html) instead of a valid robots.txt. No crawl directives are served.",
+    "sitemap_serves_valid": false,
+    "sitemap_behavior": "Returns the Flutter SPA shell HTML. No sitemap.",
+    "llms_txt_serves_valid": false,
+    "llms_txt_behavior": "Returns the Flutter SPA shell HTML. No llms.txt.",
+    "meta_robots_noindex": false,
+    "x_robots_tag": null,
+    "soft_404_all_paths": true,
+    "note": "Every path on am.asrax.in returns 200 with the same Flutter SPA shell. Authenticated routes such as /app/portfolio, /app/trade, /app/ai-chat are indistinguishable from the public home page at the HTTP layer."
+  },
+  "metadata": {
+    "title": "AM Investment Platform",
+    "description": "AM Investment Platform",
+    "canonical": null,
+    "og_tags": false,
+    "twitter_card": false,
+    "note": "Title and description are generic and identical for all routes. No canonical URL is set."
+  },
+  "indexing_risk": {
+    "risk_level": "HIGH",
+    "explanation": "Without a robots.txt or meta noindex, Googlebot and other crawlers may index /login, /app, /app/portfolio, /app/trade, /app/ai-chat and other authenticated routes. The Flutter app shows a loading screen to crawlers that don't execute Dart/WASM, so actual private data is unlikely to be in the index. However, the URLs themselves would be indexed, potentially revealing the app's route structure.",
+    "am_asrax_in_in_public_sitemap": false,
+    "public_sitemap_clean": true
+  },
+  "findings": [
+    {
+      "id": "AM-F01",
+      "severity": "P0",
+      "category": "crawlability",
+      "title": "No robots.txt — authenticated app routes open to crawling",
+      "url": "https://am.asrax.in/robots.txt",
+      "observed": true,
+      "detail": "/robots.txt returns the Flutter SPA shell (200 text/html) not a robots.txt file. Without crawl directives, Googlebot will attempt to crawl and index /login, /app/portfolio, /app/trade, /app/ai-chat and all other app routes.",
+      "evidence": "curl -sI https://am.asrax.in/robots.txt → 200 text/html. Response body is the Flutter HTML shell, not robots directives.",
+      "fix": "Add a robots.txt file to the Flutter web app's /web/ directory (or the equivalent public static directory) containing: User-agent: * Disallow: /",
+      "file": "am-modern-ui Flutter web public directory",
+      "verify": "curl -s https://am.asrax.in/robots.txt must return Content-Type: text/plain and contain 'Disallow: /'"
+    },
+    {
+      "id": "AM-F02",
+      "severity": "P0",
+      "category": "crawlability",
+      "title": "No meta robots noindex on the app HTML",
+      "url": "https://am.asrax.in/",
+      "observed": true,
+      "detail": "The Flutter app index.html has no <meta name='robots' content='noindex, nofollow'> tag. Even if robots.txt is added, the meta noindex is a defense-in-depth measure recommended for login-gated apps.",
+      "evidence": "curl -s https://am.asrax.in/ | grep -i robots → no match in meta tags",
+      "fix": "Add <meta name='robots' content='noindex, nofollow'> to the <head> in the Flutter app's index.html",
+      "file": "am-modern-ui Flutter web/index.html",
+      "verify": "curl -s https://am.asrax.in/ | grep -i 'noindex' must return a match"
+    },
+    {
+      "id": "AM-F03",
+      "severity": "P0",
+      "category": "crawlability",
+      "title": "No X-Robots-Tag: noindex HTTP header",
+      "url": "https://am.asrax.in",
+      "observed": true,
+      "detail": "No X-Robots-Tag header is set in HTTP responses. This header is a server-level noindex directive that works even for non-HTML requests. Combined with robots.txt and meta noindex, this provides three layers of indexing prevention.",
+      "evidence": "curl -sI https://am.asrax.in/ — no X-Robots-Tag header present",
+      "fix": "Add X-Robots-Tag: noindex, nofollow to Nginx responses for am.asrax.in. If Cloudflare is in front, use Transform Rules to add the header.",
+      "file": "am-modern-ui nginx config or Cloudflare Transform Rules",
+      "verify": "curl -sI https://am.asrax.in | grep -i x-robots-tag must return noindex"
+    },
+    {
+      "id": "AM-F04",
+      "severity": "P1",
+      "category": "metadata",
+      "title": "Generic title and description — identical for all routes",
+      "url": "https://am.asrax.in",
+      "observed": true,
+      "detail": "Title: 'AM Investment Platform'. Description: 'AM Investment Platform'. All routes return identical metadata. If any page is indexed, search results would show this generic text.",
+      "evidence": "curl -s https://am.asrax.in/ | grep title → <title>AM Investment Platform</title>",
+      "fix": "While adding noindex is the priority, also update the Flutter app to set a descriptive title. If the app is indexed by mistake, better metadata reduces user confusion. Title: 'AM Investment — Sign in to your financial workspace | ASRAX'",
+      "file": "am-modern-ui Flutter web/index.html",
+      "verify": "curl -s https://am.asrax.in | grep title must show improved title text"
+    },
+    {
+      "id": "AM-F05",
+      "severity": "P1",
+      "category": "metadata",
+      "title": "No canonical URL set on Flutter app",
+      "url": "https://am.asrax.in",
+      "observed": true,
+      "detail": "No <link rel='canonical'> in the Flutter app HTML. If any routes are indexed, there is no canonical pointing back to the sign-in page. The lack of canonical combined with no noindex means every URL could be treated as an independent page by crawlers.",
+      "evidence": "curl -s https://am.asrax.in | grep canonical → no match",
+      "fix": "Add <link rel='canonical' href='https://am.asrax.in/'> to the Flutter index.html. This signals that all app routes should consolidate to the app home.",
+      "file": "am-modern-ui Flutter web/index.html",
+      "verify": "curl -s https://am.asrax.in | grep canonical must return href='https://am.asrax.in/'"
+    },
+    {
+      "id": "AM-F06",
+      "severity": "P1",
+      "category": "technical",
+      "title": "Missing security headers (HSTS, CSP, X-Content-Type-Options)",
+      "url": "https://am.asrax.in",
+      "observed": true,
+      "detail": "No Strict-Transport-Security, no Content-Security-Policy, no X-Content-Type-Options, no X-Frame-Options, no Referrer-Policy. For an authenticated financial application these are especially important.",
+      "evidence": "transport_check.py: hsts.present=false, csp.present=false, x_content_type_options.present=false",
+      "fix": "Add security headers to the am.asrax.in nginx config or Cloudflare Transform Rules. At minimum: Strict-Transport-Security, X-Content-Type-Options: nosniff, X-Frame-Options: DENY",
+      "file": "am-modern-ui nginx config or Cloudflare Transform Rules",
+      "verify": "curl -sI https://am.asrax.in | grep -i strict → Strict-Transport-Security header present"
+    },
+    {
+      "id": "AM-F07",
+      "severity": "P1",
+      "category": "technical",
+      "title": "Cache-Control: no-store on all responses may prevent valid asset caching",
+      "url": "https://am.asrax.in",
+      "observed": true,
+      "detail": "The app serves Cache-Control: no-store, no-cache, must-revalidate on every response including main.dart.js (the Flutter bundle) and other large static assets. This forces a full re-download on every visit, significantly increasing load time for returning users.",
+      "evidence": "curl -sI https://am.asrax.in/ → Cache-Control: no-store, no-cache, must-revalidate. cf-cache-status: BYPASS",
+      "fix": "Configure per-path cache policies: static hashed assets (main.dart.js, canvaskit.wasm, assets/) → long cache (1y immutable). Dynamic app routes (HTML shell, manifest) → no-cache with revalidation.",
+      "file": "am-modern-ui nginx config",
+      "verify": "curl -sI https://am.asrax.in/main.dart.js → Cache-Control must include immutable or max-age > 86400"
+    },
+    {
+      "id": "AM-F08",
+      "severity": "P1",
+      "category": "technical",
+      "title": "TLS certificate expires in 43 days (shared with asrax.in)",
+      "url": "https://am.asrax.in",
+      "observed": true,
+      "detail": "Same Let's Encrypt cert (*.asrax.in) expires 2027-01-17. Same fix as asrax.in F08.",
+      "evidence": "transport_check.py days_until_expiry=43",
+      "fix": "Confirm certbot/acme auto-renewal is active. Run certbot renew --dry-run.",
+      "file": "VPS/Kubernetes certbot configuration",
+      "verify": "days_until_expiry > 60 after renewal"
+    },
+    {
+      "id": "AM-F09",
+      "severity": "P2",
+      "category": "metadata",
+      "title": "No Open Graph or Twitter Card tags",
+      "url": "https://am.asrax.in",
+      "observed": true,
+      "detail": "Flutter app HTML has no og:* or twitter:card meta tags. If a user shares the app URL in a social post, no card preview is generated.",
+      "evidence": "curl -s https://am.asrax.in | grep og: → no match",
+      "fix": "Add minimal OG tags to Flutter web/index.html: og:title, og:description, og:image (the app icon or branding image), og:url=https://am.asrax.in",
+      "file": "am-modern-ui Flutter web/index.html",
+      "verify": "curl -s https://am.asrax.in | grep og:title must return a match"
+    },
+    {
+      "id": "AM-F10",
+      "severity": "P2",
+      "category": "crawlability",
+      "title": "No llms.txt — AI crawlers have no guidance on what to access",
+      "url": "https://am.asrax.in/llms.txt",
+      "observed": true,
+      "detail": "llms.txt returns the Flutter SPA shell. AI crawlers reading llms.txt (like those from Anthropic, OpenAI) find no guidance. At minimum, an llms.txt should state that this is a login-required app and not intended for public indexing.",
+      "evidence": "curl -s https://am.asrax.in/llms.txt returns Flutter HTML shell",
+      "fix": "Add a minimal llms.txt: '# AM Investment (am.asrax.in) / This is a login-required authenticated application. / Public marketing information is at https://asrax.in'",
+      "file": "am-modern-ui Flutter web/llms.txt",
+      "verify": "curl -s https://am.asrax.in/llms.txt returns Content-Type: text/plain and starts with '# AM Investment'"
+    },
+    {
+      "id": "AM-F11",
+      "severity": "P2",
+      "category": "technical",
+      "title": "www.am.asrax.in not covered by TLS certificate",
+      "url": "https://www.am.asrax.in",
+      "observed": true,
+      "detail": "The wildcard cert *.asrax.in covers am.asrax.in but not www.am.asrax.in. This is a low-risk issue since users never visit www.am.asrax.in, but worth noting for completeness.",
+      "evidence": "transport_check.py: covers_sibling=false for sibling_host=www.am.asrax.in",
+      "fix": "No action required unless www.am.asrax.in needs to be accessible. If desired, add a Cloudflare redirect rule.",
+      "file": "N/A",
+      "verify": "N/A"
+    }
+  ],
+  "public_vs_private_summary": {
+    "public_surface_audited": [
+      "https://am.asrax.in/ (loading screen, pre-auth)",
+      "https://am.asrax.in/login (loading screen)",
+      "https://am.asrax.in/app (loading screen)"
+    ],
+    "private_not_audited": [
+      "Portfolio holdings and allocation views",
+      "Trade journal and calendar",
+      "AI Chat workspace",
+      "Paper trading workspace",
+      "Market dashboard (some guest-browsable in app)",
+      "Document intelligence import",
+      "Subscription management",
+      "Account settings"
+    ],
+    "accidental_indexing_risk": "HIGH — no robots.txt or noindex currently prevents crawling of authenticated routes"
+  }
+}
