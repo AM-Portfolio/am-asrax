@@ -2,11 +2,14 @@ import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { Plus } from 'lucide-react';
-import { HOME_FAQS } from '../content/faq';
+import { HOME_FAQS, type FaqItem } from '../content/faq';
 import { YMYL_DISCLAIMER } from '../content/intentPages';
 
 /** Frequently asked questions for the home page, with matching FAQPage JSON-LD. */
-export default function FaqSection() {
+export default function FaqSection({
+  faqs = HOME_FAQS,
+  intro = 'Quick answers about ASRAX and AM Investment.',
+}: { faqs?: FaqItem[]; intro?: string } = {}) {
   const { hash } = useLocation();
 
   // Deep link /#faq: wait for the pinned landing layout to settle, then scroll.
@@ -19,7 +22,7 @@ export default function FaqSection() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: HOME_FAQS.map((f) => ({
+    mainEntity: faqs.map((f) => ({
       '@type': 'Question',
       name: f.question,
       acceptedAnswer: { '@type': 'Answer', text: f.answer },
@@ -36,10 +39,10 @@ export default function FaqSection() {
         <h2 id="faq-heading" className="font-display text-3xl font-bold sm:text-4xl">
           Frequently asked questions
         </h2>
-        <p className="mt-3 max-w-2xl text-slate-300">Quick answers about ASRAX and AM Investment.</p>
+        <p className="mt-3 max-w-2xl text-slate-300">{intro}</p>
 
         <div className="mt-10 space-y-3">
-          {HOME_FAQS.map((faq) => (
+          {faqs.map((faq) => (
             <details
               key={faq.question}
               className="group rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition open:border-electric-sky/40"

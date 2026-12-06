@@ -87,7 +87,7 @@ mustContain('about/index.html', [
   'canonical" href="https://asrax.in/about"',
   'id="seo-static"',
 ]);
-mustContain('features/index.html', ['<h1>See everything as you scroll</h1>', 'id="seo-static"']);
+mustContain('features/index.html', ['<h1>What you can do in AM Investment</h1>', 'id="smart-baskets"', 'id="seo-static"']);
 mustContain('am-investment/index.html', ['<h1>AM Investment</h1>', 'id="seo-static"']);
 mustContain('index.html', [
   'id="seo-faq-jsonld"',

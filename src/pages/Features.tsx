@@ -1,8 +1,22 @@
-import FeaturesSection from '../landing/sections/FeaturesSection';
 import Footer from '../components/Footer';
 import PageSeo from '../components/PageSeo';
-import { Link } from 'react-router-dom';
-import { P0_INTENTS } from '../landing/content/intentPages';
+import { Helmet } from 'react-helmet-async';
+import SubpageFaqs from '../components/SubpageFaqs';
+import FeatureShowcase from '../components/FeatureShowcase';
+import { SHOWCASE_FEATURES } from '../landing/content/featureShowcase';
+import { APP_URL } from '../landing/content/products';
+
+const ITEM_LIST = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'AM Investment features',
+  itemListElement: SHOWCASE_FEATURES.map((f, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: f.name,
+    url: `https://asrax.in/features#${f.id}`,
+  })),
+}).replaceAll('<', '\\u003c');
 
 export default function Features() {
   return (
@@ -12,18 +26,31 @@ export default function Features() {
         title="ASRAX Features — Portfolio, market, journal, AI"
         description="Explore ASRAX features: portfolio tracking, market insights, paper trading, dashboard overview, and AI-assisted financial clarity."
       />
-      <FeaturesSection asPage />
-      <section className="mx-auto max-w-7xl px-6 pb-20 sm:px-10" aria-labelledby="capability-pages">
-        <div className="border-t border-white/10 pt-16">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-electric-sky">Explore by intent</p>
-          <h2 id="capability-pages" className="mt-3 text-3xl font-bold text-white sm:text-5xl">Tools for the way you invest</h2>
-          <p className="mt-4 max-w-2xl leading-7 text-slate-300">Learn what each AM Investment capability does, how access works, and where to find it in the workspace.</p>
-          <p className="mt-4"><Link to="/portfolio-tracker-app-guide" className="text-electric-sky underline">Choosing a portfolio tracker app? Read the checklist →</Link></p>
-          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {P0_INTENTS.map((page) => <Link key={page.path} to={page.path} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition hover:-translate-y-1 hover:border-electric-sky/50"><p className="text-xs font-semibold uppercase tracking-wider text-electric-sky">P0 capability</p><h2 className="mt-3 text-xl font-semibold text-white">{page.h1}</h2><p className="mt-3 text-sm leading-6 text-slate-400">{page.description}</p></Link>)}
-          </div>
-        </div>
-      </section>
+      <Helmet>
+        <script type="application/ld+json">{ITEM_LIST}</script>
+      </Helmet>
+
+      <header className="mx-auto max-w-7xl px-4 pb-10 pt-28 sm:px-6 lg:px-10">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-electric-sky">Features</p>
+        <h1 className="mt-3 max-w-3xl font-display text-4xl font-black tracking-tight text-white sm:text-6xl">
+          What you can do in AM Investment
+        </h1>
+        <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-300">
+          Portfolio, market, trades and journal in one financial intelligence workspace. Here is each part, as it looks in the app.
+        </p>
+        <a
+          href={APP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex rounded-full bg-electric-sky px-5 py-2.5 text-sm font-semibold text-on-accent hover:bg-soft-cyan"
+        >
+          Open AM Investment
+        </a>
+      </header>
+
+      <FeatureShowcase />
+
+      <SubpageFaqs />
       <Footer />
     </>
   );

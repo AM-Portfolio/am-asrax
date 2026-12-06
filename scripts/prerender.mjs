@@ -24,6 +24,20 @@ async function loadContent(file) {
 const { P0_INTENTS, YMYL_DISCLAIMER } = await loadContent('intentPages.ts');
 const { HOME_FAQS } = await loadContent('faq.ts');
 const { GUIDE } = await loadContent('guide.ts');
+const { SHOWCASE_FEATURES, SHOWCASE_NOTE, FEATURES_FAQS, sectionFaqs, leftoverFaqs } = await loadContent('featureShowcase.ts');
+
+const FEATURE_POOL = [...FEATURES_FAQS, ...P0_INTENTS.flatMap((i) => i.faqs)];
+const FEATURE_SECTIONS_HTML = `
+    <nav aria-label="Feature sections"><ul>
+${SHOWCASE_FEATURES.map((f) => `      <li><a href="#${f.id}">${escapeHtml(f.name)}</a></li>`).join('')}
+    </ul></nav>
+${SHOWCASE_FEATURES.map((f) => `    <section id="${f.id}">
+      <h2>${escapeHtml(f.heading)}</h2>
+      <p>${escapeHtml(f.description)}</p>
+      <ul>${f.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>${sectionFaqs(f.id, FEATURE_POOL).map((q) => `\n      <h3>${escapeHtml(q.question)}</h3>\n      <p>${escapeHtml(q.answer)}</p>`).join('')}${f.learnMore ? `
+      <p><a href="${f.learnMore.href}">${escapeHtml(f.learnMore.label)}</a></p>` : ''}
+    </section>`).join('')}
+    <p>${escapeHtml(SHOWCASE_NOTE)}</p>`;
 
 const INTENT_ROUTES = P0_INTENTS.map((intent) => ({
   path: intent.path,
@@ -86,12 +100,14 @@ const ROUTES = [
     title: 'ASRAX Features — Portfolio, market, journal, AI',
     description:
       'Explore ASRAX features: portfolio tracking, market insights, paper trading, dashboard overview, and AI-assisted financial clarity.',
-    h1: 'See everything as you scroll',
+    h1: 'What you can do in AM Investment',
     paragraphs: [
-      'Portfolio, market, paper trading, and AI chat — one financial intelligence workspace.',
-      'Track indices and research frames, understand holdings and allocation, practice with paper trading, and see today’s movers on one dashboard.',
+      'Portfolio, market, trades and journal in one financial intelligence workspace. Here is each part, as it looks in the app.',
       'Open the product at https://am.asrax.in.',
     ],
+    extraHtml: FEATURE_SECTIONS_HTML,
+    faqs: leftoverFaqs(FEATURE_POOL),
+    jsonLdFaqs: FEATURE_POOL,
   },
   {
     path: '/careers',
@@ -217,7 +233,7 @@ function faqJsonLd(faqs) {
 `;
 }
 
-function seoBlock({ h1, paragraphs, path, faqs }) {
+function seoBlock({ h1, paragraphs, path, faqs, extraHtml = '' }) {
   const paras = paragraphs.map((p) => `    <p>${escapeHtml(p)}</p>`).join('\n');
   const links = `
     <nav aria-label="ASRAX site">
@@ -239,7 +255,7 @@ ${INTENT_LINKS}
   return `
   <article id="seo-static" data-path="${escapeHtml(path)}" style="max-width:48rem;margin:0 auto;padding:2rem 1.25rem;color:#e2e8f0;font-family:system-ui,sans-serif;background:#06101c;">
     <h1>${escapeHtml(h1)}</h1>
-${paras}${faqBlock(faqs)}
+${paras}${extraHtml}${faqBlock(faqs)}
 ${links}
   </article>`;
 }
@@ -267,7 +283,7 @@ function main() {
       );
     }
     if (route.faqs?.length) {
-      html = html.replace('</head>', `${faqJsonLd(route.faqs)}</head>`);
+      html = html.replace('</head>', `${faqJsonLd(route.jsonLdFaqs ?? route.faqs)}</head>`);
     }
     const outPath = path.join(distDir, route.file);
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
