@@ -114,6 +114,15 @@ export default function Navbar({ variant = 'default' }: NavbarProps) {
 
           <div className="flex items-center gap-2 md:hidden">
             <ThemeToggle />
+            <a
+              href={APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track('cta_click', { cta: 'login', location: 'navbar_mobile' })}
+              className="rounded-full bg-electric-sky px-4 py-1.5 text-xs font-bold text-on-accent"
+            >
+              Login
+            </a>
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="rounded-lg border border-slate-800/80 bg-slate-900/40 p-2 text-slate-300 transition-all hover:bg-slate-800/60 hover:text-white focus:outline-none"

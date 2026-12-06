@@ -15,6 +15,7 @@ import NotFound from './pages/NotFound';
 import { ThemeProvider } from './lib/theme';
 import { pageViewParams, track } from './lib/analytics';
 import ConsentBanner from './components/ConsentBanner';
+import StickyMobileCta from './components/StickyMobileCta';
 
 const SECTION_PATHS = new Set(['about', 'features', 'careers']);
 
@@ -45,6 +46,7 @@ function AppContent() {
       <Navbar variant={isHome ? 'landing' : 'default'} />
       <HashToPathRedirect />
       <ConsentBanner />
+      <StickyMobileCta />
       <main className="flex-grow">
         <Routes>
           <Route path="/" element={<Home />} />

@@ -16,6 +16,7 @@ import AboutSection from './sections/AboutSection';
 import FeaturesSection from './sections/FeaturesSection';
 import CareersSection from './sections/CareersSection';
 import FaqSection from './sections/FaqSection';
+import HowItWorksSection from './sections/HowItWorksSection';
 import AppDownloadSection from './sections/AppDownloadSection';
 import Footer from '../components/Footer';
 
@@ -154,6 +155,7 @@ function Continuations() {
     <>
       <AboutSection />
       <FeaturesSection />
+      <HowItWorksSection />
       <CareersSection />
       <AppDownloadSection />
       <FaqSection />

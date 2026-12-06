@@ -48,6 +48,7 @@ const ROUTES = [
       'Portfolio tracking, market insights, trade journaling, and AI chat in one financial intelligence workspace.',
       'Open AM Investment at https://am.asrax.in after you create an account.',
       'AM Investment is also available on Google Play for Android and on the App Store for iPhone.',
+      'A Free plan is available. Compare plans at https://asrax.in/subscription.',
     ],
     faqs: HOME_FAQS,
   },
