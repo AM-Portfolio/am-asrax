@@ -24,20 +24,35 @@ async function loadContent(file) {
 const { P0_INTENTS, YMYL_DISCLAIMER } = await loadContent('intentPages.ts');
 const { HOME_FAQS } = await loadContent('faq.ts');
 const { GUIDE } = await loadContent('guide.ts');
-const { SHOWCASE_FEATURES, SHOWCASE_NOTE, FEATURES_FAQS, sectionFaqs, leftoverFaqs } = await loadContent('featureShowcase.ts');
+const { SHOWCASE_FEATURES, SHOWCASE_NOTE, FEATURES_FAQS, FEATURE_GROUPS, sectionFaqs, leftoverFaqs, featurePath, featureSummary, featureMetaDescription, featureTitle, hasOwnPage } =
+  await loadContent('featureShowcase.ts');
 
 const FEATURE_POOL = [...FEATURES_FAQS, ...P0_INTENTS.flatMap((i) => i.faqs)];
-const FEATURE_SECTIONS_HTML = `
-    <nav aria-label="Feature sections"><ul>
-${SHOWCASE_FEATURES.map((f) => `      <li><a href="#${f.id}">${escapeHtml(f.name)}</a></li>`).join('')}
-    </ul></nav>
-${SHOWCASE_FEATURES.map((f) => `    <section id="${f.id}">
-      <h2>${escapeHtml(f.heading)}</h2>
-      <p>${escapeHtml(f.description)}</p>
-      <ul>${f.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>${sectionFaqs(f.id, FEATURE_POOL).map((q) => `\n      <h3>${escapeHtml(q.question)}</h3>\n      <p>${escapeHtml(q.answer)}</p>`).join('')}${f.learnMore ? `
-      <p><a href="${f.learnMore.href}">${escapeHtml(f.learnMore.label)}</a></p>` : ''}
-    </section>`).join('')}
-    <p>${escapeHtml(SHOWCASE_NOTE)}</p>`;
+
+// /features index: every feature as a real link with its summary.
+const FEATURE_INDEX_HTML = FEATURE_GROUPS.map((g) => `
+    <section>
+      <h2>${escapeHtml(g.label)}</h2>
+      <ul>
+${SHOWCASE_FEATURES.filter((f) => f.group === g.id).map((f) => `        <li><a href="${featurePath(f.id)}">${escapeHtml(f.name)}</a>: ${escapeHtml(featureSummary(f))}</li>`).join('')}
+      </ul>
+    </section>`).join('');
+
+// /features/<id>: one crawlable page per feature.
+const FEATURE_ROUTES = SHOWCASE_FEATURES.filter((f) => hasOwnPage(f.id)).map((f) => ({
+  path: featurePath(f.id),
+  file: `${featurePath(f.id).slice(1)}/index.html`,
+  title: featureTitle(f),
+  description: featureMetaDescription(f),
+  image: `${SITE}${f.image}`,
+  h1: f.heading,
+  paragraphs: [f.description, SHOWCASE_NOTE],
+  extraHtml: `
+    <ul>${f.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>${f.learnMore ? `
+    <p><a href="${f.learnMore.href}">${escapeHtml(f.learnMore.label)}</a></p>` : ''}
+    <p><a href="/features">All features</a></p>`,
+  faqs: sectionFaqs(f.id, FEATURE_POOL),
+}));
 
 const INTENT_ROUTES = P0_INTENTS.map((intent) => ({
   path: intent.path,
@@ -102,10 +117,10 @@ const ROUTES = [
       'Explore ASRAX features: portfolio tracking, market insights, paper trading, dashboard overview, and AI-assisted financial clarity.',
     h1: 'What you can do in AM Investment',
     paragraphs: [
-      'Portfolio, market, trades and journal in one financial intelligence workspace. Here is each part, as it looks in the app.',
+      'Portfolio, market, trades and journal in one financial intelligence workspace. Pick a feature to see it as it looks in the app.',
       'Open the product at https://am.asrax.in.',
     ],
-    extraHtml: FEATURE_SECTIONS_HTML,
+    extraHtml: FEATURE_INDEX_HTML,
     faqs: leftoverFaqs(FEATURE_POOL),
     jsonLdFaqs: FEATURE_POOL,
   },
@@ -268,7 +283,7 @@ function main() {
   }
   const template = fs.readFileSync(templatePath, 'utf8');
 
-  for (const route of [...ROUTES, GUIDE_ROUTE, ...INTENT_ROUTES]) {
+  for (const route of [...ROUTES, GUIDE_ROUTE, ...INTENT_ROUTES, ...FEATURE_ROUTES]) {
     const canonical = route.path === '/' ? `${SITE}/` : `${SITE}${route.path}`;
     let html = replaceMeta(template, {
       title: route.title,

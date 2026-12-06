@@ -5,6 +5,9 @@ import { useEffect, useState } from 'react';
 import { APP_URL } from '../landing/content/products';
 import ThemeToggle from './ThemeToggle';
 import { track } from '../lib/analytics';
+import { SHOWCASE_FEATURES, featurePath, hasOwnPage } from '../landing/content/featureShowcase';
+
+const FEATURE_PAGE_PATHS = new Set(SHOWCASE_FEATURES.filter((f) => hasOwnPage(f.id)).map((f) => featurePath(f.id)));
 
 interface NavbarProps {
   variant?: 'default' | 'landing';
@@ -69,7 +72,7 @@ export default function Navbar({ variant = 'default' }: NavbarProps) {
 
           <div className="hidden items-center space-x-6 md:flex">
             {links.map((link) => {
-              const isActive = location.pathname === link.path;
+              const isActive = location.pathname === link.path || (link.path === '/features' && FEATURE_PAGE_PATHS.has(location.pathname.replace(/\/$/, '')));
               return (
                 <Link
                   key={link.name}
@@ -142,7 +145,7 @@ export default function Navbar({ variant = 'default' }: NavbarProps) {
         >
           <div className="space-y-1 px-2 pb-3 pt-2 sm:px-3">
             {links.map((link) => {
-              const isActive = location.pathname === link.path;
+              const isActive = location.pathname === link.path || (link.path === '/features' && FEATURE_PAGE_PATHS.has(location.pathname.replace(/\/$/, '')));
               return (
                 <Link
                   key={link.name}

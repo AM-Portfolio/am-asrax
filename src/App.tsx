@@ -5,6 +5,8 @@ import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import About from './pages/About';
 import Features from './pages/Features';
+import FeaturePage from './pages/FeaturePage';
+import { SHOWCASE_FEATURES, featurePath, hasOwnPage } from './landing/content/featureShowcase';
 import Careers from './pages/Careers';
 import Subscription from './pages/Subscription';
 import Download from './pages/Download';
@@ -27,9 +29,15 @@ function HashToPathRedirect() {
 
   useEffect(() => {
     const hash = location.hash.replace('#', '').toLowerCase();
-    if (!hash || !SECTION_PATHS.has(hash)) return;
+    if (!hash) return;
+    // Old /features#smart-baskets links → /smart-baskets
+    if (location.pathname.replace(/\/$/, '') === '/features' && SHOWCASE_FEATURES.some((f) => f.id === hash)) {
+      navigate(featurePath(hash), { replace: true });
+      return;
+    }
+    if (!SECTION_PATHS.has(hash)) return;
     navigate(`/${hash}`, { replace: true });
-  }, [location.hash, navigate]);
+  }, [location.hash, location.pathname, navigate]);
 
   return null;
 }
@@ -53,6 +61,11 @@ function AppContent() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/features" element={<Features />} />
+          {SHOWCASE_FEATURES.filter((f) => hasOwnPage(f.id)).map((f) => (
+            <Fragment key={f.id}>
+              <Route path={featurePath(f.id)} element={<FeaturePage feature={f} />} />
+            </Fragment>
+          ))}
           <Route path="/careers" element={<Careers />} />
           <Route path="/subscription" element={<Subscription />} />
           <Route path="/download" element={<Download />} />

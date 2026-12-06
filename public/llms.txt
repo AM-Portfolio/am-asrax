@@ -23,6 +23,16 @@ ASRAX Technologies builds AM Investment (`https://am.asrax.in`), a login-require
 - [About](https://asrax.in/about): Company mission, vision, and leadership
 - [Careers](https://asrax.in/careers): Open roles and how to apply
 
+## Feature pages
+
+- [Portfolio dashboard](https://asrax.in/portfolio-dashboard)
+- [Portfolio overview (X-Ray, Risk Radar, Stress Test)](https://asrax.in/portfolio-overview)
+- [Portfolio heatmap](https://asrax.in/portfolio-heatmap)
+- [Smart baskets (ETF themes)](https://asrax.in/smart-baskets)
+- [Trade tracker: trades and P&L detail](https://asrax.in/trade-tracker)
+- [Market dashboard](https://asrax.in/market-dashboard)
+- [Index heatmap and monthly history](https://asrax.in/market-heatmap)
+
 ## Mobile apps
 
 - [AM Investment on Google Play](https://play.google.com/store/apps/details?id=com.asrax.aminvestment): Android app

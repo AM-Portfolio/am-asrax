@@ -311,3 +311,38 @@ export function leftoverFaqs(pool: Faq[]): Faq[] {
   const used = new Set(Object.values(SECTION_FAQ_PICKS).flat());
   return pool.filter((f, i) => !used.has(f.question) && pool.findIndex((g) => g.question === f.question) === i);
 }
+
+/**
+ * Short root-level URLs (asrax.in/portfolio-heatmap). Three features already have a full capability
+ * page at the root, so they point there instead of creating a duplicate.
+ */
+const FEATURE_PATHS: Record<string, string> = {
+  dashboard: '/portfolio-dashboard',
+  'portfolio-overview': '/portfolio-overview',
+  'portfolio-heatmap': '/portfolio-heatmap',
+  'smart-baskets': '/smart-baskets',
+  trades: '/trade-tracker',
+  'market-dashboard': '/market-dashboard',
+  'market-heatmap': '/market-heatmap',
+  'trade-journal': '/trade-journal',
+  'paper-trading': '/paper-trading',
+  'stock-analysis': '/stock-analysis',
+};
+const EXISTING_PAGE_IDS = new Set(['trade-journal', 'paper-trading', 'stock-analysis']);
+
+export const featurePath = (id: string) => FEATURE_PATHS[id];
+/** Features that get their own new page (the others link to the existing capability page). */
+export const hasOwnPage = (id: string) => !EXISTING_PAGE_IDS.has(id);
+
+/** First sentence of the description, used on index cards. */
+export const featureSummary = (f: ShowcaseFeature) => f.description.split('. ')[0].replace(/\.$/, '') + '.';
+
+/** Meta description: the description, cut on a word boundary if it would run past ~158 characters. */
+export function featureMetaDescription(f: ShowcaseFeature) {
+  const d = f.description;
+  if (d.length <= 158) return d;
+  const cut = d.slice(0, 157);
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:]$/, '') + '…';
+}
+
+export const featureTitle = (f: ShowcaseFeature) => `${f.name} in AM Investment — ASRAX Features`;
