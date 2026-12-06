@@ -12,6 +12,7 @@ import AmInvestment from './pages/AmInvestment';
 import IntentPage from './pages/IntentPage';
 import { P0_INTENTS } from './landing/content/intentPages';
 import NotFound from './pages/NotFound';
+import GuidePage from './pages/GuidePage';
 import { ThemeProvider } from './lib/theme';
 import { pageViewParams, track } from './lib/analytics';
 import ConsentBanner from './components/ConsentBanner';
@@ -61,6 +62,7 @@ function AppContent() {
               <Route path={page.path} element={<IntentPage page={page} />} />
             </Fragment>
           ))}
+          <Route path="/portfolio-tracker-app-guide" element={<GuidePage />} />
           <Route path="/pricing" element={<NavigateToSubscription />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

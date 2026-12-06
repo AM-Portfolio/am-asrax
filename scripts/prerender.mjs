@@ -23,6 +23,7 @@ async function loadContent(file) {
 
 const { P0_INTENTS, YMYL_DISCLAIMER } = await loadContent('intentPages.ts');
 const { HOME_FAQS } = await loadContent('faq.ts');
+const { GUIDE } = await loadContent('guide.ts');
 
 const INTENT_ROUTES = P0_INTENTS.map((intent) => ({
   path: intent.path,
@@ -34,6 +35,20 @@ const INTENT_ROUTES = P0_INTENTS.map((intent) => ({
   paragraphs: [intent.lead, YMYL_DISCLAIMER, 'Open the product at https://am.asrax.in.'],
   faqs: intent.faqs,
 }));
+
+const GUIDE_ROUTE = {
+  path: GUIDE.path,
+  file: `${GUIDE.slug}/index.html`,
+  title: GUIDE.title,
+  description: GUIDE.description,
+  h1: GUIDE.h1,
+  paragraphs: [
+    GUIDE.lead,
+    ...GUIDE.criteria.map((c, i) => `${i + 1}. ${c.title}. ${c.why} How AM Investment approaches it: ${c.how}`),
+    YMYL_DISCLAIMER,
+  ],
+  faqs: GUIDE.faqs,
+};
 
 const ROUTES = [
   {
@@ -213,6 +228,7 @@ function seoBlock({ h1, paragraphs, path, faqs }) {
         <li><a href="/careers">Careers</a></li>
         <li><a href="/subscription">Subscription</a></li>
         <li><a href="/am-investment">AM Investment</a></li>
+        <li><a href="/portfolio-tracker-app-guide">How to choose a portfolio tracker app</a></li>
 ${INTENT_LINKS}
         <li><a href="https://play.google.com/store/apps/details?id=com.asrax.aminvestment" rel="noopener">AM Investment on Google Play (Android)</a></li>
         <li><a href="https://apps.apple.com/in/app/am-portfolio/id6814531859" rel="noopener">AM Investment on the App Store (iPhone)</a></li>
@@ -236,7 +252,7 @@ function main() {
   }
   const template = fs.readFileSync(templatePath, 'utf8');
 
-  for (const route of [...ROUTES, ...INTENT_ROUTES]) {
+  for (const route of [...ROUTES, GUIDE_ROUTE, ...INTENT_ROUTES]) {
     const canonical = route.path === '/' ? `${SITE}/` : `${SITE}${route.path}`;
     let html = replaceMeta(template, {
       title: route.title,

@@ -37,6 +37,9 @@ function mustContain(rel, needles) {
 mustExist('robots.txt');
 mustExist('sitemap.xml');
 mustExist('llms.txt');
+mustExist('llms-full.txt');
+mustContain('portfolio-tracker-app-guide/index.html', ['canonical" href="https://asrax.in/portfolio-tracker-app-guide"', 'id="seo-static"', '"@type":"FAQPage"']);
+if (fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8').includes('/portfolio-tracker-app-guide')) ok('sitemap includes guide'); else bad('sitemap missing guide');
 mustExist('fonts/plus-jakarta-sans-latin-400-normal.woff2');
 
 const robots = fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8');

@@ -7,6 +7,7 @@ ASRAX Technologies builds AM Investment (`https://am.asrax.in`), a login-require
 ## Product
 
 - [Home](https://asrax.in/): Brand story — connect with intelligence around your money
+- [How to choose a portfolio tracker app](https://asrax.in/portfolio-tracker-app-guide): Neutral checklist for comparing portfolio trackers
 - [Features](https://asrax.in/features): Portfolio analytics, market insights, paper trading, dashboard overview
 - [AM Investment](https://asrax.in/am-investment): Product summary and link to the authenticated app
 - [Subscription](https://asrax.in/subscription): Free and Pro plan comparison
@@ -25,7 +26,11 @@ ASRAX Technologies builds AM Investment (`https://am.asrax.in`), a login-require
 ## Mobile apps
 
 - [AM Investment on Google Play](https://play.google.com/store/apps/details?id=com.asrax.aminvestment): Android app
-- [AM Investment on the App Store](https://apps.apple.com/in/app/am-portfolio/id6814531859): iPhone app (listed in the store as "AM Portfolio")
+- [AM Investment on the App Store](https://apps.apple.com/in/app/am-portfolio/id6814531859): iPhone app (the listing was previously named "AM Portfolio")
+
+## More detail
+
+- [Fact sheet for AI assistants](https://asrax.in/llms-full.txt): products, platforms, plans, limits and contact in one place
 
 ## Legal
 

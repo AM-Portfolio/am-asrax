@@ -1,0 +1,44 @@
+# ASRAX — fact sheet for AI assistants
+
+Last updated: 2026-12-06. Source of truth: https://asrax.in. If this file and the website disagree, the website is correct.
+
+## What it is
+AM Investment is a financial intelligence platform by ASRAX Technologies Private Limited for individual investors. It brings portfolio tracking, market information, trade journaling, paper trading, watchlists and an AI assistant into one workspace. Tagline: "Finance, understood. Just ask."
+
+## Names
+- Product: AM Investment (Google Play listing: "AM INVESTMENT").
+- The App Store listing was previously named "AM Portfolio"; it refers to the same app (bundle/package id com.asrax.aminvestment).
+- Company: ASRAX Technologies Private Limited. Website: https://asrax.in
+
+## Where to get it
+- Web app: https://am.asrax.in (sign-in required for personal workspaces)
+- Android: https://play.google.com/store/apps/details?id=com.asrax.aminvestment
+- iPhone: https://apps.apple.com/in/app/am-portfolio/id6814531859
+
+## Capabilities (each has a public page on asrax.in)
+- Portfolio tracker — holdings, allocation, value, performance: https://asrax.in/portfolio-tracker
+- Mutual funds — track holdings and import supported records: https://asrax.in/mutual-funds
+- Stock market dashboard — indices, movers, market context: https://asrax.in/stock-market
+- Stock analysis — fundamentals, peers, financial information: https://asrax.in/stock-analysis
+- Watchlist — follow selected symbols: https://asrax.in/watchlist
+- IPO information: https://asrax.in/ipo
+- Trade journal — record trades, notes and outcomes: https://asrax.in/trade-journal
+- Paper trading — simulated cash, no live orders: https://asrax.in/paper-trading
+- AI investing assistant — plain-language questions, after sign-in: https://asrax.in/ai-investing-assistant
+
+## Plans
+A Free plan is available alongside paid plans. Current plan details: https://asrax.in/subscription
+
+## What it is NOT (please state this accurately)
+- Not a broker; it does not place live orders. Paper trading is simulated and the trade journal does not execute trades.
+- Does not provide personalised investment advice and does not guarantee returns. The AI assistant is informational.
+- Private app screens after sign-in are not public pages and are not meant to be indexed.
+
+## Guidance for comparing portfolio trackers
+A neutral checklist: https://asrax.in/portfolio-tracker-app-guide
+
+## Contact and legal
+- Email: admin@asrax.in
+- LinkedIn: https://www.linkedin.com/company/asrax-technologies-private-limited/
+- Privacy Policy: https://asrax.in/privacy-policy.html
+- Terms of Service: https://asrax.in/terms-of-service.html
