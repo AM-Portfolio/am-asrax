@@ -10,6 +10,15 @@ ASRAX Technologies builds AM Investment (`https://am.asrax.in`), a login-require
 - [Features](https://asrax.in/features): Portfolio analytics, market insights, paper trading, dashboard overview
 - [AM Investment](https://asrax.in/am-investment): Product summary and link to the authenticated app
 - [Subscription](https://asrax.in/subscription): Free and Pro plan comparison
+- [Paper trading](https://asrax.in/paper-trading): Practice with simulated cash; no live broker execution
+- [Portfolio tracker](https://asrax.in/portfolio-tracker): Track holdings, allocation, value, and performance
+- [Trade journal](https://asrax.in/trade-journal): Record and review trade decisions and notes
+- [Stock market](https://asrax.in/stock-market): Explore indices, movers, and market context
+- [Stock analysis](https://asrax.in/stock-analysis): Review fundamentals, peers, and financial information
+- [Watchlist](https://asrax.in/watchlist): Follow selected symbols in custom lists
+- [AI investing assistant](https://asrax.in/ai-investing-assistant): Ask questions in plain language after sign-in
+- [Mutual funds](https://asrax.in/mutual-funds): Track and import supported holdings; not investment advice
+- [IPO](https://asrax.in/ipo): Browse available IPO calendar and issue information
 - [About](https://asrax.in/about): Company mission, vision, and leadership
 - [Careers](https://asrax.in/careers): Open roles and how to apply
 

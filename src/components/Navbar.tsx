@@ -1,8 +1,9 @@
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { APP_URL } from '../landing/content/products';
+import ThemeToggle from './ThemeToggle';
 
 interface NavbarProps {
   variant?: 'default' | 'landing';
@@ -17,15 +18,26 @@ const links: { name: string; path: string }[] = [
 
 export default function Navbar({ variant = 'default' }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const isHome = location.pathname === '/';
-  const overlay = variant === 'landing' || isHome;
+  // Transparent over the dark hero only at the very top; solid themed bar once scrolled
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  const floating = variant === 'landing' || isHome; // fixed so the hero doesn't shift
+  const overlay = floating && !scrolled;
 
   return (
     <nav
       className={`${
-        overlay ? 'fixed inset-x-0 top-0' : 'sticky top-0'
+        floating ? 'fixed inset-x-0 top-0' : 'sticky top-0'
       } z-50 border-b transition-all duration-300 ${
+        overlay ? 'theme-dark' : ''
+      } ${
         overlay
           ? 'border-transparent bg-gradient-to-b from-navy-950/80 to-transparent text-white shadow-none'
           : 'border-white/5 bg-navy-950/90 text-white shadow-lg shadow-navy-950/20 backdrop-blur-xl'
@@ -80,11 +92,12 @@ export default function Navbar({ variant = 'default' }: NavbarProps) {
               );
             })}
 
+            <ThemeToggle />
             <a
               href={APP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-electric-sky px-4.5 py-1.5 text-xs font-bold text-navy-950 shadow-[0_0_20px_rgba(56,189,248,0.25)] transition-all duration-200 hover:bg-soft-cyan"
+              className="rounded-full bg-electric-sky px-4.5 py-1.5 text-xs font-bold text-on-accent shadow-[0_0_20px_rgba(56,189,248,0.25)] transition-all duration-200 hover:bg-soft-cyan"
             >
               Login
             </a>
@@ -96,7 +109,8 @@ export default function Navbar({ variant = 'default' }: NavbarProps) {
             </a>
           </div>
 
-          <div className="flex items-center md:hidden">
+          <div className="flex items-center gap-2 md:hidden">
+            <ThemeToggle />
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="rounded-lg border border-slate-800/80 bg-slate-900/40 p-2 text-slate-300 transition-all hover:bg-slate-800/60 hover:text-white focus:outline-none"

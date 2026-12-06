@@ -39,7 +39,7 @@ export function FinalCtaScene({ content, active, sceneProgress = 1 }: Props) {
           href={APP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-electric-sky px-7 py-3.5 text-sm font-bold text-navy-950 shadow-[0_0_40px_rgba(56,189,248,0.25)]"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-electric-sky px-7 py-3.5 text-sm font-bold text-on-accent shadow-[0_0_40px_rgba(56,189,248,0.25)]"
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.98 }}
         >

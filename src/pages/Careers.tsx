@@ -7,7 +7,7 @@ export default function Careers() {
     <>
       <PageSeo
         path="/careers"
-        title="Careers at ASRAX"
+        title="Careers at ASRAX — Build Fintech and Financial Intelligence"
         description="Join ASRAX — growth, ownership, and building financial intelligence tools. See open roles or send your resume to admin@asrax.in."
       />
       <CareersSection asPage />

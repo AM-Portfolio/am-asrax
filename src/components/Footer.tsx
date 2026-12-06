@@ -65,6 +65,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/#faq" className="text-sm text-slate-400 transition-colors hover:text-white">
+                  FAQ
+                </Link>
+              </li>
+              <li>
                 <a
                   href="mailto:admin@asrax.in"
                   className="text-sm text-slate-400 transition-colors hover:text-white"

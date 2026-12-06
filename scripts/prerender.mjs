@@ -13,6 +13,28 @@ const distDir = path.resolve(__dirname, '../dist');
 const SITE = 'https://asrax.in';
 const OG_IMAGE = `${SITE}/videos/asrax-handshake-poster.jpg`;
 
+// Single source of truth: src/landing/content/intentPages.ts (transpiled in-memory, no duplicated copy).
+async function loadContent(file) {
+  const { transformSync } = await import('esbuild');
+  const src = fs.readFileSync(path.resolve(__dirname, '../src/landing/content', file), 'utf8');
+  const { code } = transformSync(src, { loader: 'ts', format: 'esm' });
+  return import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);
+}
+
+const { P0_INTENTS, YMYL_DISCLAIMER } = await loadContent('intentPages.ts');
+const { HOME_FAQS } = await loadContent('faq.ts');
+
+const INTENT_ROUTES = P0_INTENTS.map((intent) => ({
+  path: intent.path,
+  image: `${SITE}${intent.screenshot}`,
+  file: `${intent.slug}/index.html`,
+  title: intent.title,
+  description: intent.description,
+  h1: intent.h1,
+  paragraphs: [intent.lead, YMYL_DISCLAIMER, 'Open the product at https://am.asrax.in.'],
+  faqs: intent.faqs,
+}));
+
 const ROUTES = [
   {
     path: '/',
@@ -26,6 +48,7 @@ const ROUTES = [
       'Portfolio tracking, market insights, trade journaling, and AI chat in one financial intelligence workspace.',
       'Open AM Investment at https://am.asrax.in after you create an account.',
     ],
+    faqs: HOME_FAQS,
   },
   {
     path: '/about',
@@ -56,7 +79,7 @@ const ROUTES = [
   {
     path: '/careers',
     file: 'careers/index.html',
-    title: 'Careers at ASRAX',
+    title: 'Careers at ASRAX — Build Fintech and Financial Intelligence',
     description:
       'Join ASRAX — growth, ownership, and building financial intelligence tools. See open roles or send your resume to admin@asrax.in.',
     h1: 'Build the Future of Finance',
@@ -69,7 +92,7 @@ const ROUTES = [
   {
     path: '/subscription',
     file: 'subscription/index.html',
-    title: 'ASRAX Subscription plans',
+    title: 'ASRAX Plans — Compare Free and Pro Subscriptions',
     description:
       'Compare ASRAX Free and Pro plans for portfolio tracking, market data, trade journal, and AI document tools.',
     h1: 'ASRAX subscription plans',
@@ -102,7 +125,7 @@ function escapeHtml(s) {
     .replaceAll('"', '&quot;');
 }
 
-function replaceMeta(html, { title, description, canonical }) {
+function replaceMeta(html, { title, description, canonical, image }) {
   let out = html;
   out = out.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`);
   out = out.replace(
@@ -133,10 +156,51 @@ function replaceMeta(html, { title, description, canonical }) {
     /<meta name="twitter:description"\s*content="[^"]*"\s*\/>/,
     `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
   );
+  if (image) {
+    out = out.replace(
+      /<meta property="og:image" content="[^"]*"\s*\/>/,
+      `<meta property="og:image" content="${escapeHtml(image)}" />`,
+    );
+    out = out.replace(
+      /<meta name="twitter:image" content="[^"]*"\s*\/>/,
+      `<meta name="twitter:image" content="${escapeHtml(image)}" />`,
+    );
+    // Default dimensions describe the homepage poster, not a page-specific screenshot
+    out = out.replace(/\s*<meta property="og:image:width" content="\d+"\s*\/>/, '');
+    out = out.replace(/\s*<meta property="og:image:height" content="\d+"\s*\/>/, '');
+  }
   return out;
 }
 
-function seoBlock({ h1, paragraphs, path }) {
+const INTENT_LINKS = P0_INTENTS.map(
+  (intent) => `        <li><a href="${intent.path}">${escapeHtml(intent.h1)}</a></li>`,
+).join('\n');
+
+function faqBlock(faqs) {
+  if (!faqs?.length) return '';
+  const items = faqs
+    .map((f) => `    <h3>${escapeHtml(f.question)}</h3>\n    <p>${escapeHtml(f.answer)}</p>`)
+    .join('\n');
+  return `\n    <section aria-label="Frequently asked questions">\n    <h2>Frequently asked questions</h2>\n${items}\n    </section>`;
+}
+
+function faqJsonLd(faqs) {
+  if (!faqs?.length) return '';
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  };
+  const json = JSON.stringify(data).replaceAll('<', '\\u003c');
+  return `  <script type="application/ld+json" id="seo-faq-jsonld">${json}</script>
+`;
+}
+
+function seoBlock({ h1, paragraphs, path, faqs }) {
   const paras = paragraphs.map((p) => `    <p>${escapeHtml(p)}</p>`).join('\n');
   const links = `
     <nav aria-label="ASRAX site">
@@ -147,6 +211,7 @@ function seoBlock({ h1, paragraphs, path }) {
         <li><a href="/careers">Careers</a></li>
         <li><a href="/subscription">Subscription</a></li>
         <li><a href="/am-investment">AM Investment</a></li>
+${INTENT_LINKS}
         <li><a href="/privacy-policy.html">Privacy Policy</a></li>
         <li><a href="/terms-of-service.html">Terms of Service</a></li>
       </ul>
@@ -154,7 +219,7 @@ function seoBlock({ h1, paragraphs, path }) {
   return `
   <article id="seo-static" data-path="${escapeHtml(path)}" style="max-width:48rem;margin:0 auto;padding:2rem 1.25rem;color:#e2e8f0;font-family:system-ui,sans-serif;background:#06101c;">
     <h1>${escapeHtml(h1)}</h1>
-${paras}
+${paras}${faqBlock(faqs)}
 ${links}
   </article>`;
 }
@@ -167,18 +232,22 @@ function main() {
   }
   const template = fs.readFileSync(templatePath, 'utf8');
 
-  for (const route of ROUTES) {
+  for (const route of [...ROUTES, ...INTENT_ROUTES]) {
     const canonical = route.path === '/' ? `${SITE}/` : `${SITE}${route.path}`;
     let html = replaceMeta(template, {
       title: route.title,
       description: route.description,
       canonical,
+      image: route.image,
     });
     if (!html.includes('id="seo-static"')) {
       html = html.replace(
         '<div id="root"></div>',
         `${seoBlock(route)}\n  <div id="root"></div>`,
       );
+    }
+    if (route.faqs?.length) {
+      html = html.replace('</head>', `${faqJsonLd(route.faqs)}</head>`);
     }
     const outPath = path.join(distDir, route.file);
     fs.mkdirSync(path.dirname(outPath), { recursive: true });

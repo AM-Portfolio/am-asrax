@@ -41,7 +41,7 @@ export default function AmInvestment() {
         </p>
         <a
           href="https://am.asrax.in"
-          className="mt-8 inline-flex items-center gap-2 rounded-full bg-electric-sky px-6 py-3 font-semibold text-navy-950 transition hover:bg-soft-cyan"
+          className="mt-8 inline-flex items-center gap-2 rounded-full bg-electric-sky px-6 py-3 font-semibold text-on-accent transition hover:bg-soft-cyan"
         >
           Open AM Investment <ArrowRight size={18} />
         </a>

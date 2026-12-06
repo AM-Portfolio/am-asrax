@@ -15,6 +15,7 @@ import { FinalCtaScene } from './scenes/FinalCtaScene';
 import AboutSection from './sections/AboutSection';
 import FeaturesSection from './sections/FeaturesSection';
 import CareersSection from './sections/CareersSection';
+import FaqSection from './sections/FaqSection';
 import Footer from '../components/Footer';
 
 function contentFor(id: ProductSceneId) {
@@ -153,6 +154,7 @@ function Continuations() {
       <AboutSection />
       <FeaturesSection />
       <CareersSection />
+      <FaqSection />
       <Footer />
     </>
   );
@@ -194,7 +196,7 @@ export default function LandingExperience() {
                 data-landing-scene={scene.id}
                 className={
                   fullBleed
-                    ? 'relative min-h-[100svh] overflow-hidden'
+                    ? 'theme-dark relative min-h-[100svh] overflow-hidden bg-navy-950'
                     : 'relative min-h-[100svh] border-b border-white/5 px-4 py-20 sm:px-6 lg:px-10'
                 }
                 aria-labelledby={`scene-${scene.id}`}
@@ -242,7 +244,7 @@ export default function LandingExperience() {
               }}
             >
               <div
-                className="relative aspect-[3/2] w-full max-w-5xl max-h-[min(68svh,640px)] overflow-hidden rounded-[1.75rem] border border-white/12 bg-navy-950 shadow-[0_40px_120px_rgba(0,0,0,0.55),0_0_80px_rgba(56,189,248,0.08)]"
+                className="theme-dark relative aspect-[3/2] w-full max-w-5xl max-h-[min(68svh,640px)] overflow-hidden rounded-[1.75rem] border border-white/12 bg-navy-950 shadow-[0_40px_120px_rgba(0,0,0,0.55),0_0_80px_rgba(56,189,248,0.08)]"
                 style={{
                   boxShadow:
                     '0 40px 120px rgba(0,0,0,0.55), 0 0 100px rgba(56,189,248,0.1), inset 0 1px 0 rgba(255,255,255,0.06)',
@@ -282,7 +284,7 @@ export default function LandingExperience() {
             </div>
 
             {/* Full-bleed beats (handshake + CTA) */}
-            <div className="relative z-20 h-[100svh] w-full">
+            <div className="theme-dark pointer-events-none relative z-20 h-[100svh] w-full">
               {bleedScenes.map((seg) => {
                 const motion = SCENE_MOTION[seg.id];
                 return (

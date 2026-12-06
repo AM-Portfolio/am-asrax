@@ -51,10 +51,33 @@ if (/^User-agent: GPTBot/m.test(robots)) bad('robots still blocks GPTBot (want A
 else ok('robots allows AI crawlers (no GPTBot block)');
 
 const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
-if (sitemap.includes('<lastmod>2026-12-04</lastmod>')) ok('sitemap lastmod today');
-else bad('sitemap lastmod not 2026-12-04');
+if (/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(sitemap)) ok('sitemap has lastmod dates');
+else bad('sitemap missing lastmod dates');
 if (sitemap.includes('am.asrax.in')) bad('sitemap must not list private app host');
 else ok('sitemap excludes am.asrax.in');
+
+const p0Paths = [
+  'paper-trading',
+  'portfolio-tracker',
+  'trade-journal',
+  'stock-market',
+  'stock-analysis',
+  'watchlist',
+  'ai-investing-assistant',
+  'mutual-funds',
+  'ipo',
+];
+for (const slug of p0Paths) {
+  mustContain(`${slug}/index.html`, [
+    `canonical" href="https://asrax.in/${slug}"`,
+    'id="seo-static"',
+    'id="seo-faq-jsonld"',
+    '"@type":"FAQPage"',
+    `href="/${slug}"`,
+  ]);
+  if (sitemap.includes(`https://asrax.in/${slug}`)) ok(`sitemap includes /${slug}`);
+  else bad(`sitemap missing /${slug}`);
+}
 
 mustContain('about/index.html', [
   '<h1>About ASRAX Technologies</h1>',
@@ -64,6 +87,8 @@ mustContain('about/index.html', [
 mustContain('features/index.html', ['<h1>See everything as you scroll</h1>', 'id="seo-static"']);
 mustContain('am-investment/index.html', ['<h1>AM Investment</h1>', 'id="seo-static"']);
 mustContain('index.html', [
+  'id="seo-faq-jsonld"',
+  '"@type":"FAQPage"',
   'sameAs',
   'asrax-technologies-private-limited',
   'og:image:width',
@@ -73,6 +98,10 @@ mustContain('index.html', [
 const llms = fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8');
 if (llms.startsWith('# ASRAX') && llms.includes('[Features]')) ok('llms.txt structure');
 else bad('llms.txt structure');
+for (const slug of p0Paths) {
+  if (llms.includes(`https://asrax.in/${slug}`)) ok(`llms.txt includes /${slug}`);
+  else bad(`llms.txt missing /${slug}`);
+}
 
 if (failed) {
   console.error(`\n${failed} check(s) failed`);

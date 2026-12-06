@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
-import { useEffect } from 'react';
+import { Fragment, useEffect } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
@@ -9,6 +9,11 @@ import Careers from './pages/Careers';
 import Subscription from './pages/Subscription';
 import Download from './pages/Download';
 import AmInvestment from './pages/AmInvestment';
+import IntentPage from './pages/IntentPage';
+import { P0_INTENTS } from './landing/content/intentPages';
+import NotFound from './pages/NotFound';
+import { ThemeProvider } from './lib/theme';
+import { track } from './lib/analytics';
 
 const SECTION_PATHS = new Set(['about', 'features', 'careers']);
 
@@ -30,6 +35,10 @@ function AppContent() {
   const location = useLocation();
   const isHome = location.pathname === '/';
 
+  useEffect(() => {
+    track('page_view', { path: location.pathname, search: location.search || undefined });
+  }, [location.pathname, location.search]);
+
   return (
     <div className="flex min-h-screen flex-col bg-navy-950 font-sans text-slate-100">
       <Navbar variant={isHome ? 'landing' : 'default'} />
@@ -43,18 +52,33 @@ function AppContent() {
           <Route path="/subscription" element={<Subscription />} />
           <Route path="/download" element={<Download />} />
           <Route path="/am-investment" element={<AmInvestment />} />
+          {P0_INTENTS.map((page) => (
+            <Fragment key={page.path}>
+              <Route path={page.path} element={<IntentPage page={page} />} />
+            </Fragment>
+          ))}
+          <Route path="/pricing" element={<NavigateToSubscription />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
     </div>
   );
 }
 
+function NavigateToSubscription() {
+  const navigate = useNavigate();
+  useEffect(() => { navigate('/subscription', { replace: true }); }, [navigate]);
+  return null;
+}
+
 export default function App() {
   return (
     <HelmetProvider>
-      <Router>
-        <AppContent />
-      </Router>
+      <ThemeProvider>
+        <Router>
+          <AppContent />
+        </Router>
+      </ThemeProvider>
     </HelmetProvider>
   );
 }

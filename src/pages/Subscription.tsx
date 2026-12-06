@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Check } from 'lucide-react';
 import PageSeo from '../components/PageSeo';
+import { useTheme } from '../lib/theme';
 
 export default function Subscription() {
   const [isAnnual, setIsAnnual] = useState(true);
-  const isDark = true;
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
 
   const plans = [
     {
@@ -131,12 +133,12 @@ export default function Subscription() {
   ];
 
   return (
-    <div className={`min-h-[calc(100vh-4rem)] flex items-center py-6 relative overflow-hidden transition-colors duration-300 ${
+    <div className={`theme-native min-h-[calc(100vh-4rem)] flex items-center py-6 relative overflow-hidden transition-colors duration-300 ${
       isDark ? 'bg-slate-950 text-white' : 'bg-gradient-to-br from-slate-50 via-slate-100/50 to-slate-50 text-slate-900'
     }`}>
       <PageSeo
         path="/subscription"
-        title="ASRAX Subscription plans"
+        title="ASRAX Plans — Compare Free and Pro Subscriptions"
         description="Compare ASRAX Free and Pro plans for portfolio tracking, market data, trade journal, and AI document tools."
       />
       {/* Animated glowing orbs in the background */}
