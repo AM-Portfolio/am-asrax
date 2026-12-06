@@ -1,3 +1,4 @@
+import { track } from '../../lib/analytics';
 import { hdSrcSet } from '../../lib/images';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { useRef } from 'react';
@@ -88,6 +89,7 @@ function FeatureRow({ feature, index }: { feature: FeatureItem; index: number })
             href={APP_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => track('cta_click', { cta: 'open_in_app', location: 'features' })}
             className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-electric-sky hover:text-soft-cyan"
           >
             Open in app <ArrowRight className="h-4 w-4" />

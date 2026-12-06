@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Footer from '../components/Footer';
 import PageSeo from '../components/PageSeo';
 import { P0_INTENTS, YMYL_DISCLAIMER, type IntentPage as IntentPageData } from '../landing/content/intentPages';
+import { useEffect } from 'react';
 import { track } from '../lib/analytics';
 import { hdSrcSet } from '../lib/images';
 
@@ -21,6 +22,9 @@ function JsonLd({ page }: { page: IntentPageData }) {
 
 export default function IntentPage({ page }: { page: IntentPageData }) {
   const accessLabel = page.access === 'guest_market' ? 'Market information is guest-browsable' : 'Sign-in required for this workspace';
+  useEffect(() => {
+    track('intent_page_view', { feature: page.slug, access: page.access });
+  }, [page.slug, page.access]);
   const related = P0_INTENTS.filter((item) => item.path !== page.path).slice(0, 3);
 
   return (

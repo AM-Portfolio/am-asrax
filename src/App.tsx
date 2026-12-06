@@ -13,7 +13,8 @@ import IntentPage from './pages/IntentPage';
 import { P0_INTENTS } from './landing/content/intentPages';
 import NotFound from './pages/NotFound';
 import { ThemeProvider } from './lib/theme';
-import { track } from './lib/analytics';
+import { pageViewParams, track } from './lib/analytics';
+import ConsentBanner from './components/ConsentBanner';
 
 const SECTION_PATHS = new Set(['about', 'features', 'careers']);
 
@@ -36,13 +37,14 @@ function AppContent() {
   const isHome = location.pathname === '/';
 
   useEffect(() => {
-    track('page_view', { path: location.pathname, search: location.search || undefined });
+    track('page_view', pageViewParams(location.pathname, location.search));
   }, [location.pathname, location.search]);
 
   return (
     <div className="flex min-h-screen flex-col bg-navy-950 font-sans text-slate-100">
       <Navbar variant={isHome ? 'landing' : 'default'} />
       <HashToPathRedirect />
+      <ConsentBanner />
       <main className="flex-grow">
         <Routes>
           <Route path="/" element={<Home />} />

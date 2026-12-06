@@ -1,3 +1,4 @@
+import { track } from '../lib/analytics';
 import { ArrowRight, BarChart3, BriefcaseBusiness, LineChart } from 'lucide-react';
 import PageSeo from '../components/PageSeo';
 
@@ -41,6 +42,7 @@ export default function AmInvestment() {
         </p>
         <a
           href="https://am.asrax.in"
+          onClick={() => track('cta_click', { cta: 'open_app', location: 'am_investment' })}
           className="mt-8 inline-flex items-center gap-2 rounded-full bg-electric-sky px-6 py-3 font-semibold text-on-accent transition hover:bg-soft-cyan"
         >
           Open AM Investment <ArrowRight size={18} />

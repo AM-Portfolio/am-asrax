@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Linkedin } from 'lucide-react';
+import { ANALYTICS_ENABLED } from '../lib/analytics';
+import { OPEN_CONSENT_EVENT } from './ConsentBanner';
 
 export const LINKEDIN_URL =
   'https://www.linkedin.com/company/asrax-technologies-private-limited/';
@@ -93,6 +95,17 @@ export default function Footer() {
                   Terms of Service
                 </a>
               </li>
+              {ANALYTICS_ENABLED && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))}
+                    className="text-sm text-slate-400 transition-colors hover:text-white"
+                  >
+                    Cookie preferences
+                  </button>
+                </li>
+              )}
             </ul>
           </div>
         </div>

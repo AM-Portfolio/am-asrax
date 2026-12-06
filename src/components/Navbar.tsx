@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { APP_URL } from '../landing/content/products';
 import ThemeToggle from './ThemeToggle';
+import { track } from '../lib/analytics';
 
 interface NavbarProps {
   variant?: 'default' | 'landing';
@@ -97,12 +98,14 @@ export default function Navbar({ variant = 'default' }: NavbarProps) {
               href={APP_URL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => track('cta_click', { cta: 'login', location: 'navbar' })}
               className="rounded-full bg-electric-sky px-4.5 py-1.5 text-xs font-bold text-on-accent shadow-[0_0_20px_rgba(56,189,248,0.25)] transition-all duration-200 hover:bg-soft-cyan"
             >
               Login
             </a>
             <a
               href="mailto:admin@asrax.in"
+              onClick={() => track('cta_click', { cta: 'contact', location: 'navbar' })}
               className="rounded-full border border-electric-sky/40 bg-electric-sky/15 px-4.5 py-1.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-electric-sky/25"
             >
               Contact Us

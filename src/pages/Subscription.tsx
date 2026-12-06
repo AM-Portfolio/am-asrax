@@ -1,12 +1,16 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { Check } from 'lucide-react';
+import { track } from '../lib/analytics';
 import PageSeo from '../components/PageSeo';
 import { useTheme } from '../lib/theme';
 
 export default function Subscription() {
   const [isAnnual, setIsAnnual] = useState(true);
   const { theme } = useTheme();
+  useEffect(() => {
+    track('pricing_view');
+  }, []);
   const isDark = theme === 'dark';
 
   const plans = [
@@ -351,6 +355,7 @@ export default function Subscription() {
                 <div className="mt-4">
                   <a
                     href="https://am.asrax.in"
+                    onClick={() => track('cta_click', { cta: 'plan_' + plan.name.toLowerCase(), location: 'subscription' })}
                     className={`block w-full rounded-lg py-2 px-3 text-center text-xs font-bold leading-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 transition-colors ${plan.buttonClass}`}
                   >
                     {plan.buttonText}
