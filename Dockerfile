@@ -10,8 +10,8 @@ RUN npm ci
 # Copy the rest of the application
 COPY . .
 
-# Optional GA4 Measurement ID (public value). Empty = analytics disabled.
-ARG VITE_ANALYTICS_ID=""
+# GA4 Measurement ID (public value, visible in page source). Override with --build-arg; empty = analytics disabled.
+ARG VITE_ANALYTICS_ID="G-3VL6B6CTS5"
 ENV VITE_ANALYTICS_ID=$VITE_ANALYTICS_ID
 
 # Build the application (Vite outputs to /dist)
