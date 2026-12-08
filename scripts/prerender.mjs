@@ -65,6 +65,8 @@ const INTENT_EXTRA = (intent) => `
     ${li(intent.bullets)}
     <h2>How it works</h2>
     <ol>${intent.howItWorks.map((x) => `<li>${escapeHtml(x)}</li>`).join('')}</ol>
+    <h2>Who it is for and what to expect</h2>
+    ${intent.more.map((x) => `<p>${escapeHtml(x)}</p>`).join('')}
     <p>${intent.access === 'guest_market' ? 'Market information is guest-browsable.' : 'Sign-in is required for this workspace.'}</p>
     <h2>More AM Investment capabilities</h2>
     <ul>${P0_INTENTS.filter((o) => o.slug !== intent.slug).map((o) => `<li><a href="${o.path}">${escapeHtml(o.h1)}</a></li>`).join('')}</ul>
@@ -77,6 +79,10 @@ const ABOUT_EXTRA = `
     <p>To become the global standard for financial technology infrastructure, fostering a world where financial operations are seamless, transparent, and universally accessible.</p>
     <h2>Leadership</h2>
     <p>Abhimanyou Kumar, Director, and Shikha Swarup Devanshi, Director, lead ASRAX Technologies with a focus on innovation and excellence in the Fintech landscape.</p>
+    <h2>What ASRAX builds</h2>
+    <p>ASRAX Technologies builds financial technology with one product in focus today: AM Investment, a workspace where individual investors can track portfolios, explore market information and keep a journal of their trades. The aim is to make financial information easier to see and understand, not to tell anyone what to buy.</p>
+    <p>The product is designed around a simple idea: people make better decisions when their holdings, market context and own past decisions sit in one place. That is why portfolio tracking, market dashboards, paper trading and a trade journal live together instead of in separate tools.</p>
+    <p>ASRAX provides informational and record-keeping tools. It is not a broker, does not hold customer assets and does not provide personalised investment advice. You can read how we handle data in the Privacy Policy and the Terms of Service linked in the footer, or write to admin@asrax.in with questions.</p>
     <p>Explore <a href="/am-investment">AM Investment</a>, <a href="/features">product features</a> and <a href="/careers">careers at ASRAX</a>.</p>`;
 
 const CAREERS_EXTRA = `
@@ -90,6 +96,10 @@ const CAREERS_EXTRA = `
     </ul>
     <h2>Open positions</h2>
     <p>No open roles right now. Send your resume to admin@asrax.in and we will reach out when there is a fit.</p>
+    <h2>How we work</h2>
+    <p>We are a small team, so people here see their work reach users quickly and own what they ship. We value clear writing, careful engineering and honest communication, especially because our product deals with financial information where accuracy and clarity matter.</p>
+    <p>There are no open roles listed right now, and openings change. If you think you could help, send a short note about what you have built and what you would like to work on to admin@asrax.in.</p>
+    <p>To understand the product before you write, open AM Investment and try the portfolio, market and journal tools, or read the features page for screenshots of each one.</p>
     <p>Learn what we build: <a href="/am-investment">AM Investment</a> and <a href="/about">about ASRAX</a>.</p>`;
 
 const AMINV_EXTRA = `
@@ -99,6 +109,10 @@ const AMINV_EXTRA = `
       <li><strong>Market insights.</strong> Explore market dashboards, research tools, and financial data in one workspace.</li>
       <li><strong>Trade journaling.</strong> Record trades and review your decisions and performance over time.</li>
     </ul>
+    <h2>Who AM Investment is for</h2>
+    <p>AM Investment is for individual investors who want one place to see what they own, how the market is moving and how their own decisions have played out. It suits people who hold assets in more than one place, people who are learning with paper trading, and people who want to review their trading habits.</p>
+    <p>A common way to start is to open the dashboard for an overview, add your holdings to see allocation and performance, browse the market dashboard for context, and use the trade journal to note why you made each decision. Each of these tools has its own page with screenshots on the features page.</p>
+    <p>The market information can be browsed without an account, while personal portfolios, the journal and the AI assistant need you to sign in. Figures depend on the records you add, so keeping them current gives you a more accurate picture.</p>
     <p>AM Investment provides informational and record-keeping tools. It does not execute trades or provide personalized investment advice.</p>
     <p>See each tool with screenshots on the <a href="/features">features page</a>, or compare <a href="/subscription">plans</a>. Read the <a href="/privacy-policy.html">Privacy Policy</a> and <a href="/terms-of-service.html">Terms of Service</a>.</p>
     <p>Provided by AM Portfolio, doing business as Asrax. Contact admin@asrax.in.</p>`;

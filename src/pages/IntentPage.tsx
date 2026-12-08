@@ -63,6 +63,13 @@ export default function IntentPage({ page }: { page: IntentPageData }) {
           </ol>
         </section>
 
+        <section className="mt-20 max-w-3xl" aria-labelledby="who-for">
+          <h2 id="who-for" className="text-3xl font-semibold text-white">Who it is for and what to expect</h2>
+          <div className="mt-6 space-y-4 leading-7 text-slate-300">
+            {page.more.map((para) => <p key={para}>{para}</p>)}
+          </div>
+        </section>
+
         <section className="mt-20 max-w-3xl" aria-labelledby="faq">
           <h2 id="faq" className="text-3xl font-semibold text-white">Frequently asked questions</h2>
           <div className="mt-6 space-y-4">
