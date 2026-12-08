@@ -50,9 +50,69 @@ const FEATURE_ROUTES = SHOWCASE_FEATURES.filter((f) => hasOwnPage(f.id)).map((f)
   extraHtml: `
     <ul>${f.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>${f.learnMore ? `
     <p><a href="${f.learnMore.href}">${escapeHtml(f.learnMore.label)}</a></p>` : ''}
+    <h2>More AM Investment features</h2>
+    <ul>${SHOWCASE_FEATURES.filter((o) => o.id !== f.id).map((o) => `<li><a href="${featurePath(o.id)}">${escapeHtml(o.name)}</a>: ${escapeHtml(featureSummary(o))}</li>`).join('')}</ul>
     <p><a href="/features">All features</a></p>`,
   faqs: sectionFaqs(f.id, FEATURE_POOL),
 }));
+
+
+// ── Static copy mirrored from the rendered pages so non-JS crawlers see the same text ──
+const li = (arr) => `<ul>${arr.map((x) => `<li>${escapeHtml(x)}</li>`).join('')}</ul>`;
+
+const INTENT_EXTRA = (intent) => `
+    <h2>What you get</h2>
+    ${li(intent.bullets)}
+    <h2>How it works</h2>
+    <ol>${intent.howItWorks.map((x) => `<li>${escapeHtml(x)}</li>`).join('')}</ol>
+    <p>${intent.access === 'guest_market' ? 'Market information is guest-browsable.' : 'Sign-in is required for this workspace.'}</p>
+    <h2>More AM Investment capabilities</h2>
+    <ul>${P0_INTENTS.filter((o) => o.slug !== intent.slug).map((o) => `<li><a href="${o.path}">${escapeHtml(o.h1)}</a></li>`).join('')}</ul>
+    <p><a href="/features">See every feature with screenshots</a></p>`;
+
+const ABOUT_EXTRA = `
+    <h2>Our Mission</h2>
+    <p>To democratize access to advanced financial tools by building secure, scalable, and innovative technology solutions that empower businesses to thrive in the digital economy.</p>
+    <h2>Our Vision</h2>
+    <p>To become the global standard for financial technology infrastructure, fostering a world where financial operations are seamless, transparent, and universally accessible.</p>
+    <h2>Leadership</h2>
+    <p>Abhimanyou Kumar, Director, and Shikha Swarup Devanshi, Director, lead ASRAX Technologies with a focus on innovation and excellence in the Fintech landscape.</p>
+    <p>Explore <a href="/am-investment">AM Investment</a>, <a href="/features">product features</a> and <a href="/careers">careers at ASRAX</a>.</p>`;
+
+const CAREERS_EXTRA = `
+    <h2>Why work with us?</h2>
+    <p>An environment that fosters growth, ownership, and innovation.</p>
+    <ul>
+      <li><strong>Cutting-edge tech.</strong> Work with modern stacks and solve complex engineering challenges.</li>
+      <li><strong>Health and wellness.</strong> Comprehensive health coverage and wellness programs for you and your family.</li>
+      <li><strong>Remote-first.</strong> Work from anywhere with flexible hours and a supportive remote culture.</li>
+      <li><strong>Career growth.</strong> Continuous learning opportunities, mentorship, and clear progression paths.</li>
+    </ul>
+    <h2>Open positions</h2>
+    <p>No open roles right now. Send your resume to admin@asrax.in and we will reach out when there is a fit.</p>
+    <p>Learn what we build: <a href="/am-investment">AM Investment</a> and <a href="/about">about ASRAX</a>.</p>`;
+
+const AMINV_EXTRA = `
+    <h2>What AM Investment does</h2>
+    <ul>
+      <li><strong>Portfolio tracking.</strong> Organize holdings, review allocation, and follow portfolio performance.</li>
+      <li><strong>Market insights.</strong> Explore market dashboards, research tools, and financial data in one workspace.</li>
+      <li><strong>Trade journaling.</strong> Record trades and review your decisions and performance over time.</li>
+    </ul>
+    <p>AM Investment provides informational and record-keeping tools. It does not execute trades or provide personalized investment advice.</p>
+    <p>See each tool with screenshots on the <a href="/features">features page</a>, or compare <a href="/subscription">plans</a>. Read the <a href="/privacy-policy.html">Privacy Policy</a> and <a href="/terms-of-service.html">Terms of Service</a>.</p>
+    <p>Provided by AM Portfolio, doing business as Asrax. Contact admin@asrax.in.</p>`;
+
+// Plans are read from the Subscription page source so the static copy cannot drift from it.
+function subscriptionExtra() {
+  const src = fs.readFileSync(path.resolve(__dirname, '../src/pages/Subscription.tsx'), 'utf8');
+  const plans = [...src.matchAll(/name: '([^']+)',\s*description: '([^']+)',[\s\S]*?features: \[([\s\S]*?)\]/g)];
+  const blocks = plans.map(([, name, desc, feats]) => {
+    const items = [...feats.matchAll(/'([^']+)'/g)].map((m) => m[1]);
+    return `\n    <h2>${escapeHtml(name)} plan</h2>\n    <p>${escapeHtml(desc)}</p>\n    ${li(items)}`;
+  });
+  return `${blocks.join('')}\n    <p>Prices and billing options are shown on this page. Questions about plans: admin@asrax.in.</p>\n    <p>Learn more about <a href="/am-investment">AM Investment</a> and its <a href="/features">features</a>.</p>`;
+}
 
 const INTENT_ROUTES = P0_INTENTS.map((intent) => ({
   path: intent.path,
@@ -62,6 +122,7 @@ const INTENT_ROUTES = P0_INTENTS.map((intent) => ({
   description: intent.description,
   h1: intent.h1,
   paragraphs: [intent.lead, YMYL_DISCLAIMER, 'Open the product at https://am.asrax.in.'],
+  extraHtml: INTENT_EXTRA(intent),
   faqs: intent.faqs,
 }));
 
@@ -108,6 +169,7 @@ const ROUTES = [
       'Our mission is to democratize access to advanced financial tools with secure, scalable technology.',
       'ASRAX builds AM Investment, a workspace for portfolio tracking, market insights, and trade journaling.',
     ],
+    extraHtml: ABOUT_EXTRA,
   },
   {
     path: '/features',
@@ -136,6 +198,7 @@ const ROUTES = [
       'Work with modern stacks, flexible remote-first culture, and clear career progression.',
       'Send your resume to admin@asrax.in when roles open.',
     ],
+    extraHtml: CAREERS_EXTRA,
   },
   {
     path: '/subscription',
@@ -149,6 +212,7 @@ const ROUTES = [
       'Pro unlocks advanced tools for active investors and traders.',
       'See plan details on this page, then continue in the app at https://am.asrax.in.',
     ],
+    extraHtml: subscriptionExtra(),
   },
   {
     path: '/am-investment',
@@ -162,6 +226,7 @@ const ROUTES = [
       'It brings portfolio tracking, market insights, and trade journaling together in a single workspace for individual investors.',
       'Open AM Investment at https://am.asrax.in. It is also available on Google Play for Android and on the App Store for iPhone.',
     ],
+    extraHtml: AMINV_EXTRA,
   },
 ];
 

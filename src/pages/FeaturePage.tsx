@@ -7,7 +7,7 @@ import FaqList from '../components/FaqList';
 import FeatureNav from '../components/FeatureNav';
 import { FEATURE_FAQ_POOL } from '../components/SubpageFaqs';
 import {
-  FEATURE_GROUPS, SHOWCASE_FEATURES, type ShowcaseFeature, SHOWCASE_NOTE, featureMetaDescription, featurePath, featureTitle, sectionFaqs,
+  FEATURE_GROUPS, SHOWCASE_FEATURES, type ShowcaseFeature, SHOWCASE_NOTE, featureMetaDescription, featurePath, featureSummary, featureTitle, sectionFaqs,
 } from '../landing/content/featureShowcase';
 import { hdSrcSet } from '../lib/images';
 import { track } from '../lib/analytics';
@@ -94,7 +94,18 @@ export default function FeaturePage({ feature: f }: { feature: ShowcaseFeature }
               </section>
             )}
 
-            <nav aria-label="More features" className="mt-14 grid gap-4 border-t border-white/10 pt-8 sm:grid-cols-2">
+            <section aria-labelledby="more-features" className="mt-14 border-t border-white/10 pt-8">
+              <h2 id="more-features" className="mb-4 font-display text-2xl font-bold text-white">More AM Investment features</h2>
+              <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+                {SHOWCASE_FEATURES.filter((o) => o.id !== f.id).map((o) => (
+                  <li key={o.id} className="text-sm leading-6 text-slate-400">
+                    <Link to={featurePath(o.id)} className="font-semibold text-electric-sky hover:text-soft-cyan">{o.name}</Link>: {featureSummary(o)}
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <nav aria-label="More features" className="mt-10 grid gap-4 sm:grid-cols-2">
               {prev ? (
                 <Link to={featurePath(prev.id)} className="group rounded-2xl border border-white/10 p-5 transition hover:border-electric-sky/40">
                   <span className="flex items-center gap-2 text-xs text-slate-400"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Previous</span>
