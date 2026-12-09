@@ -86,8 +86,8 @@ export default function Features() {
 
             <div className="min-w-0 space-y-4 sm:space-y-5">
               <header className={`${CARD} flex flex-wrap items-center gap-5 p-5 sm:p-7`}>
-                <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#d9d4ff] to-[#f9d8e6] text-[#4f46e5]" aria-hidden><Sparkles className="h-8 w-8" /></span>
-                <div className="min-w-0 flex-1">
+                <span className="hidden h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#d9d4ff] to-[#f9d8e6] text-[#4f46e5] sm:flex" aria-hidden><Sparkles className="h-8 w-8" /></span>
+                <div className="min-w-[15rem] flex-1 basis-full sm:basis-0">
                   <h1 className="font-display text-3xl font-black tracking-tight sm:text-4xl">What you can do in AM Investment</h1>
                   <p className="mt-1 max-w-2xl text-sm leading-6 text-[#5b5b7a]">
                     Portfolio, market, trades and journal in one financial intelligence workspace. Pick a feature to see it as it looks in the app.
