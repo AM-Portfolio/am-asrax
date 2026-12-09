@@ -9,8 +9,8 @@ import Footer from '../components/Footer';
 import PageSeo from '../components/PageSeo';
 import SubpageFaqs from '../components/SubpageFaqs';
 import { Blob, ClayMascot, LiveDot, Sparkle } from '../components/ClayArt';
+import FeatureArt, { FA_CSS } from '../components/FeatureArt';
 import { FEATURE_GROUPS, SHOWCASE_FEATURES, featurePath, featureSummary } from '../landing/content/featureShowcase';
-import { hdSrcSet } from '../lib/images';
 import { APP_URL } from '../landing/content/products';
 
 const ITEM_LIST = JSON.stringify({
@@ -46,12 +46,6 @@ const GROUP_STYLE: Record<string, { tint: string; edge: string; ink: string }> =
   trade: { tint: '#dcf6ee', edge: '#b4e8d6', ink: '#0b7a5e' },
   market: { tint: '#fff0d6', edge: '#ffdca4', ink: '#9a5200' },
 };
-
-/** Light-theme captures of the app (1x + @2x). Features without one fall back to their original dark image. */
-const STUDIO_IMAGE = new Set([
-  'dashboard', 'portfolio-overview', 'portfolio-heatmap', 'smart-baskets', 'trade-journal', 'market-dashboard', 'paper-trading', 'market-heatmap',
-]);
-const studioSrc = (id: string, fallback: string) => (STUDIO_IMAGE.has(id) ? `/assets/products/studio-${id}.webp` : fallback);
 
 /** Clay look: white body, soft double shadow (outer + inner), thick rounded edge. Fixed hex so the theme tokens cannot recolour it. */
 const CLAY = 'rounded-[1.75rem] border-[3px] border-[#ffffff] bg-[#ffffff] text-[#1b1b2f] shadow-[10px_12px_28px_rgba(109,79,209,0.16),inset_-4px_-4px_10px_rgba(109,79,209,0.07),inset_4px_4px_10px_rgba(255,255,255,0.95)]';
@@ -98,6 +92,7 @@ export default function Features() {
       <Helmet>
         <script type="application/ld+json">{ITEM_LIST}</script>
       </Helmet>
+      <style>{FA_CSS}</style>
 
       <div className="mx-auto max-w-[1500px] px-3 pb-10 pt-20 sm:px-5">
         <div className="relative overflow-clip rounded-[2.25rem] bg-gradient-to-br from-[#e9e6ff] via-[#f6e9f6] to-[#fff0e3] p-3 sm:p-5">
@@ -182,8 +177,6 @@ export default function Features() {
                     <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
                       {SHOWCASE_FEATURES.filter((f) => f.group === g.id).map((f) => {
                         const Icon = FEATURE_ICON[f.id] ?? LayoutDashboard;
-                        const src = studioSrc(f.id, f.image);
-                        const isStudio = STUDIO_IMAGE.has(f.id);
                         return (
                           <Link
                             key={f.id}
@@ -205,17 +198,8 @@ export default function Features() {
                                     <LiveDot /> App preview
                                   </span>
                                 </div>
-                                <div className="aspect-[1100/497] overflow-hidden bg-[#f4f3fb]">
-                                  <img
-                                    src={src}
-                                    srcSet={isStudio ? hdSrcSet(src) : hdSrcSet(f.image)}
-                                    alt={f.alt}
-                                    width={1100}
-                                    height={497}
-                                    loading="lazy"
-                                    decoding="async"
-                                    className="h-full w-full object-cover object-left-top"
-                                  />
+                                <div className="aspect-[440/200] overflow-hidden bg-[#faf9ff]">
+                                  <FeatureArt id={f.id} label={`${f.name}: illustration of the feature`} />
                                 </div>
                               </div>
                             </div>
