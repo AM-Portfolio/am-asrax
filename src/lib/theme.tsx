@@ -5,10 +5,10 @@ export type Theme = 'dark' | 'light';
 export const THEME_STORAGE_KEY = 'asrax-theme';
 
 /**
- * Light theme is built but switched off: the site is dark-only for now.
- * To re-enable: set this to true AND set LIGHT_THEME_ENABLED = true in the inline script in index.html.
+ * Light is the default theme; dark stays available through the toggle. The first paint is set by the inline
+ * script in index.html (light unless the visitor saved 'dark').
  */
-export const LIGHT_THEME_ENABLED = false;
+export const LIGHT_THEME_ENABLED = true;
 const THEME_COLORS: Record<Theme, string> = { dark: '#06101c', light: '#f8fafc' };
 
 function readTheme(): Theme {

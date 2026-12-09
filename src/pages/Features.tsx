@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import {
@@ -52,20 +52,6 @@ const CLAY = 'rounded-[1.75rem] border-[3px] border-[#ffffff] bg-[#ffffff] text-
 /** Soft-bounce easing from the clay style guide. */
 const BOUNCE = 'duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none';
 
-/** This page alone uses the light theme; restore dark when leaving (the rest of the site is dark-only). */
-function useLightPage() {
-  useEffect(() => {
-    const root = document.documentElement;
-    const meta = document.querySelector('meta[name="theme-color"]');
-    root.dataset.theme = 'light';
-    meta?.setAttribute('content', '#f8fafc');
-    return () => {
-      root.dataset.theme = 'dark';
-      meta?.setAttribute('content', '#06101c');
-    };
-  }, []);
-}
-
 function ClayTile({ group, children, size = 'h-11 w-11' }: { group: string; children: ReactNode; size?: string }) {
   const s = GROUP_STYLE[group];
   return (
@@ -80,7 +66,6 @@ function ClayTile({ group, children, size = 'h-11 w-11' }: { group: string; chil
 }
 
 export default function Features() {
-  useLightPage();
   const count = SHOWCASE_FEATURES.length;
   return (
     <>

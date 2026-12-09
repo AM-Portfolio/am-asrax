@@ -33,7 +33,8 @@ export default function Navbar({ variant = 'default' }: NavbarProps) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
   const floating = variant === 'landing' || isHome; // fixed so the hero doesn't shift
-  const overlay = floating && !scrolled;
+  // The home hero is light now, so the bar is always the themed solid bar (no dark overlay).
+  const overlay = false as boolean;
 
   return (
     <nav
