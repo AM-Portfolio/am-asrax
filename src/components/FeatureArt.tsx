@@ -75,104 +75,140 @@ const Grid = ({ x, y, w, h, n = 4 }: { x: number; y: number; w: number; h: numbe
   <g stroke={C.line} strokeWidth="1">{Array.from({ length: n }, (_, k) => <line key={k} x1={x} x2={x + w} y1={y + (k * h) / (n - 1)} y2={y + (k * h) / (n - 1)} strokeDasharray="3 4" />)}</g>
 );
 
-/* ───────────── scenes ───────────── */
+/* ───────────── scenes (all numbers and names are fictional sample data) ───────────── */
+
+type TProps = { key?: string | number; x: number; y: number; s?: number; c?: string; w?: number; a?: 'start' | 'middle' | 'end'; i?: number; cls?: string; children: ReactNode };
+const T = ({ x, y, s = 8, c = '#3b3b5c', w = 600, a = 'start', i, cls, children }: TProps) => (
+  <text x={x} y={y} fontSize={s} fontWeight={w} fill={c} textAnchor={a} fontFamily="inherit" className={cls} style={i === undefined ? undefined : d(i, 0.25)}>{children}</text>
+);
+const GRY = '#8a86a8', INK = '#2a2150';
+const pnl = (v: number) => (v >= 0 ? C.green : C.red);
+const sgn = (v: number, dp = 1) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(dp)}%`;
 
 function Dashboard() {
-  const a = series([0.2, 0.34, 0.3, 0.5, 0.42, 0.62, 0.55, 0.78, 0.7, 0.88], 26, 78, 232, 84);
-  const b = series([0.25, 0.3, 0.28, 0.4, 0.36, 0.45, 0.42, 0.55, 0.5, 0.6], 26, 78, 232, 84);
+  const a = series([0.2, 0.34, 0.3, 0.5, 0.42, 0.62, 0.55, 0.78, 0.7, 0.88], 26, 84, 232, 76);
+  const b = series([0.25, 0.3, 0.28, 0.4, 0.36, 0.45, 0.42, 0.55, 0.5, 0.6], 26, 84, 232, 76);
+  const tiles: [string, string, string][] = [['Total value', '₹12.4L', INK], ['Invested', '₹10.2L', INK], ['Total return', '+21.6%', C.green], ['Portfolios', '3', INK]];
+  const hs: [string, number][] = [['Diversify', 82], ['Concentr.', 64], ['Volatility', 71], ['Liquidity', 90]];
   return (
     <>
-      {[12, 116, 220, 324].map((x, i) => (
-        <g key={x} className="fa-slide" style={d(i)}>
-          <Panel x={x} y={12} w={104} h={36} r={10} />
-          <Dot x={x + 17} y={30} c={[C.sky, C.pink, C.mint, C.peach][i]} />
-          <Skel x={x + 32} y={21} w={40} h={5} /><Skel x={x + 32} y={31} w={58} h={8} c={C.ink} />
+      {tiles.map(([l, v, c], i) => (
+        <g key={l} className="fa-slide" style={d(i)}>
+          <Panel x={12 + i * 104} y={10} w={100} h={38} r={10} />
+          <Dot x={26 + i * 104} y={29} c={[C.sky, C.pink, C.mint, C.peach][i]} r={6} />
+          <T x={38 + i * 104} y={25} s={7} c={GRY} w={500}>{l}</T><T x={38 + i * 104} y={40} s={11.5} c={c} w={800}>{v}</T>
         </g>
       ))}
-      <Panel x={12} y={56} w={266} h={132} /><Grid x={26} y={78} w={232} h={84} />
-      <Area pts={a} c={C.mint} id="fa-d1" h={26} /><Line pts={b} c={C.sky} w={2} i={1} dash="1" /><Line pts={a} c={C.mint} />
+      <Panel x={12} y={56} w={266} h={132} /><Grid x={26} y={84} w={232} h={76} />
+      <T x={26} y={72} s={8} c={INK} w={700}>Performance vs index</T>
+      <circle cx="178" cy="69" r="3" fill={C.mint} /><T x={184} y={72} s={6.5} c={GRY} w={500}>Portfolio</T>
+      <circle cx="222" cy="69" r="3" fill={C.sky} /><T x={228} y={72} s={6.5} c={GRY} w={500}>Index</T>
+      <Area pts={a} c={C.mint} id="fa-d1" h={20} /><Line pts={b} c={C.sky} w={2} i={1} dash="1" /><Line pts={a} c={C.mint} />
+      <rect x="228" y="78" width="40" height="13" rx="6.5" fill={C.green} /><T x={248} y={87.5} s={7} c="#fff" w={800} a="middle">+12.4%</T>
+      {['Jan', 'Mar', 'May', 'Jul', 'Sep'].map((m, k) => <T key={m} x={26 + k * 58} y={176} s={6.5} c={GRY} w={500} a="middle">{m}</T>)}
       <Panel x={286} y={56} w={142} h={132} />
-      <Ring cx={330} cy={108} r={26} v={34} c={C.pink} w={9} />
-      <Skel x={322} y={103} w={16} h={8} c={C.ink} />
-      {[0, 1, 2, 3].map((k) => (
-        <g key={k}><Skel x={366} y={76 + k * 24} w={46} h={5} /><rect x={366} y={86 + k * 24} width={50} height={6} rx={3} fill={C.line} />
-          <rect className="fa-growx" style={d(k)} x={366} y={86 + k * 24} width={[44, 20, 30, 12][k]} height={6} rx={3} fill={[C.mint, C.pink, C.peach, C.sky][k]} /></g>
+      <T x={298} y={72} s={8} c={INK} w={700}>Health score</T>
+      <Ring cx={326} cy={122} r={25} v={74} c={C.mint} w={9} />
+      <T x={326} y={125} s={14} c={INK} w={800} a="middle">74</T><T x={326} y={134} s={6} c={GRY} w={500} a="middle">/ 100</T>
+      {hs.map(([l, v], k) => (
+        <g key={l}><T x={364} y={88 + k * 24} s={7} c={GRY} w={500}>{l}</T><T x={418} y={88 + k * 24} s={7.5} c={INK} w={700} a="end">{v}</T>
+          <rect x={364} y={92 + k * 24} width={54} height={5} rx={2.5} fill={C.line} />
+          <rect className="fa-growx" style={d(k)} x={364} y={92 + k * 24} width={(54 * v) / 100} height={5} rx={2.5} fill={[C.mint, C.peach, C.sky, C.pink][k]} /></g>
       ))}
     </>
   );
 }
 
 function PortfolioOverview() {
-  const seg = [[38, C.ink], [26, C.pink], [20, C.mint], [16, C.peach]] as const;
+  const rows: [string, number, string][] = [['Financials', 38, C.ink], ['IT', 26, C.pink], ['Energy', 17, C.mint], ['Pharma', 12, C.peach], ['Others', 7, C.sky]];
   let off = 0;
+  const chips: [string, string, string][] = [['Holdings', '24', INK], ['Sectors', '8', INK], ['Today', '+0.68%', C.green]];
   return (
     <>
-      {[12, 150, 288].map((x, i) => (<g key={x} className="fa-slide" style={d(i)}><Panel x={x} y={12} w={128} h={32} r={10} /><Dot x={x + 16} y={28} c={[C.sky, C.pink, C.mint][i]} r={6} /><Skel x={x + 30} y={20} w={44} h={5} /><Skel x={x + 30} y={29} w={64} h={7} c={C.ink} /></g>))}
+      {chips.map(([l, v, c], i) => (<g key={l} className="fa-slide" style={d(i)}><Panel x={12 + i * 138} y={10} w={130} h={34} r={10} /><Dot x={28 + i * 138} y={27} c={[C.sky, C.pink, C.mint][i]} r={6} /><T x={42 + i * 138} y={23} s={7} c={GRY} w={500}>{l}</T><T x={42 + i * 138} y={38} s={11.5} c={c} w={800}>{v}</T></g>))}
       <Panel x={12} y={52} w={186} h={136} />
+      <T x={24} y={68} s={8} c={INK} w={700}>Sector allocation</T>
       <g className="fa-spin">
-        {seg.map(([v, c], k) => { const o = off; off += v; return <g key={k} transform="rotate(-90 105 120)"><circle cx="105" cy="120" r="38" fill="none" stroke={c} strokeWidth="18" pathLength={100} strokeDasharray={`${v - 1.5} ${100 - v + 1.5}`} strokeDashoffset={-o} /></g>; })}
+        {rows.map(([, v, c], k) => { const o = off; off += v; return <g key={k} transform="rotate(-90 105 128)"><circle cx="105" cy="128" r="36" fill="none" stroke={c} strokeWidth="17" pathLength={100} strokeDasharray={`${v - 1.5} ${100 - v + 1.5}`} strokeDashoffset={-o} /></g>; })}
       </g>
-      <circle cx="105" cy="120" r="24" fill={C.card} /><Skel x={93} y={116} w={24} h={7} c={C.ink} />
+      <circle cx="105" cy="128" r="23" fill={C.card} /><T x={105} y={131} s={14} c={INK} w={800} a="middle">24</T><T x={105} y={140} s={6} c={GRY} w={500} a="middle">holdings</T>
       <Panel x={206} y={52} w={222} h={136} />
-      {[0, 1, 2, 3, 4].map((k) => (
-        <g key={k}><Dot x={226} y={76 + k * 23} c={[C.ink, C.pink, C.mint, C.peach, C.sky][k]} r={5} /><Skel x={238} y={73 + k * 23} w={50} h={6} />
-          <rect x={300} y={73 + k * 23} width={110} height={7} rx={3.5} fill={C.line} />
-          <rect className="fa-growx" style={d(k)} x={300} y={73 + k * 23} width={[96, 72, 58, 40, 24][k]} height={7} rx={3.5} fill={[C.ink, C.pink, C.mint, C.peach, C.sky][k]} /></g>
+      <T x={218} y={68} s={8} c={INK} w={700}>By sector</T>
+      {rows.map(([l, v, c], k) => (
+        <g key={l}><Dot x={222} y={86 + k * 20} c={c} r={4.5} /><T x={232} y={89 + k * 20} s={8} c={INK} w={600}>{l}</T>
+          <rect x={290} y={82 + k * 20} width={92} height={8} rx={4} fill={C.line} />
+          <rect className="fa-growx" style={d(k)} x={290} y={82 + k * 20} width={(92 * v) / 38} height={8} rx={4} fill={c} />
+          <T x={418} y={89 + k * 20} s={8} c={INK} w={700} a="end">{v}%</T></g>
       ))}
     </>
   );
 }
 
-const HEAT: [number, number, number, number, string][] = [
-  [12, 12, 150, 100, C.green], [166, 12, 92, 60, C.red], [262, 12, 80, 60, C.green], [346, 12, 82, 100, C.green],
-  [166, 76, 58, 36, C.green], [228, 76, 52, 36, C.red], [284, 76, 58, 36, C.green],
-  [12, 116, 96, 72, C.red], [112, 116, 70, 72, C.green], [186, 116, 90, 72, C.green], [280, 116, 62, 36, C.red], [280, 156, 62, 32, C.green],
-  [346, 116, 82, 40, C.red], [346, 160, 82, 28, C.green],
+const HEAT: [number, number, number, number, string, number][] = [
+  [12, 12, 150, 100, 'Banking', 1.2], [166, 12, 92, 60, 'IT', -0.8], [262, 12, 80, 60, 'Energy', 0.6], [346, 12, 82, 100, 'Pharma', 2.4],
+  [166, 76, 58, 36, 'Auto', 0.4], [228, 76, 52, 36, 'FMCG', -0.3], [284, 76, 58, 36, 'Metals', 1.1],
+  [12, 116, 96, 72, 'Realty', -2.1], [112, 116, 70, 72, 'Infra', 0.9], [186, 116, 90, 72, 'Finance', 1.7], [280, 116, 62, 36, 'Media', -0.6], [280, 156, 62, 32, 'PSU', 0.5],
+  [346, 116, 82, 40, 'Telecom', -1.2], [346, 160, 82, 28, 'Power', 0.3],
 ];
 function Heatmap() {
   return (
     <>
-      {HEAT.map(([x, y, w, h, c], i) => (
-        <g key={i} className="fa-pulse" style={d(i, 0.21)}>
-          <rect x={x} y={y} width={w} height={h} rx="8" fill={c} opacity={0.55 + (i % 4) * 0.1} />
-          <rect x={x + 8} y={y + 8} width={Math.min(28, w - 16)} height={5} rx="2.5" fill="#fff" opacity=".85" />
-        </g>
-      ))}
+      {HEAT.map(([x, y, w, h, n, p], i) => {
+        const big = w >= 80 && h >= 50, mid = w >= 52 && h >= 30;
+        return (
+          <g key={n} className="fa-pulse" style={d(i, 0.21)}>
+            <rect x={x} y={y} width={w} height={h} rx="8" fill={pnl(p)} opacity={0.38 + Math.min(Math.abs(p), 2.5) * 0.14} />
+            <T x={x + w / 2} y={y + h / 2 - (big ? 1 : -2)} s={big ? 11 : mid ? 8 : 7} c={INK} w={800} a="middle">{n}</T>
+            {(big || mid) && <T x={x + w / 2} y={y + h / 2 + (big ? 12 : 9)} s={big ? 9 : 7.5} c={INK} w={600} a="middle">{sgn(p)}</T>}
+          </g>
+        );
+      })}
     </>
   );
 }
 
 function Baskets() {
-  const sp = [[0.3, 0.5, 0.42, 0.7, 0.6, 0.85], [0.6, 0.45, 0.55, 0.4, 0.5, 0.72], [0.35, 0.4, 0.62, 0.55, 0.78, 0.9]];
+  const cards: [string, string, number, number, number[]][] = [['Large cap 50', '50 stocks', 40, 12.4, [0.3, 0.5, 0.42, 0.7, 0.6, 0.85]], ['Bank basket', '14 stocks', 62, 8.1, [0.6, 0.45, 0.55, 0.4, 0.5, 0.72]], ['IT basket', '11 stocks', 25, -2.3, [0.5, 0.6, 0.55, 0.42, 0.48, 0.4]]];
+  const strip: [string, number][] = [['Gold', -1.2], ['Pharma', 6.8], ['Auto', 3.1], ['PSU Bank', 9.4]];
   return (
     <>
-      {[12, 156, 300].map((x, i) => (
-        <g key={x} className="fa-slide" style={d(i, 0.25)}>
-          <Panel x={x} y={14} w={128} h={120} />
-          <Dot x={x + 18} y={32} c={[C.sky, C.peach, C.pink][i]} r={8} /><Skel x={x + 32} y={25} w={60} h={6} /><Skel x={x + 32} y={36} w={38} h={5} />
-          <Ring cx={x + 32} cy={82} r={16} v={[40, 62, 25][i]} c={[C.ink, C.mint, C.pink][i]} i={i} w={6} />
-          <path d={smooth(series(sp[i], x + 62, 66, 56, 34))} fill="none" stroke={[C.mint, C.sky, C.green][i]} strokeWidth="2.5" strokeLinecap="round" />
-          <rect x={x + 12} y={108} width={104} height={18} rx={9} fill={C.ink} opacity=".92" /><Skel x={x + 44} y={115} w={40} h={4} c="#fff" />
-        </g>
-      ))}
+      {cards.map(([n, sub, m, r, sp], i) => {
+        const x = [12, 156, 300][i];
+        return (
+          <g key={n} className="fa-slide" style={d(i, 0.25)}>
+            <Panel x={x} y={12} w={128} h={122} />
+            <Dot x={x + 18} y={30} c={[C.sky, C.peach, C.pink][i]} r={8} /><T x={x + 32} y={29} s={8.5} c={INK} w={700}>{n}</T><T x={x + 32} y={39} s={6.5} c={GRY} w={500}>ETF · {sub}</T>
+            <Ring cx={x + 32} cy={72} r={16} v={m} c={[C.ink, C.mint, C.pink][i]} i={i} w={6} />
+            <T x={x + 32} y={74.5} s={7} c={INK} w={800} a="middle">{m}%</T><T x={x + 32} y={98} s={6} c={GRY} w={500} a="middle">match</T>
+            <path d={smooth(series(sp, x + 62, 56, 56, 28))} fill="none" stroke={pnl(r)} strokeWidth="2.5" strokeLinecap="round" />
+            <T x={x + 90} y={98} s={11} c={pnl(r)} w={800} a="middle">{sgn(r)}</T><T x={x + 90} y={106} s={6} c={GRY} w={500} a="middle">1Y return</T>
+            <rect x={x + 12} y={110} width={104} height={17} rx={8.5} fill={C.ink} opacity=".92" /><T x={x + 64} y={121.5} s={8} c="#fff" w={700} a="middle">Preview →</T>
+          </g>
+        );
+      })}
       <Panel x={12} y={142} w={416} h={46} />
-      {[0, 1, 2, 3].map((k) => (<g key={k}><Dot x={32 + k * 100} y={165} c={[C.sky, C.pink, C.mint, C.peach][k]} r={6} /><Skel x={44 + k * 100} y={158} w={44} h={5} /><Skel x={44 + k * 100} y={168} w={28} h={5} c={k % 2 ? C.red : C.green} /></g>))}
+      <T x={24} y={158} s={7.5} c={INK} w={700}>More baskets</T>
+      {strip.map(([l, v], k) => (<g key={l}><Dot x={32 + k * 102} y={174} c={[C.peach, C.pink, C.mint, C.sky][k]} r={5} /><T x={42 + k * 102} y={172} s={7.5} c={INK} w={600}>{l}</T><T x={42 + k * 102} y={182} s={7} c={pnl(v)} w={700}>{sgn(v)} 1Y</T></g>))}
     </>
   );
 }
 
 function Trades() {
+  const rows: [string, number, string, string, number][] = [['NOVA', 25, '1,240', '1,312', 1800], ['ORBIT', 10, '2,150', '2,098', -520], ['ZENO', 40, '318', '341', 920], ['KITE', 15, '905', '878', -405], ['LUMA', 60, '142', '151', 540], ['APEX', 8, '3,420', '3,515', 760]];
+  const hx = [46, 176, 244, 312];
   return (
     <>
       <Panel x={12} y={12} w={416} h={176} />
-      <g>{[0, 1, 2, 3, 4].map((k) => <g key={k}><Skel x={28 + k * 78} y={26} w={44} h={5} c={C.ink} /></g>)}</g>
-      {[0, 1, 2, 3, 4, 5].map((k) => (
-        <g key={k} className="fa-slide" style={d(k, 0.3)}>
-          <rect x={20} y={42 + k * 24} width={400} height={20} rx={8} fill={k % 2 ? C.bg : '#fff'} />
-          <Dot x={34} y={52 + k * 24} c={[C.sky, C.pink, C.mint, C.peach, C.ink, C.sky][k]} r={5} />
-          <Skel x={46} y={49 + k * 24} w={52} h={5} />
-          {[0, 1, 2].map((m) => <g key={m}><Skel x={176 + m * 78} y={49 + k * 24} w={34 + ((k + m) % 3) * 8} h={5} /></g>)}
-          <rect x={366} y={46 + k * 24} width={46} height={12} rx={6} fill={k % 3 === 1 ? C.red : C.green} opacity=".85" />
+      {['Symbol', 'Qty', 'Avg price', 'LTP'].map((h, k) => <T key={h} x={hx[k]} y={29} s={7.5} c={C.ink} w={700}>{h}</T>)}
+      <T x={412} y={29} s={7.5} c={C.ink} w={700} a="end">P&amp;L</T>
+      {rows.map(([s, q, avg, ltp, p], k) => (
+        <g key={s} className="fa-slide" style={d(k, 0.3)}>
+          <rect x={20} y={36 + k * 25} width={400} height={21} rx={8} fill={k % 2 ? C.bg : '#fff'} />
+          <Dot x={34} y={46.5 + k * 25} c={[C.sky, C.pink, C.mint, C.peach, C.ink, C.sky][k]} r={5} />
+          <T x={46} y={50 + k * 25} s={8.5} c={INK} w={700}>{s}</T>
+          <T x={176} y={50 + k * 25} s={8} w={500}>{q}</T><T x={244} y={50 + k * 25} s={8} w={500}>₹{avg}</T><T x={312} y={50 + k * 25} s={8} w={500}>₹{ltp}</T>
+          <rect x={360} y={40 + k * 25} width={52} height={13} rx={6.5} fill={pnl(p)} opacity=".9" />
+          <T x={386} y={49.5 + k * 25} s={7.5} c="#fff" w={800} a="middle">{p >= 0 ? '+' : '−'}₹{Math.abs(p)}</T>
         </g>
       ))}
     </>
@@ -180,90 +216,113 @@ function Trades() {
 }
 
 function Journal() {
+  const notes: [string, string, string][] = [['Sample log day', 'Nov 24 · Log', C.peach], ['Breakout review', 'Nov 23 · Trade', C.sky], ['Weekly recap', 'Nov 21 · Recap', C.mint]];
+  const body = ['How you felt before the market', 'Process wins and slips', 'What went to plan, what did not', "Tomorrow's focus"];
   return (
     <>
-      <Panel x={12} y={12} w={104} h={176} />
-      {[0, 1, 2].map((k) => (<g key={k} className="fa-slide" style={d(k, 0.3)}><rect x={20} y={22 + k * 44} width={88} height={36} rx={9} fill={k === 0 ? '#e7e3ff' : C.bg} /><Skel x={28} y={30 + k * 44} w={50} h={5} c={C.ink} /><Skel x={28} y={41 + k * 44} w={66} h={4} /><rect x={28} y={49 + k * 44} width={20} height={5} rx={2.5} fill={[C.peach, C.sky, C.mint][k]} /></g>))}
-      <Panel x={124} y={12} w={218} h={176} />
-      <Skel x={140} y={26} w={84} h={8} c={C.ink} />
-      {[0, 1, 2, 3, 4].map((k) => (<rect key={k} className="fa-growx" style={d(k, 0.35)} x={140} y={48 + k * 18} width={[184, 170, 150, 176, 96][k]} height={6} rx={3} fill={C.skel} />))}
-      <rect className="fa-blink" x={238} y={138} width="2.5" height="12" rx="1" fill={C.ink} />
-      {[0, 1, 2, 3].map((k) => <rect key={k} x={140 + k * 46} y={160} width={40} height={14} rx={7} fill={[C.pink, C.sky, C.mint, C.peach][k]} opacity=".5" />)}
-      <Panel x={350} y={12} w={78} h={176} />
-      {Array.from({ length: 20 }, (_, k) => <circle key={k} className={k % 5 === 2 ? 'fa-pulse' : undefined} style={d(k, 0.17)} cx={364 + (k % 4) * 17} cy={34 + Math.floor(k / 4) * 20} r="5" fill={k % 5 === 2 ? C.mint : C.line} />)}
-      <rect x={360} y={142} width={58} height={30} rx={9} fill={C.bg} stroke={C.line} /><Skel x={368} y={152} w={34} h={5} /><Skel x={368} y={161} w={24} h={4} c={C.green} />
+      <Panel x={12} y={12} w={112} h={176} />
+      {notes.map(([t, s, c], k) => (<g key={t} className="fa-slide" style={d(k, 0.3)}><rect x={20} y={22 + k * 52} width={96} height={44} rx={9} fill={k === 0 ? '#e7e3ff' : C.bg} /><T x={28} y={37 + k * 52} s={7.5} c={INK} w={700}>{t}</T><T x={28} y={48 + k * 52} s={6.5} c={GRY} w={500}>{s}</T><rect x={28} y={54 + k * 52} width={26} height={7} rx={3.5} fill={c} opacity=".7" /></g>))}
+      <Panel x={132} y={12} w={208} h={176} />
+      <T x={146} y={30} s={9} c={INK} w={800}>Sample log day</T><T x={146} y={40} s={6.5} c={GRY} w={500}>Tue, Nov 24 · 57 words</T>
+      {body.map((l, k) => (<g key={l} className="fa-slide" style={d(k, 0.5)}><circle cx={150} cy={61 + k * 19} r="2" fill={C.ink} /><T x={158} y={64 + k * 19} s={7.5} c="#4b4b6b" w={500}>{l}</T></g>))}
+      <rect className="fa-blink" x={232} y={132} width="2.5" height="11" rx="1" fill={C.ink} />
+      {['#plan', '#setup', '#risk', '#review'].map((t, k) => (<g key={t}><rect x={146 + k * 46} y={156} width={42} height={15} rx={7.5} fill={[C.pink, C.sky, C.mint, C.peach][k]} opacity=".4" /><T x={167 + k * 46} y={166} s={7} c={INK} w={600} a="middle">{t}</T></g>))}
+      <Panel x={348} y={12} w={80} h={176} />
+      <T x={388} y={28} s={7.5} c={INK} w={700} a="middle">Nov 2026</T>
+      {Array.from({ length: 20 }, (_, k) => <circle key={k} className={k % 5 === 2 ? 'fa-pulse' : undefined} style={d(k, 0.17)} cx={362 + (k % 4) * 18} cy={44 + Math.floor(k / 4) * 18} r="5.5" fill={k % 5 === 2 ? C.mint : C.line} />)}
+      <rect x={356} y={140} width={64} height={38} rx={9} fill={C.bg} stroke={C.line} /><T x={388} y={154} s={7} c={GRY} w={500} a="middle">2 trades</T><T x={388} y={169} s={10} c={C.green} w={800} a="middle">+₹3,120</T>
     </>
   );
 }
 
 function MarketDashboard() {
-  const l1 = series([0.3, 0.5, 0.38, 0.62, 0.55, 0.8, 0.7, 0.9], 26, 100, 250, 66);
-  const l2 = series([0.35, 0.4, 0.5, 0.45, 0.58, 0.52, 0.66, 0.6], 26, 100, 250, 66);
+  const l1 = series([0.3, 0.5, 0.38, 0.62, 0.55, 0.8, 0.7, 0.9], 26, 98, 250, 62);
+  const l2 = series([0.35, 0.4, 0.5, 0.45, 0.58, 0.52, 0.66, 0.6], 26, 98, 250, 62);
+  const idx: [string, string, number][] = [['Index 50', '25,963', 0.11], ['Bank index', '54,296', 0.22], ['IT index', '38,410', -0.51], ['Pharma index', '21,845', 0.29]];
+  const mv: [string, number][] = [['NOVA', 6.2], ['ORBIT', -2.1], ['ZENO', 3.2], ['KITE', -1.5], ['LUMA', 2.4]];
   return (
     <>
-      {[12, 116, 220, 324].map((x, i) => (
-        <g key={x} className="fa-slide" style={d(i)}><Panel x={x} y={12} w={104} h={42} r={10} /><Skel x={x + 10} y={20} w={42} h={5} /><Skel x={x + 10} y={30} w={34} h={7} c={C.ink} />
-          <path d={smooth(series([0.4, 0.6, 0.5, 0.8, 0.6, 0.9], x + 56, 22, 38, 20))} fill="none" stroke={i % 3 === 2 ? C.red : C.green} strokeWidth="2" strokeLinecap="round" /></g>
+      {idx.map(([n, v, p], i) => (
+        <g key={n} className="fa-slide" style={d(i)}><Panel x={12 + i * 104} y={10} w={100} h={44} r={10} /><T x={21 + i * 104} y={23} s={6.5} c={GRY} w={600}>{n}</T><T x={21 + i * 104} y={37} s={10.5} c={INK} w={800}>{v}</T><T x={21 + i * 104} y={48} s={7} c={pnl(p)} w={700}>{sgn(p, 2)}</T>
+          <path d={smooth(series([0.4, 0.6, 0.5, 0.8, 0.6, 0.9].map((q) => (p < 0 ? 1 - q : q)), 12 + i * 104 + 58, 22, 34, 18))} fill="none" stroke={pnl(p)} strokeWidth="2" strokeLinecap="round" /></g>
       ))}
-      <Panel x={12} y={62} w={282} h={126} /><Grid x={26} y={100} w={250} h={66} />
+      <Panel x={12} y={62} w={282} h={126} />
+      <T x={26} y={78} s={8} c={INK} w={700}>Index 50 · intraday</T>
+      <circle cx="196" cy="75" r="3" fill={C.mint} /><T x={202} y={78} s={6.5} c={GRY} w={500}>Index 50</T><circle cx="244" cy="75" r="3" fill={C.sky} /><T x={250} y={78} s={6.5} c={GRY} w={500}>Bank</T>
+      <Grid x={26} y={98} w={250} h={62} />
       <Area pts={l2} c={C.sky} id="fa-m1" h={20} /><Line pts={l2} c={C.sky} w={2} /><Line pts={l1} c={C.mint} i={1} />
+      {['09:15', '11:00', '13:00', '15:00'].map((t, k) => <T key={t} x={34 + k * 80} y={178} s={6.5} c={GRY} w={500} a="middle">{t}</T>)}
       <Panel x={302} y={62} w={126} h={126} />
-      <Skel x={314} y={74} w={50} h={6} c={C.ink} />
-      {[0, 1, 2, 3, 4].map((k) => (<g key={k} className="fa-slide" style={d(k, 0.25)}><path d={k % 2 ? 'M322 100l5 8h-10z' : 'M322 108l5-8h-10z'} fill={k % 2 ? C.red : C.green} transform={`translate(0 ${k * 17 - 10})`} /><Skel x={334} y={92 + k * 17} w={44} h={5} /><Skel x={384} y={92 + k * 17} w={32} h={5} c={k % 2 ? C.red : C.green} /></g>))}
+      <T x={314} y={78} s={8} c={INK} w={700}>Top movers</T>
+      {mv.map(([n, p], k) => (<g key={n} className="fa-slide" style={d(k, 0.25)}><path d={p >= 0 ? 'M319 93l4.5 7h-9z' : 'M319 100l4.5-7h-9z'} fill={pnl(p)} transform={`translate(0 ${k * 17 - 1})`} /><T x={330} y={100 + k * 17} s={8} c={INK} w={700}>{n}</T><T x={418} y={100 + k * 17} s={8} c={pnl(p)} w={700} a="end">{sgn(p)}</T></g>))}
     </>
   );
 }
 
 function PaperTrading() {
+  const wl: [string, string, number][] = [['NOVA', '402.9', 6.2], ['ORBIT', '2,098', -2.1], ['ZENO', '341.2', 3.2], ['KITE', '878.4', -1.5], ['LUMA', '151.0', 2.4], ['APEX', '3,515', 0.9]];
+  const pos: [string, string, string, number][] = [['NOVA', '25 qty', '₹1,240', 1.4], ['ORBIT', '10 qty', '₹2,150', -2.4], ['ZENO', '40 qty', '₹318', 7.2]];
   return (
     <>
       <Panel x={12} y={12} w={140} h={176} />
-      {[0, 1, 2, 3, 4, 5].map((k) => (<g key={k} className="fa-slide" style={d(k, 0.25)}><Skel x={24} y={26 + k * 26} w={44} h={6} /><Skel x={24} y={37 + k * 26} w={26} h={4} /><Skel x={102} y={29 + k * 26} w={38} h={6} c={k % 2 ? C.red : C.green} /></g>))}
-      <Panel x={160} y={12} w={268} h={70} />
-      <rect x={172} y={24} width={62} height={20} rx={10} fill="#e7e3ff" /><Skel x={184} y={31} w={38} h={5} c={C.ink} />
-      <Skel x={172} y={54} w={96} h={12} c={C.ink} /><Skel x={172} y={70} w={54} h={5} />
-      <g className="fa-float"><rect x={340} y={24} width={76} height={24} rx={12} fill={C.mint} /><Skel x={358} y={33} w={40} h={5} c="#fff" /></g>
-      <g className="fa-float" style={d(3)}><rect x={340} y={52} width={76} height={24} rx={12} fill={C.red} /><Skel x={358} y={61} w={40} h={5} c="#fff" /></g>
-      <Panel x={160} y={90} w={268} h={98} />
-      {[0, 1, 2].map((k) => (<g key={k} className="fa-slide" style={d(k, 0.4)}><Dot x={178} y={110 + k * 28} c={[C.sky, C.pink, C.peach][k]} r={6} /><Skel x={192} y={106 + k * 28} w={54} h={6} /><Skel x={272} y={106 + k * 28} w={40} h={6} /><rect x={340} y={103 + k * 28} width={74} height={14} rx={7} fill={k === 1 ? C.red : C.green} opacity=".85" /></g>))}
+      <T x={24} y={28} s={8} c={INK} w={700}>Watchlist</T>
+      {wl.map(([n, p, c], k) => (<g key={n} className="fa-slide" style={d(k, 0.25)}><T x={24} y={46 + k * 24} s={8.5} c={INK} w={700}>{n}</T><T x={24} y={55 + k * 24} s={6} c={GRY} w={500}>NSE</T><T x={140} y={46 + k * 24} s={8} c={pnl(c)} w={700} a="end">₹{p}</T><T x={140} y={55 + k * 24} s={6.5} c={pnl(c)} w={500} a="end">{sgn(c)}</T></g>))}
+      <Panel x={160} y={12} w={268} h={72} />
+      <rect x={172} y={22} width={64} height={17} rx={8.5} fill="#e7e3ff" /><T x={204} y={33.5} s={7} c={C.ink} w={700} a="middle">Paper wallet</T>
+      <T x={172} y={62} s={16} c={INK} w={800}>₹1,00,000</T><T x={172} y={76} s={7} c={GRY} w={500}>Virtual cash · practice only</T>
+      <g className="fa-float"><rect x={338} y={20} width={78} height={25} rx={12.5} fill={C.mint} /><T x={377} y={36.5} s={9} c="#fff" w={800} a="middle">BUY</T></g>
+      <g className="fa-float" style={d(3)}><rect x={338} y={50} width={78} height={25} rx={12.5} fill={C.red} /><T x={377} y={66.5} s={9} c="#fff" w={800} a="middle">SELL</T></g>
+      <Panel x={160} y={92} w={268} h={96} />
+      <T x={172} y={108} s={8} c={INK} w={700}>Positions</T><T x={418} y={108} s={7} c={GRY} w={500} a="end">Today's P&amp;L <tspan fill={C.green} fontWeight={800}>+₹920</tspan></T>
+      {pos.map(([n, q, a, p], k) => (<g key={n} className="fa-slide" style={d(k, 0.4)}><Dot x={178} y={126 + k * 22} c={[C.sky, C.pink, C.peach][k]} r={5.5} /><T x={190} y={129 + k * 22} s={8.5} c={INK} w={700}>{n}</T><T x={252} y={129 + k * 22} s={7.5} c="#4b4b6b" w={500}>{q}</T><T x={306} y={129 + k * 22} s={7.5} c="#4b4b6b" w={500}>{a}</T><rect x={362} y={118 + k * 22} width={54} height={15} rx={7.5} fill={pnl(p)} opacity=".9" /><T x={389} y={128.5 + k * 22} s={7.5} c="#fff" w={800} a="middle">{sgn(p)}</T></g>))}
     </>
   );
 }
 
 const CANDLES: [number, number, number, number][] = [[.4, .6, .35, .65], [.55, .45, .4, .6], [.5, .7, .45, .75], [.65, .55, .5, .72], [.6, .78, .55, .82], [.72, .66, .6, .8], [.68, .86, .62, .9], [.8, .7, .66, .88], [.74, .92, .7, .95], [.88, .8, .76, .94]];
 function StockAnalysis() {
+  const m: [string, string][] = [['P/E ratio', '24.5'], ['ROE', '18.2%'], ['Dividend yield', '1.2%'], ['52-week high', '₹1,420'], ['Market cap', '₹82,400 Cr']];
   return (
     <>
-      <Panel x={12} y={12} w={296} h={176} /><Grid x={26} y={30} w={268} h={130} n={5} />
+      <Panel x={12} y={12} w={296} h={176} />
+      <T x={26} y={30} s={9} c={INK} w={800}>Sample Co</T><T x={78} y={30} s={7} c={GRY} w={500}>1Y · daily</T><T x={294} y={30} s={10} c={C.green} w={800} a="end">₹1,386 +2.4%</T>
+      <Grid x={26} y={44} w={268} h={116} n={5} />
       {CANDLES.map(([o, c, lo, hi], i) => {
-        const x = 34 + i * 27, top = 150 - Math.max(o, c) * 120, bot = 150 - Math.min(o, c) * 120, up = c >= o;
+        const x = 36 + i * 26, top = 152 - Math.max(o, c) * 100, bot = 152 - Math.min(o, c) * 100, up = c >= o;
         return (
           <g key={i} className="fa-grow" style={d(i, 0.18)}>
-            <line x1={x + 7} x2={x + 7} y1={150 - hi * 120} y2={150 - lo * 120} stroke={up ? C.green : C.red} strokeWidth="2" strokeLinecap="round" />
+            <line x1={x + 7} x2={x + 7} y1={152 - hi * 100} y2={152 - lo * 100} stroke={up ? C.green : C.red} strokeWidth="2" strokeLinecap="round" />
             <rect x={x} y={top} width={14} height={Math.max(6, bot - top)} rx={4} fill={up ? C.green : C.red} />
           </g>
         );
       })}
-      <Line pts={series([0.4, 0.45, 0.52, 0.55, 0.62, 0.66, 0.72, 0.78], 34, 30, 250, 120)} c={C.ink} w={2} dash="1" />
+      <Line pts={series([0.4, 0.45, 0.52, 0.55, 0.62, 0.66, 0.72, 0.78], 36, 52, 244, 100)} c={C.ink} w={2} dash="1" />
+      {['Jan', 'Mar', 'May', 'Jul', 'Sep'].map((t, k) => <T key={t} x={44 + k * 62} y={176} s={6.5} c={GRY} w={500} a="middle">{t}</T>)}
       <Panel x={316} y={12} w={112} h={176} />
-      {[0, 1, 2, 3, 4].map((k) => (<g key={k} className="fa-slide" style={d(k, 0.3)}><Skel x={328} y={26 + k * 32} w={44} h={5} /><Skel x={328} y={37 + k * 32} w={64} h={9} c={[C.ink, C.mint, C.pink, C.peach, C.sky][k]} /></g>))}
+      <T x={328} y={28} s={8} c={INK} w={700}>Key metrics</T>
+      {m.map(([l, v], k) => (<g key={l} className="fa-slide" style={d(k, 0.3)}><T x={328} y={46 + k * 28} s={6.5} c={GRY} w={500}>{l}</T><T x={328} y={59 + k * 28} s={11} c={[C.ink, C.green, C.pink, C.peach, C.sky][k] === C.ink ? INK : INK} w={800}>{v}</T><rect x={328} y={63 + k * 28} width={22} height={3} rx={1.5} fill={[C.ink, C.mint, C.pink, C.peach, C.sky][k]} /></g>))}
     </>
   );
 }
 
+const SEC = ['IT', 'Bank', 'Auto', 'FMCG', 'Pharma', 'Metal', 'Energy', 'Infra', 'Realty', 'Media', 'PSU', 'Finance', 'Cons', 'Chem', 'Telecom', 'Health', 'Oil', 'Capital', 'Power', 'Defence', 'Retail', 'Textile', 'Paper', 'Hotels'];
+const MON = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 function MarketHeatmap() {
-  const cols = 8, rows = 3;
+  const pct = (i: number) => (((i * 37 + 11) % 41) - 17) / 10;
+  const mv = (i: number) => (((i * 53 + 7) % 160) - 50) / 10;
   return (
     <>
-      <Panel x={12} y={12} w={416} h={92} />
-      {Array.from({ length: cols * rows }, (_, i) => {
-        const x = 22 + (i % cols) * 50, y = 22 + Math.floor(i / cols) * 26, g = (i * 7 + 3) % 5 > 1;
-        return <rect key={i} className="fa-pulse" style={d(i, 0.15)} x={x} y={y} width={46} height={22} rx={7} fill={g ? C.green : C.red} opacity={0.4 + ((i * 3) % 5) * 0.1} />;
+      <Panel x={12} y={12} w={416} h={96} />
+      <T x={24} y={25} s={7.5} c={INK} w={700}>Sector heatmap</T>
+      {SEC.map((n, i) => {
+        const x = 22 + (i % 8) * 50, y = 30 + Math.floor(i / 8) * 25, p = pct(i);
+        return <g key={n} className="fa-pulse" style={d(i, 0.15)}><rect x={x} y={y} width={46} height={22} rx={7} fill={pnl(p)} opacity={0.38 + Math.min(Math.abs(p), 2.4) * 0.14} /><T x={x + 23} y={y + 10} s={6.5} c={INK} w={800} a="middle">{n}</T><T x={x + 23} y={y + 18.5} s={6} c={INK} w={600} a="middle">{sgn(p)}</T></g>;
       })}
-      <Panel x={12} y={112} w={416} h={76} />
+      <Panel x={12} y={114} w={416} h={74} />
+      <T x={24} y={126} s={7.5} c={INK} w={700}>Monthly returns</T>
       {Array.from({ length: 24 }, (_, i) => {
-        const x = 22 + (i % 12) * 33, y = 124 + Math.floor(i / 12) * 28, g = (i * 5 + 2) % 7 > 2;
-        return <g key={i} className="fa-slide" style={d(i, 0.12)}><rect x={x} y={y} width={29} height={22} rx={6} fill={g ? '#d8f6ec' : '#ffe1e6'} /><Skel x={x + 6} y={y + 8} w={17} h={5} c={g ? C.green : C.red} /></g>;
+        const col = i % 12, row = Math.floor(i / 12), x = 22 + col * 33, y = 142 + row * 22, v = mv(i);
+        return <g key={i} className="fa-slide" style={d(i, 0.12)}>{row === 0 && <T x={x + 14.5} y={137} s={6} c={GRY} w={600} a="middle">{MON[col]}</T>}<rect x={x} y={y} width={29} height={19} rx={6} fill={v >= 0 ? '#d8f6ec' : '#ffe1e6'} /><T x={x + 14.5} y={y + 12.5} s={7} c={v >= 0 ? '#0b7a5e' : '#b4225f'} w={700} a="middle">{v.toFixed(1)}</T></g>;
       })}
     </>
   );

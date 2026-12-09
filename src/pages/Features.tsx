@@ -174,7 +174,7 @@ export default function Features() {
                     <h2 id={`group-${g.id}`} className="mb-4 flex items-center gap-3 font-display text-xl font-bold">
                       <span className="h-3 w-3 rounded-full" style={{ background: s.edge }} aria-hidden /> {g.label}
                     </h2>
-                    <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                    <div className="grid gap-5 md:grid-cols-2">
                       {SHOWCASE_FEATURES.filter((f) => f.group === g.id).map((f) => {
                         const Icon = FEATURE_ICON[f.id] ?? LayoutDashboard;
                         return (
@@ -195,7 +195,7 @@ export default function Features() {
                                   <span className="h-2 w-2 rounded-full bg-[#ffd166]" />
                                   <span className="h-2 w-2 rounded-full bg-[#5fdcb4]" />
                                   <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-[#dcf6ee] px-2 py-0.5 text-[0.6rem] font-bold uppercase tracking-wide text-[#0b7a5e]">
-                                    <LiveDot /> App preview
+                                    <LiveDot /> Sample data
                                   </span>
                                 </div>
                                 <div className="aspect-[440/200] overflow-hidden bg-[#faf9ff]">
