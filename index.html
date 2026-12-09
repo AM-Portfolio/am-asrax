@@ -10,6 +10,12 @@
     /* Apply the saved theme before first paint (no flash). Dark is the default brand theme. */
     (function () {
       var LIGHT_THEME_ENABLED = false; /* keep in sync with src/lib/theme.tsx */
+      /* Only the /features index page is light (studio look); every other page stays dark. */
+      if (/^\/features\/?$/.test(location.pathname)) {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f8fafc');
+        return;
+      }
       if (!LIGHT_THEME_ENABLED) { document.documentElement.dataset.theme = 'dark'; return; }
       try {
         var t = localStorage.getItem('asrax-theme');

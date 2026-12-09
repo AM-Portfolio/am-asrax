@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import {
@@ -44,9 +45,24 @@ const GROUP_TINT: Record<string, string> = {
 };
 
 /** Rounded white card used across the studio layout. Fixed colours so it reads the same in light and dark theme. */
-const CARD = 'rounded-3xl bg-white text-[#1b1b2f] shadow-[0_10px_30px_rgba(76,60,140,0.10)]';
+const CARD = 'rounded-3xl bg-[#ffffff] text-[#1b1b2f] shadow-[0_10px_30px_rgba(76,60,140,0.10)]';
+
+/** This page alone uses the light theme; restore dark when leaving (the rest of the site is dark-only). */
+function useLightPage() {
+  useEffect(() => {
+    const root = document.documentElement;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    root.dataset.theme = 'light';
+    meta?.setAttribute('content', '#f8fafc');
+    return () => {
+      root.dataset.theme = 'dark';
+      meta?.setAttribute('content', '#06101c');
+    };
+  }, []);
+}
 
 export default function Features() {
+  useLightPage();
   const count = SHOWCASE_FEATURES.length;
   return (
     <>
@@ -64,7 +80,7 @@ export default function Features() {
           <div className="lg:grid lg:grid-cols-[6.5rem_minmax(0,1fr)] lg:gap-5">
             {/* Icon rail: every item is a real link */}
             <nav aria-label="Features" className={`${CARD} mb-4 flex gap-2 overflow-x-auto p-2 lg:sticky lg:top-24 lg:mb-0 lg:h-fit lg:flex-col lg:overflow-visible lg:py-4`}>
-              <span className="hidden self-center rounded-full bg-gradient-to-br from-[#3b82f6] to-[#7c3aed] p-3 text-white lg:block" aria-hidden><Sparkles className="h-5 w-5" /></span>
+              <span className="hidden self-center rounded-full bg-gradient-to-br from-[#3b82f6] to-[#7c3aed] p-3 text-[#ffffff] lg:block" aria-hidden><Sparkles className="h-5 w-5" /></span>
               {FEATURE_GROUPS.map((g) => (
                 <div key={g.id} className="flex gap-2 lg:flex-col lg:border-t lg:border-[#ece9f7] lg:pt-2">
                   {SHOWCASE_FEATURES.filter((f) => f.group === g.id).map((f) => {
@@ -98,7 +114,7 @@ export default function Features() {
                     <span className="rounded-full bg-[#ffeed2] px-3 py-1 text-[#b45309]">Informational tools, not advice</span>
                   </div>
                 </div>
-                <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-full bg-[#4f46e5] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#4338ca]">
+                <a href={APP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-full bg-[#4f46e5] px-5 py-2.5 text-sm font-semibold text-[#ffffff] transition hover:bg-[#4338ca]">
                   Open AM Investment
                 </a>
               </header>
@@ -130,7 +146,12 @@ export default function Features() {
                           <img src={f.image} srcSet={hdSrcSet(f.image)} alt={f.alt} loading="lazy" decoding="async" className="h-full w-full object-cover object-left-top transition duration-500 group-hover:scale-[1.03]" />
                         </div>
                         <div className="flex flex-1 flex-col p-4">
-                          <h3 className="font-display text-base font-bold">{f.name}</h3>
+                          <div className="flex items-center gap-2.5">
+                            <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${GROUP_TINT[g.id]}`} aria-hidden>
+                              {(() => { const FI = FEATURE_ICON[f.id] ?? LayoutDashboard; return <FI className="h-[1.15rem] w-[1.15rem]" />; })()}
+                            </span>
+                            <h3 className="font-display text-base font-bold">{f.name}</h3>
+                          </div>
                           <p className="mt-1.5 flex-1 text-sm leading-6 text-[#5b5b7a]">{featureSummary(f)}</p>
                           <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#4f46e5]">View feature <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden /></span>
                         </div>
