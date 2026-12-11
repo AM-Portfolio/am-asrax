@@ -13,6 +13,7 @@ import { YMYL_DISCLAIMER } from './content/intentPages';
 import StepArt from '../components/StepsArt';
 import FeatureArt from '../components/FeatureArt';
 import { PhoneShot } from '../components/DeviceShots';
+import HeroScene from '../components/HeroScene';
 import GetStartedButtons from '../components/GetStartedButtons';
 import AppDownloadSection from './sections/AppDownloadSection';
 import FaqSection from './sections/FaqSection';
@@ -123,6 +124,7 @@ export default function HomeGroww() {
       {/* Hero */}
       <section aria-labelledby="home-hero" className="relative overflow-clip bg-[#ffffff] px-4 pb-14 pt-24 sm:px-6 sm:pb-20 sm:pt-28 lg:px-10 lg:pb-28 lg:pt-36">
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 sm:gap-14 lg:grid-cols-[1fr_1.05fr]">
+          <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, ease: EASE }} className="-mb-4 sm:hidden" aria-hidden={false}><HeroScene /></motion.div>
           <div>
             <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }} className="inline-flex items-center gap-2 rounded-full border border-[#e6e8ee] bg-[#ffffff] px-4 py-1.5 text-sm font-semibold text-[#4f46e5]">
               <Sparkles className="h-4 w-4" aria-hidden /> AM Investment by ASRAX
@@ -130,7 +132,7 @@ export default function HomeGroww() {
             <motion.h1 id="home-hero" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.08 }} className="mt-6 font-display text-4xl font-bold leading-[1.08] tracking-tight text-[#101426] sm:text-5xl lg:text-[3.6rem]">
               Your investments, <span className="text-[#4f46e5]">clearly</span> in one place.
             </motion.h1>
-            <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.16 }} className="mt-6 max-w-xl text-lg leading-8 text-[#5a6078]">
+            <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.16 }} className="sr-only mt-6 max-w-xl text-lg leading-8 text-[#5a6078] sm:not-sr-only">
               Portfolio, market, paper trading and a trade journal. One place.
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.24 }}>
@@ -147,8 +149,7 @@ export default function HomeGroww() {
             </motion.div>
           </div>
 
-          <motion.div initial={{ opacity: 0, y: 28, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.8, ease: EASE, delay: 0.2 }} className="group relative">
-            <PhoneShot src="/assets/products/feat-dashboard-mob.webp" alt="AM Investment dashboard on mobile: portfolio value, performance chart and health score" className="sm:hidden" eager />
+          <motion.div initial={{ opacity: 0, y: 28, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.8, ease: EASE, delay: 0.2 }} className="group relative hidden sm:block">
             <ArtFrame id="dashboard" label="Dashboard: sample portfolio overview with performance chart and health score" className="mx-auto hidden max-w-[36rem] sm:block lg:max-w-none" />
             <Float className="absolute -left-4 bottom-8 hidden sm:block lg:-left-10" delay={0.4}>
               <Chip icon={<TrendingUp className="h-5 w-5" />} title="Sample portfolio" value="+4.2% this month" tone="#0b9f7a" />
