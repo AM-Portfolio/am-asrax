@@ -186,8 +186,8 @@ export default function HomeGroww() {
           <Stagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {SHOWCASE_FEATURES.map((f) => (
               <StaggerItem key={f.id}>
-                <Link to={featurePath(f.id)} className="group block h-full rounded-2xl border border-[#eceffa] bg-[#ffffff] p-6 transition duration-200 hover:-translate-y-1 hover:border-[#c7c3fb] hover:shadow-[0_18px_40px_rgba(79,70,229,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f46e5] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                  <div className="aspect-[440/200] overflow-hidden rounded-xl border border-[#eef0f4] bg-[#ffffff]" aria-hidden><FeatureArt id={f.id} label="" /></div>
+                <Link to={featurePath(f.id)} className="group block h-full rounded-2xl bg-[#ffffff] p-5 shadow-[0_1px_2px_rgba(16,20,38,0.04),0_8px_24px_rgba(16,20,38,0.05)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(79,70,229,0.14)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f46e5] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                  <div className="aspect-[440/200] overflow-hidden rounded-xl bg-[#f7f8fc]" aria-hidden><FeatureArt id={f.id} label="" /></div>
                   <h3 className="mt-4 flex items-center justify-between font-display text-lg font-bold text-[#101426]">
                     {f.name}
                     <ArrowRight className="h-4 w-4 text-[#4f46e5] transition duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />
