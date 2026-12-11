@@ -12,6 +12,7 @@ import { FEATURE_GROUPS, SHOWCASE_FEATURES, featurePath, featureSummary } from '
 import { YMYL_DISCLAIMER } from './content/intentPages';
 import StepArt from '../components/StepsArt';
 import FeatureArt from '../components/FeatureArt';
+import { PhoneShot } from '../components/DeviceShots';
 import GetStartedButtons from '../components/GetStartedButtons';
 import AppDownloadSection from './sections/AppDownloadSection';
 import FaqSection from './sections/FaqSection';
@@ -42,7 +43,7 @@ function ProductExplorer() {
   const active = items.find((f) => f.id === pick[group]) ?? items[0];
 
   return (
-    <section aria-labelledby="home-explore" className="bg-[#ffffff] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+    <section aria-labelledby="home-explore" className="bg-[#ffffff] px-4 py-14 sm:px-6 sm:py-20 lg:px-10 lg:py-28">
       <div className="mx-auto max-w-7xl">
         <Reveal>
           <h2 id="home-explore" className="max-w-2xl font-display text-3xl font-bold tracking-tight text-[#101426] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
@@ -51,7 +52,7 @@ function ProductExplorer() {
           
         </Reveal>
 
-        <div role="tablist" aria-label="Product areas" className="mt-10 flex flex-wrap gap-2">
+        <div role="tablist" aria-label="Product areas" className="-mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:mt-10 sm:flex-wrap sm:overflow-visible sm:px-0">
           {FEATURE_GROUPS.map((g) => {
             const on = g.id === group;
             return (
@@ -60,7 +61,7 @@ function ProductExplorer() {
                 role="tab"
                 aria-selected={on}
                 onClick={() => setGroup(g.id)}
-                className={`relative min-h-11 rounded-full px-5 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f46e5] ${on ? 'text-[#ffffff]' : 'bg-[#f2f3fa] text-[#3b4160] hover:bg-[#e8eaf7]'}`}
+                className={`relative min-h-11 shrink-0 rounded-full px-5 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f46e5] ${on ? 'text-[#ffffff]' : 'bg-[#f2f3fa] text-[#3b4160] hover:bg-[#e8eaf7]'}`}
               >
                 {on && <motion.span layoutId="tab-pill" className="absolute inset-0 rounded-full bg-[#4f46e5]" transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }} />}
                 <span className="relative">{g.label}</span>
@@ -70,15 +71,15 @@ function ProductExplorer() {
         </div>
 
         <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-[0.85fr_1.15fr]">
-          <ul className="flex flex-col gap-2" aria-label="Tools in this area">
+          <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0" aria-label="Tools in this area">
             {items.map((f) => {
               const on = f.id === active.id;
               return (
-                <li key={f.id}>
+                <li key={f.id} className="shrink-0 lg:shrink">
                   <button
                     onClick={() => setPick((p) => ({ ...p, [group]: f.id }))}
                     aria-pressed={on}
-                    className={`w-full rounded-2xl border p-5 text-left transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f46e5] motion-reduce:transition-none ${on ? 'border-[#4f46e5] bg-[#ffffff] shadow-[0_8px_22px_rgba(16,20,38,0.08)]' : 'border-[#eceffa] bg-[#ffffff] hover:border-[#d3d6ec]'}`}
+                    className={`w-full whitespace-nowrap rounded-2xl border px-4 py-3 text-left lg:whitespace-normal lg:p-5 transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f46e5] motion-reduce:transition-none ${on ? 'border-[#4f46e5] bg-[#ffffff] shadow-[0_8px_22px_rgba(16,20,38,0.08)]' : 'border-[#eceffa] bg-[#ffffff] hover:border-[#d3d6ec]'}`}
                   >
                     <span className="block font-display text-lg font-bold text-[#101426]">{f.name}</span>
                     
@@ -88,7 +89,7 @@ function ProductExplorer() {
             })}
           </ul>
 
-          <div className="rounded-3xl bg-[#f6f7fa] p-5 sm:p-8">
+          <div className="rounded-3xl bg-[#f6f7fa] p-4 sm:p-8">
             <AnimatePresence mode="wait">
               <motion.div
                 key={active.id}
@@ -98,7 +99,8 @@ function ProductExplorer() {
                 transition={{ duration: 0.32, ease: EASE }}
                 className="group"
               >
-                <ArtFrame id={active.id} label={`${active.name}: sample illustration`} />
+                {active.imageMobile ? <PhoneShot src={active.imageMobile} alt={`${active.name} on mobile`} className="sm:hidden" /> : null}
+                <div className={active.imageMobile ? "hidden sm:block" : ""}><ArtFrame id={active.id} label={`${active.name}: sample illustration`} /></div>
                 <p className="mt-5 line-clamp-2 text-base font-medium leading-7 text-[#171a2b]">{featureSummary(active)}</p>
                 <Link to={featurePath(active.id)} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#4f46e5] hover:text-[#3730a3]">
                   Explore {active.name} <ArrowRight className="h-4 w-4" aria-hidden />
@@ -119,8 +121,8 @@ export default function HomeGroww() {
       <FeatureArtStyles />
 
       {/* Hero */}
-      <section aria-labelledby="home-hero" className="relative overflow-clip bg-[#ffffff] px-4 pb-20 pt-28 sm:px-6 lg:px-10 lg:pb-28 lg:pt-36">
-        <div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1fr_1.05fr]">
+      <section aria-labelledby="home-hero" className="relative overflow-clip bg-[#ffffff] px-4 pb-14 pt-24 sm:px-6 sm:pb-20 sm:pt-28 lg:px-10 lg:pb-28 lg:pt-36">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 sm:gap-14 lg:grid-cols-[1fr_1.05fr]">
           <div>
             <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }} className="inline-flex items-center gap-2 rounded-full border border-[#e6e8ee] bg-[#ffffff] px-4 py-1.5 text-sm font-semibold text-[#4f46e5]">
               <Sparkles className="h-4 w-4" aria-hidden /> AM Investment by ASRAX
@@ -132,11 +134,11 @@ export default function HomeGroww() {
               Portfolio, market, paper trading and a trade journal. One place.
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.24 }}>
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <a href={APP_URL} target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', { cta: 'open_app', location: 'home_hero' })} className={btnPrimary}>
+              <div className="mt-8 flex flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+                <a href={APP_URL} target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', { cta: 'open_app', location: 'home_hero' })} className={`${btnPrimary} justify-center`}>
                   Open AM Investment <ArrowRight className="h-5 w-5" aria-hidden />
                 </a>
-                <Link to="/features" className={btnGhost}>See all features</Link>
+                <Link to="/features" className={`${btnGhost} justify-center`}>See all features</Link>
               </div>
               <StoreBadges location="home_hero" className="mt-7" />
               <p className="mt-6 flex items-center gap-2 text-sm text-[#5a6078]">
@@ -146,7 +148,8 @@ export default function HomeGroww() {
           </div>
 
           <motion.div initial={{ opacity: 0, y: 28, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.8, ease: EASE, delay: 0.2 }} className="group relative">
-            <ArtFrame id="dashboard" label="Dashboard: sample portfolio overview with performance chart and health score" className="mx-auto max-w-[36rem] lg:max-w-none" />
+            <PhoneShot src="/assets/products/feat-dashboard-mob.webp" alt="AM Investment dashboard on mobile: portfolio value, performance chart and health score" className="sm:hidden" eager />
+            <ArtFrame id="dashboard" label="Dashboard: sample portfolio overview with performance chart and health score" className="mx-auto hidden max-w-[36rem] sm:block lg:max-w-none" />
             <Float className="absolute -left-4 bottom-8 hidden sm:block lg:-left-10" delay={0.4}>
               <Chip icon={<TrendingUp className="h-5 w-5" />} title="Sample portfolio" value="+4.2% this month" tone="#0b9f7a" />
             </Float>
@@ -178,16 +181,17 @@ export default function HomeGroww() {
       <ProductExplorer />
 
       {/* All tools */}
-      <section aria-labelledby="home-all" className="bg-[#f6f7fa] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+      <section aria-labelledby="home-all" className="bg-[#f6f7fa] px-4 py-14 sm:px-6 sm:py-20 lg:px-10 lg:py-28">
         <div className="mx-auto max-w-7xl">
           <Reveal>
             <h2 id="home-all" className="font-display text-3xl font-bold tracking-tight text-[#101426] sm:text-4xl">Ten tools, one workspace</h2>
           </Reveal>
-          <Stagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:mx-0 sm:mt-10 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
             {SHOWCASE_FEATURES.map((f) => (
-              <StaggerItem key={f.id}>
+              <StaggerItem key={f.id} className="w-[74%] shrink-0 snap-center sm:w-auto sm:shrink">
                 <Link to={featurePath(f.id)} className="group block h-full rounded-2xl bg-[#ffffff] p-5 shadow-[0_1px_2px_rgba(16,20,38,0.04),0_8px_24px_rgba(16,20,38,0.05)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(79,70,229,0.14)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f46e5] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                  <div className="aspect-[440/200] overflow-hidden rounded-xl bg-[#f7f8fc]" aria-hidden><FeatureArt id={f.id} label="" /></div>
+                  {f.imageMobile ? <div className="aspect-[4/3] overflow-hidden rounded-xl bg-[#f7f8fc] sm:hidden" aria-hidden><img src={f.imageMobile} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-top" /></div> : null}
+                  <div className={`aspect-[440/200] overflow-hidden rounded-xl bg-[#f7f8fc] ${f.imageMobile ? "hidden sm:block" : ""}`} aria-hidden><FeatureArt id={f.id} label="" /></div>
                   <h3 className="mt-4 flex items-center justify-between font-display text-lg font-bold text-[#101426]">
                     {f.name}
                     <ArrowRight className="h-4 w-4 text-[#4f46e5] transition duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />
@@ -200,7 +204,7 @@ export default function HomeGroww() {
       </section>
 
       {/* How it works: three animated scenes, a few words each */}
-      <section aria-labelledby="home-how" className="bg-[#ffffff] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+      <section aria-labelledby="home-how" className="bg-[#ffffff] px-4 py-14 sm:px-6 sm:py-20 lg:px-10 lg:py-28">
         <div className="mx-auto max-w-7xl">
           <Reveal><h2 id="home-how" className="font-display text-3xl font-bold tracking-tight text-[#101426] sm:text-4xl">Start in three steps</h2></Reveal>
           <Stagger className="mt-10 grid gap-6 md:grid-cols-3">

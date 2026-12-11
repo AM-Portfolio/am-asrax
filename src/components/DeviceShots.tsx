@@ -18,9 +18,18 @@ export default function DeviceShots({ web, mobile, alt, eager = false }: { web: 
       </figure>
       {mobile ? (
         <figure className="mx-auto w-[190px] shrink-0 overflow-hidden rounded-[1.6rem] border-[3px] border-[#dfe2ec] bg-[#ffffff] shadow-[0_16px_40px_rgba(16,20,38,0.12)] md:w-[200px]">
-          <img src={mobile} alt={`${alt} (mobile)`} width={400} height={862} loading="lazy" decoding="async" className="block h-auto w-full" />
+          <img src={mobile} alt={`${alt} (mobile)`} width={390} height={850} loading="lazy" decoding="async" className="block h-auto w-full" />
         </figure>
       ) : null}
     </div>
+  );
+}
+
+/** One real mobile screenshot in a slim light phone frame. Used where the desktop-style illustrations would be too small to read. */
+export function PhoneShot({ src, alt, className = '', eager = false }: { src: string; alt: string; className?: string; eager?: boolean }) {
+  return (
+    <figure className={`mx-auto w-[210px] overflow-hidden rounded-[1.6rem] border-[3px] border-[#dfe2ec] bg-[#ffffff] shadow-[0_16px_40px_rgba(16,20,38,0.12)] ${className}`}>
+      <img src={src} alt={alt} width={390} height={850} loading={eager ? 'eager' : 'lazy'} decoding="async" className="block h-auto w-full" />
+    </figure>
   );
 }

@@ -142,7 +142,7 @@ export default function AmiCompanion() {
 
   const [vp, setVp] = useState(() => (typeof window === 'undefined' ? { w: 1200, h: 800 } : { w: window.innerWidth, h: window.innerHeight }));
   const small = vp.w < 640;
-  const S = small ? 84 : 116; // face size in px
+  const S = small ? 68 : 116; // face size in px (smaller on phones so she never crowds the page)
   const home = useCallback(() => ({ x: vp.w - S - 16, y: vp.h - S - (small ? 96 : 70) }), [vp.w, vp.h, S, small]);
   const [layout, setLayout] = useState<Layout>({ side: 'left', v: 'bottom' });
   const tipRef = useRef<Tip | null>(null);
@@ -176,10 +176,12 @@ export default function AmiCompanion() {
   /** Choose a free spot near `pref` (viewport px) and fly there. With `t`, the bubble is kept clear of content too. */
   const plan = useCallback((pref: { x: number; y: number }, t: Tip | null, o: { random?: boolean; fixed?: { x: number; y: number } } = {}) => {
     if (reduce) return;
+    // Phones: she stays docked in the bottom-right corner; the bubble is a bottom card, so nothing is ever covered.
+    if (small) { setPos(home()); if (t) setLayout({ side: 'left', v: 'top' }); return; }
     const r = planSpot({ vw: vp.w, vh: vp.h, S, BW: Math.min(320, vp.w - 24), bubbleH: bubbleHeight(t), withBubble: !!t, small, pref, boxes: contentBoxes(), ...o });
     setPos({ x: r.x, y: r.y });
     if (t) setLayout({ side: r.side, v: r.v }); // keep the last bubble layout when there is no bubble
-  }, [reduce, vp.w, vp.h, S, small]);
+  }, [reduce, vp.w, vp.h, S, small, home]);
 
   /** Fly near `el`: beside a heading (scroll/tour) or above a hovered card. */
   const flyNear = useCallback((el: Element | null | undefined, kind: 'beside' | 'above', t: Tip | null) => {
@@ -348,7 +350,7 @@ export default function AmiCompanion() {
   }, [muted, feel]);
 
   useEffect(() => {
-    if (reduce || muted) return;
+    if (reduce || muted || small) return; // no wandering on phones
     let id: number;
     const hop = () => {
       if (!tip && !tour.current && !dragging && Date.now() > quietUntil.current) {
@@ -359,7 +361,7 @@ export default function AmiCompanion() {
     };
     id = window.setTimeout(hop, rnd(5000, 8000));
     return () => window.clearTimeout(id);
-  }, [reduce, muted, tip, dragging, plan, vp.w, vp.h, feel]);
+  }, [reduce, muted, small, tip, dragging, plan, vp.w, vp.h, feel]);
 
   useEffect(() => { posRef.current = pos; tipRef.current = tip ?? tipRef.current; }, [pos, tip]);
 
@@ -418,7 +420,7 @@ export default function AmiCompanion() {
   return (
     <>
       {/* Phones: the bubble is a card above the bottom edge so it never leaves the screen. */}
-      {small && <div className="pointer-events-none fixed inset-x-3 bottom-20 z-30"><AnimatePresence>{bubble}</AnimatePresence></div>}
+      {small && <div className="pointer-events-none fixed inset-x-3 z-30" style={{ bottom: Math.max(96, vp.h - at.y + 8) }}><AnimatePresence>{bubble}</AnimatePresence></div>}
 
       <motion.div
         data-ami-ui

@@ -24,12 +24,12 @@ function useSize() {
   // card width and ring radius so neighbours sit side by side without touching
   const cardW = w < 640 ? 300 : w < 1024 ? 440 : w < 1440 ? 540 : 620;
   const radius = Math.round((cardW * 1.1) / 2 / Math.tan(Math.PI / N));
-  return { cardW, radius };
+  return { cardW, radius, phone: w < 640 };
 }
 
 export default function RingCarousel() {
   const reduce = useReducedMotion();
-  const { cardW, radius } = useSize();
+  const { cardW, radius, phone } = useSize();
   const [active, setActive] = useState(0); // unbounded so the ring never spins backwards
   const [paused, setPaused] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -42,7 +42,8 @@ export default function RingCarousel() {
   }, [reduce, paused]);
 
   const go = (d: number) => setActive((a) => a + d);
-  const cardH = Math.round(cardW * (200 / 440)) + (cardW > 400 ? 92 : 78);
+  const artH = phone ? 230 : Math.round(cardW * (200 / 440));
+  const cardH = artH + (cardW > 400 ? 92 : 78);
 
   return (
     <div
@@ -102,8 +103,12 @@ export default function RingCarousel() {
                   }}
                   className={`flex h-full flex-col overflow-hidden rounded-2xl border bg-[#ffffff] transition-shadow duration-300 ${isActive ? 'border-[#c7c3fb] shadow-[0_22px_50px_rgba(79,70,229,0.18)]' : 'border-[#e6e8ee] shadow-[0_10px_26px_rgba(16,20,38,0.08)]'}`}
                 >
-                  <div className="relative aspect-[440/200] w-full border-b border-[#eef0f4] bg-[#ffffff]">
-                    <FeatureArt id={f.id} label={`${f.name}: illustration`} />
+                  <div className="relative w-full overflow-hidden border-b border-[#eef0f4] bg-[#f7f8fc]" style={{ height: artH }}>
+                    {phone && f.imageMobile ? (
+                      <img src={f.imageMobile} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
+                    ) : (
+                      <FeatureArt id={f.id} label={`${f.name}: illustration`} />
+                    )}
                   </div>
                   <div className="flex flex-1 flex-col justify-center px-5">
                     <p className="font-display text-lg font-bold text-[#101426] sm:text-xl">{f.name}</p>
