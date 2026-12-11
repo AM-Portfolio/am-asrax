@@ -5,11 +5,11 @@ import Footer from '../components/Footer';
 import PageSeo from '../components/PageSeo';
 import FaqList from '../components/FaqList';
 import FeatureNav from '../components/FeatureNav';
+import DeviceShots from '../components/DeviceShots';
 import { FEATURE_FAQ_POOL } from '../components/SubpageFaqs';
 import {
   FEATURE_GROUPS, SHOWCASE_FEATURES, type ShowcaseFeature, SHOWCASE_NOTE, featureMetaDescription, featurePath, featureSummary, featureTitle, sectionFaqs,
 } from '../landing/content/featureShowcase';
-import { hdSrcSet } from '../lib/images';
 import { track } from '../lib/analytics';
 import { APP_URL } from '../landing/content/products';
 
@@ -57,9 +57,7 @@ export default function FeaturePage({ feature: f }: { feature: ShowcaseFeature }
             <h1 className="mt-3 max-w-3xl font-display text-4xl font-black tracking-tight text-white sm:text-5xl">{f.heading}</h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-300">{f.description}</p>
 
-            <div className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-navy-900 shadow-[0_30px_80px_rgba(0,0,0,0.4)]">
-              <img src={f.image} srcSet={hdSrcSet(f.image)} alt={f.alt} width={1280} height={612} decoding="async" className="h-auto w-full" />
-            </div>
+            <div className="mt-8"><DeviceShots web={f.image} mobile={f.imageMobile} alt={f.alt} eager /></div>
 
             <ul className="mt-8 grid max-w-3xl gap-x-8 gap-y-3 sm:grid-cols-2">
               {f.bullets.map((b) => (

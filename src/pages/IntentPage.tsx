@@ -1,4 +1,5 @@
 import { ArrowRight, Check, LockKeyhole, ExternalLink } from 'lucide-react';
+import Collapsible from '../components/Collapsible';
 import { Link } from 'react-router-dom';
 import Footer from '../components/Footer';
 import PageSeo from '../components/PageSeo';
@@ -47,7 +48,7 @@ export default function IntentPage({ page }: { page: IntentPageData }) {
             </a>
           </div>
           <figure className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] shadow-2xl shadow-black/20">
-            <img src={page.screenshot} srcSet={hdSrcSet(page.screenshot)} alt={page.screenshotAlt} width={1200} height={800} loading="eager" className="h-auto w-full object-cover" />
+            <img src={page.screenshot} srcSet={hdSrcSet(page.screenshot)} alt={page.screenshotAlt} width={1024} height={506} loading="eager" className="h-auto w-full object-cover" />
             <figcaption className="px-5 py-3 text-xs text-slate-500">Illustrative product view from AM Investment.</figcaption>
           </figure>
         </header>
@@ -65,9 +66,9 @@ export default function IntentPage({ page }: { page: IntentPageData }) {
 
         <section className="mt-20 max-w-3xl" aria-labelledby="who-for">
           <h2 id="who-for" className="text-3xl font-semibold text-white">Who it is for and what to expect</h2>
-          <div className="mt-6 space-y-4 leading-7 text-slate-300">
+          <Collapsible label="Read more">
             {page.more.map((para) => <p key={para}>{para}</p>)}
-          </div>
+          </Collapsible>
         </section>
 
         <section className="mt-20 max-w-3xl" aria-labelledby="faq">

@@ -5,15 +5,15 @@ export type Theme = 'dark' | 'light';
 export const THEME_STORAGE_KEY = 'asrax-theme';
 
 /**
- * Light is the default theme; dark stays available through the toggle. The first paint is set by the inline
- * script in index.html (light unless the visitor saved 'dark').
+ * Light is the only theme (the dark toggle was removed). The first paint is set by the inline
+ * script in index.html (always light).
  */
 export const LIGHT_THEME_ENABLED = true;
 const THEME_COLORS: Record<Theme, string> = { dark: '#06101c', light: '#f8fafc' };
 
 function readTheme(): Theme {
-  if (typeof document === 'undefined') return 'dark';
-  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  if (typeof document === 'undefined') return 'light';
+  return 'light'; // light only: the dark option was removed
 }
 
 function applyTheme(theme: Theme) {

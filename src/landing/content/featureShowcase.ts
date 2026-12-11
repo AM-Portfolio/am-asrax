@@ -15,6 +15,8 @@ export type ShowcaseFeature = {
   description: string;
   bullets: string[];
   image: string;
+  /** Phone screenshot of the same screen, when we have one. */
+  imageMobile?: string;
   alt: string;
   /** Deeper capability page on this site, when one exists. */
   learnMore?: { href: string; label: string };
@@ -42,6 +44,7 @@ export const SHOWCASE_FEATURES: ShowcaseFeature[] = [
       'Switch between portfolios and between paper trading and advanced mode',
     ],
     image: '/assets/products/feat-dashboard.webp',
+    imageMobile: '/assets/products/feat-dashboard-mob.webp',
     alt: 'AM Investment dashboard with portfolio value, performance chart and Health Score',
     learnMore: { href: '/portfolio-tracker', label: 'About the portfolio tracker' },
   },
@@ -59,6 +62,7 @@ export const SHOWCASE_FEATURES: ShowcaseFeature[] = [
       'Stress Test against index, sector or historical scenarios, and a What-If simulator',
     ],
     image: '/assets/products/feat-portfolio-xray.webp',
+    imageMobile: '/assets/products/feat-portfolio-xray-mob.webp',
     alt: 'AM Investment portfolio overview with Portfolio X-Ray, Risk Radar, Stress Test and What-If Simulator',
     learnMore: { href: '/portfolio-tracker', label: 'About the portfolio tracker' },
   },
@@ -75,6 +79,7 @@ export const SHOWCASE_FEATURES: ShowcaseFeature[] = [
       'Treemap grouped by asset type and sector',
     ],
     image: '/assets/products/feat-heatmap.webp',
+    imageMobile: '/assets/products/feat-heatmap-mob.webp',
     alt: 'AM Investment portfolio heatmap treemap grouped by sector',
     learnMore: { href: '/mutual-funds', label: 'Mutual funds and ETFs in one view' },
   },
@@ -108,6 +113,7 @@ export const SHOWCASE_FEATURES: ShowcaseFeature[] = [
       'Similar trades in the same symbol, and a link to journal the trade',
     ],
     image: '/assets/products/feat-trades.webp',
+    imageMobile: '/assets/products/feat-trades-mob.webp',
     alt: 'AM Investment trades list and trade detail with position, price and P&L',
     learnMore: { href: '/trade-journal', label: 'About the trade journal' },
   },
@@ -125,6 +131,7 @@ export const SHOWCASE_FEATURES: ShowcaseFeature[] = [
       'Create custom templates',
     ],
     image: '/assets/products/feat-journal.webp',
+    imageMobile: '/assets/products/feat-journal-mob.webp',
     alt: 'AM Investment trade journal playbooks with templates and checklists',
     learnMore: { href: '/trade-journal', label: 'About the trade journal' },
   },
@@ -142,6 +149,7 @@ export const SHOWCASE_FEATURES: ShowcaseFeature[] = [
       'NIFTY 50 heatmap and market open/closed status',
     ],
     image: '/assets/products/feat-market.webp',
+    imageMobile: '/assets/products/feat-market-mob.webp',
     alt: 'AM Investment market dashboard with indices, chart, top movers and NIFTY 50 heatmap',
     learnMore: { href: '/stock-market', label: 'About the market dashboard' },
   },
@@ -159,6 +167,7 @@ export const SHOWCASE_FEATURES: ShowcaseFeature[] = [
       'Overview, Orders and Positions tabs',
     ],
     image: '/assets/products/feat-paper-trading.webp',
+    imageMobile: '/assets/products/feat-paper-trading-mob.webp',
     alt: 'AM Investment paper trading watchlist and virtual cash wallet',
     learnMore: { href: '/paper-trading', label: 'About paper trading' },
   },
@@ -177,6 +186,7 @@ export const SHOWCASE_FEATURES: ShowcaseFeature[] = [
       'Add the stock to a watchlist',
     ],
     image: '/assets/products/feat-stock-analysis.webp',
+    imageMobile: '/assets/products/feat-stock-analysis-mob.webp',
     alt: 'AM Investment stock analysis page with valuation metrics, price chart, financials and shareholding',
     learnMore: { href: '/stock-analysis', label: 'About stock research' },
   },
@@ -193,6 +203,7 @@ export const SHOWCASE_FEATURES: ShowcaseFeature[] = [
       'Click through from any cell for more detail',
     ],
     image: '/assets/products/feat-market-heatmap.webp',
+    imageMobile: '/assets/products/feat-market-heatmap-mob.webp',
     alt: 'AM Investment sector index heatmap and historical monthly performance table',
   },
 ];

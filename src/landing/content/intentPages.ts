@@ -73,7 +73,7 @@ export const P0_INTENTS: IntentPage[] = [
     howItWorks: ['Open the market dashboard.', 'Scan indices and movers.', 'Move into analysis or a watchlist when ready.'],
     more: ['The market dashboard is for people who want a quick, calm read of the broad market before looking at individual names. It brings indices, movers and market context onto one screen so you can decide where to look next.', 'A common routine is to check the major indices first, scan the biggest movers, and then open a stock or add it to a watchlist for closer study. Much of this market information can be browsed without an account.', 'Limits to keep in mind: the dashboard is informational. Data can be delayed depending on the source, and nothing on it is a recommendation to buy or sell.'],
     faqs: [{ question: 'Can I browse market information without signing in?', answer: 'Most market dashboard and analysis surfaces are guest-browsable, while some tools require an account.' }],
-    screenshot: '/assets/products/market-overview.png', screenshotAlt: 'AM Investment market overview', appDeepLink: '/app/market/dashboard', access: 'guest_market',
+    screenshot: '/assets/products/market-overview.webp', screenshotAlt: 'AM Investment market overview', appDeepLink: '/app/market/dashboard', access: 'guest_market',
   },
   {
     slug: 'stock-analysis', path: '/stock-analysis', wave: 'p0',
@@ -133,7 +133,7 @@ export const P0_INTENTS: IntentPage[] = [
     howItWorks: ['Open the IPO area when available.', 'Browse the calendar and issue details.', 'Use the information as one input in your own research.'],
     more: ['The IPO area is for people who like to follow new issues and want the calendar and issue details next to the rest of their market research. It collects available information in one place so it is easier to find.', 'A sensible use is to check the calendar for upcoming issues, read the available details, and then decide for yourself whether to research the company further in stock analysis.', 'Limits to keep in mind: availability depends on current market activity and on what is enabled in the product. ASRAX is not a broker, does not take IPO applications and cannot guarantee any allocation.'],
     faqs: [{ question: 'Does ASRAX help me apply for an IPO?', answer: 'ASRAX provides informational market tools; it does not act as a broker or guarantee IPO allocation.' }],
-    screenshot: '/assets/products/market-overview.png', screenshotAlt: 'AM Investment market information workspace', appDeepLink: '/app/market/ipo-center', access: 'guest_market', flagNote: 'IPO availability depends on the production feature configuration and current market season.',
+    screenshot: '/assets/products/market-overview.webp', screenshotAlt: 'AM Investment market information workspace', appDeepLink: '/app/market/ipo-center', access: 'guest_market', flagNote: 'IPO availability depends on the production feature configuration and current market season.',
   },
 ];
 

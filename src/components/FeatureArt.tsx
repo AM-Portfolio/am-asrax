@@ -28,7 +28,7 @@ export const FA_CSS = `
 @media (prefers-reduced-motion:reduce){.fa *{animation:none!important}.fa-draw{stroke-dashoffset:0}.fa-ring{stroke-dasharray:var(--v) 100}}
 `;
 
-const C = { ink: '#6d5bd9', pink: '#ff8fb1', mint: '#3fcfa6', peach: '#ffb86b', sky: '#6cb8ff', line: '#ece9f7', skel: '#e1ddf3', card: '#ffffff', bg: '#faf9ff', red: '#ff7d8f', green: '#35c9a0' };
+const C = { ink: '#4f46e5', pink: '#f59e0b', mint: '#0eb58a', peach: '#f59e0b', sky: '#3b82f6', line: '#e8eaf0', skel: '#eceef4', card: '#ffffff', bg: '#ffffff', red: '#ef4f5f', green: '#0eb58a' };
 const d = (i: number, step = 0.14): CSSProperties => ({ animationDelay: `${(i * step).toFixed(2)}s` });
 const ringStyle = (v: number, i = 0): CSSProperties => ({ ['--v' as string]: String(v), animationDelay: `${(i * 0.2).toFixed(2)}s` });
 
@@ -45,7 +45,7 @@ const series = (vals: number[], x: number, y: number, w: number, h: number): [nu
   vals.map((v, i) => [x + (i * w) / (vals.length - 1), y + h - v * h]);
 
 const Skel = ({ x, y, w, h = 6, c = C.skel }: { x: number; y: number; w: number; h?: number; c?: string }) => <rect x={x} y={y} width={w} height={h} rx={h / 2} fill={c} />;
-const Panel = ({ x, y, w, h, r = 12 }: { x: number; y: number; w: number; h: number; r?: number }) => <rect x={x} y={y} width={w} height={h} rx={r} fill={C.card} stroke={C.line} strokeWidth="1.5" />;
+const Panel = ({ x, y, w, h, r = 12 }: { x: number; y: number; w: number; h: number; r?: number }) => <rect x={x} y={y} width={w} height={h} rx={r} fill={C.card} stroke={C.line} strokeWidth="1" />;
 const Dot = ({ x, y, c, r = 7 }: { x: number; y: number; c: string; r?: number }) => <circle cx={x} cy={y} r={r} fill={c} opacity=".9" />;
 
 function Ring({ cx, cy, r, v, c, i = 0, w = 7 }: { cx: number; cy: number; r: number; v: number; c: string; i?: number; w?: number }) {
@@ -78,10 +78,10 @@ const Grid = ({ x, y, w, h, n = 4 }: { x: number; y: number; w: number; h: numbe
 /* ───────────── scenes (all numbers and names are fictional sample data) ───────────── */
 
 type TProps = { key?: string | number; x: number; y: number; s?: number; c?: string; w?: number; a?: 'start' | 'middle' | 'end'; i?: number; cls?: string; children: ReactNode };
-const T = ({ x, y, s = 8, c = '#3b3b5c', w = 600, a = 'start', i, cls, children }: TProps) => (
+const T = ({ x, y, s = 8, c = '#2e3248', w = 600, a = 'start', i, cls, children }: TProps) => (
   <text x={x} y={y} fontSize={s} fontWeight={w} fill={c} textAnchor={a} fontFamily="inherit" className={cls} style={i === undefined ? undefined : d(i, 0.25)}>{children}</text>
 );
-const GRY = '#8a86a8', INK = '#2a2150';
+const GRY = '#7c8194', INK = '#171a2b';
 const pnl = (v: number) => (v >= 0 ? C.green : C.red);
 const sgn = (v: number, dp = 1) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(dp)}%`;
 

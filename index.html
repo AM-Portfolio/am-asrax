@@ -10,7 +10,7 @@
     /* Apply the saved theme before first paint (no flash). Light is the default; a visitor's saved choice wins. */
     (function () {
       var t = 'light';
-      try { var s = localStorage.getItem('asrax-theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) { /* storage blocked */ }
+      try { localStorage.removeItem('asrax-theme'); } catch (e) { /* storage blocked */ }
       document.documentElement.dataset.theme = t;
       if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f8fafc');
     })();
@@ -50,7 +50,11 @@
           "logo": "https://asrax.in/brand-a.png",
           "email": "admin@asrax.in",
           "sameAs": [
-            "https://www.linkedin.com/company/asrax-technologies-private-limited/"
+            "https://www.linkedin.com/company/asrax-technologies-private-limited/",
+            "https://www.youtube.com/@asraxtechpvtltd",
+            "https://www.instagram.com/asraxtechnologiespvt/",
+            "https://x.com/Asrax_Fintech",
+            "https://www.threads.com/@asraxtechnologiespvt"
           ]
         },
         {

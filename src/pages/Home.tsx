@@ -1,5 +1,5 @@
 import PageSeo from '../components/PageSeo';
-import HomeLight from '../landing/HomeLight';
+import HomeLight from '../landing/HomeGroww';
 
 export default function Home() {
   return (

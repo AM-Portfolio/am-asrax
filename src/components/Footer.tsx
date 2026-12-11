@@ -1,11 +1,26 @@
 import { Link } from 'react-router-dom';
-import { Linkedin } from 'lucide-react';
+import { AtSign, Instagram, Linkedin, Send, Youtube } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { SOCIALS } from '../lib/social';
 import StoreBadges from './StoreBadges';
 import { ANALYTICS_ENABLED } from '../lib/analytics';
 import { OPEN_CONSENT_EVENT } from './ConsentBanner';
 
 export const LINKEDIN_URL =
   'https://www.linkedin.com/company/asrax-technologies-private-limited/';
+
+const SOCIAL_ICON: Record<string, ReactNode> = {
+  linkedin: <Linkedin size={18} />,
+  youtube: <Youtube size={18} />,
+  instagram: <Instagram size={18} />,
+  x: (
+    <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" aria-hidden>
+      <path d="M4 4l16 16M20 4L4 20" />
+    </svg>
+  ),
+  threads: <AtSign size={18} />,
+  telegram: <Send size={18} />,
+};
 
 export default function Footer() {
   return (
@@ -31,17 +46,23 @@ export default function Footer() {
               secure, scalable, and innovative financial technology solutions.
             </p>
             <StoreBadges location="footer" className="mt-6" />
-            <div className="mt-6 flex space-x-4">
-              <a
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="ASRAX on LinkedIn"
-                className="rounded-full border border-slate-800/80 bg-slate-900/40 p-2 text-slate-500 transition-all hover:border-slate-700 hover:bg-slate-800/60 hover:text-electric-sky"
-              >
-                <Linkedin size={18} />
-              </a>
-            </div>
+            <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-slate-500">Follow us</p>
+            <ul className="mt-3 flex flex-wrap gap-3">
+              {SOCIALS.map((so) => (
+                <li key={so.id}>
+                  <a
+                    href={so.url}
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                    aria-label={`ASRAX on ${so.label}`}
+                    title={so.label}
+                    className="grid h-10 w-10 place-items-center rounded-full border border-slate-800/80 bg-slate-900/40 text-slate-500 transition-all hover:-translate-y-0.5 hover:border-slate-700 hover:bg-slate-800/60 hover:text-electric-sky focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-sky motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  >
+                    {SOCIAL_ICON[so.id]}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div>

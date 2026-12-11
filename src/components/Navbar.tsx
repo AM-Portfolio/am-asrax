@@ -3,7 +3,6 @@ import { motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { APP_URL } from '../landing/content/products';
-import ThemeToggle from './ThemeToggle';
 import { track } from '../lib/analytics';
 import { SHOWCASE_FEATURES, featurePath, hasOwnPage } from '../landing/content/featureShowcase';
 
@@ -97,7 +96,6 @@ export default function Navbar({ variant = 'default' }: NavbarProps) {
               );
             })}
 
-            <ThemeToggle />
             <a
               href={APP_URL}
               target="_blank"
@@ -117,7 +115,6 @@ export default function Navbar({ variant = 'default' }: NavbarProps) {
           </div>
 
           <div className="flex items-center gap-2 md:hidden">
-            <ThemeToggle />
             <a
               href={APP_URL}
               target="_blank"
