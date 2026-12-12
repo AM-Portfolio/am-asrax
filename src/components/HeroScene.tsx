@@ -7,7 +7,7 @@ const IND = '#4f46e5', GRN = '#0eb58a', AMB = '#f59e0b', SKY = '#3b82f6', INK = 
 export default function HeroScene() {
   const sectors: [string, string, number, string][] = [['IT', IND, 78, '38%'], ['Banks', SKY, 52, '26%'], ['Pharma', GRN, 34, '17%']];
   return (
-    <svg viewBox="0 0 360 280" role="img" aria-label="A sample portfolio card with value, health score, performance chart and sector split" className="fa mx-auto block h-auto w-full max-w-[22rem]" fontFamily="inherit">
+    <svg viewBox="0 0 360 280" role="img" aria-label="A sample portfolio card with value, health score, performance chart and sector split" className="fa mx-auto block h-auto w-full max-w-[36rem]" fontFamily="inherit">
       <defs>
         <linearGradient id="hs-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={GRN} stopOpacity=".28" /><stop offset="1" stopColor={GRN} stopOpacity="0" /></linearGradient>
       </defs>
@@ -19,8 +19,8 @@ export default function HeroScene() {
       <circle cx="84" cy="60" r="5" fill={GRN} />
       <text x="94" y="64" fontSize="10" fontWeight="700" fill={MUTE}>Sample portfolio</text>
       <text x="82" y="92" fontSize="24" fontWeight="800" fill={INK}>₹12.4L</text>
-      <rect x="82" y="99" width="58" height="16" rx="8" fill="#d8f6ec" />
-      <text x="111" y="110.5" textAnchor="middle" fontSize="9" fontWeight="800" fill="#08805f">▲ 4.2% / mo</text>
+      <rect x="168" y="76" width="62" height="16" rx="8" fill="#d8f6ec" />
+      <text x="199" y="87.5" textAnchor="middle" fontSize="9" fontWeight="800" fill="#08805f">▲ 4.2% / mo</text>
 
       {/* health ring */}
       <g transform="rotate(-90 254 78)">
@@ -46,24 +46,24 @@ export default function HeroScene() {
           <text x="95" y={197 + i * 16} fontSize="9" fontWeight="600" fill={INK}>{n}</text>
           <rect x="136" y={190 + i * 16} width="110" height="7" rx="3.5" fill={SK} />
           <rect className="fa-growx" style={{ animationDelay: `${i * 0.2}s` }} x="136" y={190 + i * 16} width={w * 1.1} height="7" rx="3.5" fill={c} />
-          <text x="282" y={197 + i * 16} textAnchor="end" fontSize="9" fontWeight="700" fill={MUTE}>{pct}</text>
+          <text x="248" y={197 + i * 16} textAnchor="end" fontSize="9" fontWeight="700" fill={MUTE}>{pct}</text>
         </g>
       ))}
 
       {/* floating chips */}
       <g className="fa-float">
-        <rect x="8" y="104" width="96" height="42" rx="14" fill="#ffffff" stroke={LN} strokeWidth="1.4" />
-        <circle cx="29" cy="125" r="11" fill={GRN} />
-        <path d="M23.5 128.5 l5 -6 l3 3 l4.5 -5.5" fill="none" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-        <text x="45" y="122" fontSize="8" fontWeight="600" fill={MUTE}>Return</text>
-        <text x="45" y="136" fontSize="12.5" fontWeight="800" fill={GRN}>+21.6%</text>
+        <rect x="6" y="128" width="96" height="42" rx="14" fill="#ffffff" stroke={LN} strokeWidth="1.4" />
+        <circle cx="27" cy="149" r="11" fill={GRN} />
+        <path d="M21.5 152.5 l5 -6 l3 3 l4.5 -5.5" fill="none" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+        <text x="43" y="146" fontSize="8" fontWeight="600" fill={MUTE}>Return</text>
+        <text x="43" y="160" fontSize="12.5" fontWeight="800" fill={GRN}>+21.6%</text>
       </g>
       <g className="fa-float" style={{ animationDelay: '.8s' }}>
-        <rect x="262" y="168" width="92" height="42" rx="14" fill="#ffffff" stroke={LN} strokeWidth="1.4" />
-        <circle cx="283" cy="189" r="11" fill={AMB} />
-        <text x="283" y="193" textAnchor="middle" fontSize="12" fontWeight="800" fill="#ffffff">₹</text>
-        <text x="299" y="186" fontSize="8" fontWeight="600" fill={MUTE}>Invested</text>
-        <text x="299" y="200" fontSize="12.5" fontWeight="800" fill={INK}>₹10.2L</text>
+        <rect x="258" y="230" width="92" height="42" rx="14" fill="#ffffff" stroke={LN} strokeWidth="1.4" />
+        <circle cx="279" cy="251" r="11" fill={AMB} />
+        <text x="279" y="255" textAnchor="middle" fontSize="12" fontWeight="800" fill="#ffffff">₹</text>
+        <text x="295" y="248" fontSize="8" fontWeight="600" fill={MUTE}>Invested</text>
+        <text x="295" y="262" fontSize="12.5" fontWeight="800" fill={INK}>₹10.2L</text>
       </g>
       <g className="fa-float" style={{ animationDelay: '1.4s' }}>
         <rect x="246" y="6" width="96" height="30" rx="12" fill={SKY} />

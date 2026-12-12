@@ -142,11 +142,11 @@ export default function AmiCompanion() {
 
   const [vp, setVp] = useState(() => (typeof window === 'undefined' ? { w: 1200, h: 800 } : { w: window.innerWidth, h: window.innerHeight }));
   const small = vp.w < 640;
-  const S = small ? 68 : 116; // face size in px (smaller on phones so she never crowds the page)
+  const S = small ? 84 : 140; // face size in px — larger so tapping/dragging is easier
   const home = useCallback(() => ({ x: small ? Math.round(vp.w - S * 0.86) : vp.w - S - 16, y: vp.h - S - (small ? 110 : 70) }), [vp.w, vp.h, S, small]);
   const [layout, setLayout] = useState<Layout>({ side: 'left', v: 'bottom' });
   const tipRef = useRef<Tip | null>(null);
-  const [pos, setPos] = useState(() => (typeof window === 'undefined' ? { x: 0, y: 0 } : (window.innerWidth < 640 ? { x: Math.round(window.innerWidth - 68 * 0.86), y: window.innerHeight - 68 - 110 } : { x: window.innerWidth - 132, y: window.innerHeight - 186 })));
+  const [pos, setPos] = useState(() => (typeof window === 'undefined' ? { x: 0, y: 0 } : (window.innerWidth < 640 ? { x: Math.round(window.innerWidth - 84 * 0.86), y: window.innerHeight - 84 - 110 } : { x: window.innerWidth - 156, y: window.innerHeight - 210 })));
   const posRef = useRef(pos);
   const [mood, setMood] = useState<Mood>(muted ? 'sleepy' : 'neutral');
   const moodTimer = useRef<number>();
@@ -179,14 +179,12 @@ export default function AmiCompanion() {
   /** Choose a free spot near `pref` (viewport px) and fly there. With `t`, the bubble is kept clear of content too. */
   const plan = useCallback((pref: { x: number; y: number }, t: Tip | null, o: { random?: boolean; fixed?: { x: number; y: number } } = {}) => {
     if (reduce) return;
-    // Phones: she peeks in from the screen edge and slides up and down level with whatever she is talking about.
-    // Her note appears at the top, so it never covers the text she points at.
+    // Phones: she stays on the bottom-right edge. The note docks above her, so it stays off the sticky chips and the page text.
     if (small) {
-      if (o.random && Math.random() < 0.35) edge.current = edge.current === 'right' ? 'left' : 'right';
-      const top = NAV_H + (t ? 128 : 20), bot = vp.h - S - 118;
-      const y = t ? Math.round(Math.min(vp.h - S - 110, NAV_H + 8 + (wrapRef.current?.offsetHeight ?? 100) + 10)) : Math.round(Math.max(top, Math.min(Math.max(top, bot), pref.y - S / 2)));
-      setPos({ x: Math.round(edge.current === 'right' ? vp.w - S * 0.86 : -S * 0.14), y });
-      if (t) setLayout({ side: 'left', v: 'top' });
+      edge.current = 'right';
+      const bot = vp.h - S - 118;
+      setPos({ x: Math.round(vp.w - S * 0.86), y: bot });
+      if (t) setLayout({ side: 'left', v: 'bottom' });
       return;
     }
     const r = planSpot({ vw: vp.w, vh: vp.h, S, BW: Math.min(320, vp.w - 24), bubbleH: bubbleHeight(t), withBubble: !!t, small, pref, boxes: contentBoxes(), ...o });
@@ -400,15 +398,11 @@ export default function AmiCompanion() {
     return () => window.clearTimeout(id);
   }, [reduce, muted, small, tip, dragging, plan, vp.w, vp.h, feel]);
 
-  // Phones: keep her right under her note (tail pointing at her), not off at the heading.
+  // Phones: while she is talking, keep her in the bottom corner under the note.
   useEffect(() => {
     if (!small || !tip || reduce) return;
-    const id = window.requestAnimationFrame(() => {
-      const h = wrapRef.current?.offsetHeight ?? 110;
-      const y = Math.min(vp.h - S - 110, NAV_H + 8 + h + 10);
-      setPos({ x: Math.round(edge.current === 'right' ? vp.w - S * 0.86 : -S * 0.14), y });
-    });
-    return () => window.cancelAnimationFrame(id);
+    edge.current = 'right';
+    setPos({ x: Math.round(vp.w - S * 0.86), y: vp.h - S - 118 });
   }, [small, tip, reduce, vp.w, vp.h, S]);
 
   useEffect(() => { posRef.current = pos; tipRef.current = tip ?? tipRef.current; }, [pos, tip]);
@@ -432,7 +426,7 @@ export default function AmiCompanion() {
   useEffect(() => () => { window.clearTimeout(hideTimer.current); window.clearTimeout(moodTimer.current); }, []);
 
   const at = reduce ? home() : pos;
-  const BTN = 'inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f46e5]';
+  const BTN = 'inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f46e5]';
   const BW = Math.min(320, vp.w - 24);
   const roomRight = vp.w - (at.x + S) - 12, roomLeft = at.x - 12;
   // Safety net: never let the bubble leave the screen, whatever the stored layout says.
@@ -452,12 +446,12 @@ export default function AmiCompanion() {
       className={`pointer-events-auto relative border border-[#e6e8ee] bg-[#ffffff] text-left shadow-[0_24px_60px_rgba(16,20,38,0.22)] ${small ? 'w-full rounded-2xl p-3 pr-10' : 'rounded-3xl p-4 pr-10'}`}
       style={small ? undefined : { width: BW }}
     >
-      {small && <span aria-hidden className="absolute -bottom-[7px] h-3.5 w-3.5 rotate-45 border-b border-r border-[#e6e8ee] bg-[#ffffff]" style={edge.current === 'right' ? { right: 22 } : { left: 22 }} />}
+      {small && <span aria-hidden className="absolute -bottom-[7px] right-[22px] h-3.5 w-3.5 rotate-45 border-b border-r border-[#e6e8ee] bg-[#ffffff]" />}
       <button type="button" onClick={() => (touring ? endTour() : setTip(null))} aria-label={touring ? 'End tour' : 'Dismiss tip'} className="absolute right-2.5 top-2.5 grid h-8 w-8 place-items-center rounded-full text-[#7c8194] hover:bg-[#f1f3f7] hover:text-[#101426] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4f46e5]">
         <X className="h-4 w-4" aria-hidden />
       </button>
-      <p className="text-xs font-bold uppercase tracking-wider text-[#4f46e5]">{tip.step ? `Ami · tour ${tip.step.i} of ${tip.step.n}` : 'Ami says'}</p>
-      <p className={`mt-1 text-[#171a2b] ${small && !tip.step ? 'line-clamp-3 text-sm leading-5' : 'text-[0.95rem] leading-6'}`}><Typed text={tip.text} reduce={reduce} /></p>
+      <p className="text-[0.68rem] font-bold uppercase tracking-wider text-[#4f46e5]">{tip.step ? `Ami · tour ${tip.step.i} of ${tip.step.n}` : 'Ami says'}</p>
+      <p className={`mt-1 text-[#171a2b] ${small ? 'line-clamp-3 text-xs leading-5' : 'text-sm leading-5'}`}><Typed text={tip.text} reduce={reduce} /></p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         {tip.offerTour && <button type="button" onClick={startTour} className={`${BTN} bg-[#4f46e5] text-[#ffffff] hover:bg-[#4338ca]`}><Compass className="h-4 w-4" aria-hidden /> Show me around</button>}
         {tip.step && <button type="button" onClick={() => goTo((tour.current?.i ?? 0) + 1)} className={`${BTN} bg-[#4f46e5] text-[#ffffff] hover:bg-[#4338ca]`}>{tip.step.i === tip.step.n ? 'Finish' : 'Next'} <ArrowRight className="h-4 w-4" aria-hidden /></button>}
@@ -468,8 +462,8 @@ export default function AmiCompanion() {
 
   return (
     <>
-      {/* Phones: after you scroll, her note slides down from just under the header, then goes away. */}
-      {small && <div ref={wrapRef} className="pointer-events-none fixed inset-x-3 z-30" style={{ top: NAV_H + 8 }}><AnimatePresence>{bubble}</AnimatePresence></div>}
+      {/* Phones: her note sits above her at the bottom, clear of the header and the feature chips. */}
+      {small && <div ref={wrapRef} className="pointer-events-none fixed inset-x-3 z-40" style={{ bottom: S + 126 }}><AnimatePresence>{bubble}</AnimatePresence></div>}
 
       <motion.div
         data-ami-ui
@@ -503,11 +497,11 @@ export default function AmiCompanion() {
             <AmiFace mood={mood} className="relative h-full w-full drop-shadow-[0_10px_16px_rgba(16,20,38,0.25)]" />
           </motion.button>
           {/* Controls travel with her */}
-          <div className={small ? 'absolute top-full mt-1 flex gap-1.5' : 'absolute -bottom-10 left-1/2 flex -translate-x-1/2 gap-2'} style={small ? (edge.current === 'right' ? { right: S * 0.14 } : { left: S * 0.14 }) : undefined}>
-            <button type="button" onClick={toggleMute} aria-pressed={muted} aria-label={muted ? 'Turn Ami tips on' : 'Turn Ami tips off'} title={muted ? 'Turn Ami tips on' : 'Turn Ami tips off'} className="grid h-9 w-9 place-items-center rounded-full border border-[#e6e8ee] bg-[#ffffff] text-[#5a6078] shadow-[0_4px_12px_rgba(16,20,38,0.16)] hover:text-[#4f46e5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4f46e5]">
+          <div className={small ? 'absolute top-full mt-1 flex gap-1.5' : 'absolute -bottom-10 left-1/2 flex -translate-x-1/2 gap-2'} style={small ? { right: S * 0.14 } : undefined}>
+            <button type="button" onClick={toggleMute} aria-pressed={muted} aria-label={muted ? 'Turn Ami tips on' : 'Turn Ami tips off'} title={muted ? 'Turn Ami tips on' : 'Turn Ami tips off'} className="grid h-11 w-11 place-items-center rounded-full border border-[#e6e8ee] bg-[#ffffff] text-[#5a6078] shadow-[0_4px_12px_rgba(16,20,38,0.16)] hover:text-[#4f46e5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4f46e5]">
               {muted ? <BellOff className="h-4 w-4" aria-hidden /> : <Bell className="h-4 w-4" aria-hidden />}
             </button>
-            {!muted && <button type="button" onClick={startTour} aria-label="Start the quick tour" title="Quick tour" className="grid h-9 w-9 place-items-center rounded-full border border-[#e6e8ee] bg-[#ffffff] text-[#5a6078] shadow-[0_4px_12px_rgba(16,20,38,0.16)] hover:text-[#4f46e5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4f46e5]"><Compass className="h-4 w-4" aria-hidden /></button>}
+            {!muted && <button type="button" onClick={startTour} aria-label="Start the quick tour" title="Quick tour" className="grid h-11 w-11 place-items-center rounded-full border border-[#e6e8ee] bg-[#ffffff] text-[#5a6078] shadow-[0_4px_12px_rgba(16,20,38,0.16)] hover:text-[#4f46e5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4f46e5]"><Compass className="h-4 w-4" aria-hidden /></button>}
           </div>
         </div>
       </motion.div>

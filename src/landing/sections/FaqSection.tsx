@@ -34,14 +34,14 @@ export default function FaqSection({
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
-      <div className="mx-auto max-w-4xl px-4 py-20 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-20 lg:px-8">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-electric-sky">FAQ</p>
         <h2 id="faq-heading" className="font-display text-3xl font-bold sm:text-4xl">
           Frequently asked questions
         </h2>
         <p className="mt-3 max-w-2xl text-slate-300">{intro}</p>
 
-        <div className="mt-10 space-y-3">
+        <div className="mt-6 space-y-3 sm:mt-10">
           {faqs.map((faq) => (
             <details
               key={faq.question}

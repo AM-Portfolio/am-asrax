@@ -17,7 +17,7 @@ export default function DeviceShots({ web, mobile, alt, eager = false }: { web: 
         <img src={web} srcSet={hdSrcSet(web)} alt={`${alt} (web)`} width={1280} height={632} loading={eager ? 'eager' : 'lazy'} decoding="async" className="h-auto w-full" />
       </figure>
       {mobile ? (
-        <figure className="mx-auto w-[190px] shrink-0 overflow-hidden rounded-[1.6rem] border-[3px] border-[#dfe2ec] bg-[#ffffff] shadow-[0_16px_40px_rgba(16,20,38,0.12)] md:w-[200px]">
+        <figure className="mx-auto hidden w-[190px] shrink-0 overflow-hidden rounded-[1.6rem] border-[3px] border-[#dfe2ec] bg-[#ffffff] shadow-[0_16px_40px_rgba(16,20,38,0.12)] sm:block md:w-[200px]">
           <img src={mobile} alt={`${alt} (mobile)`} width={390} height={850} loading="lazy" decoding="async" className="block h-auto w-full" />
         </figure>
       ) : null}

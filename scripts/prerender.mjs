@@ -191,8 +191,10 @@ const ROUTES = [
     title: 'ASRAX Features — Portfolio, market, journal, AI',
     description:
       'Explore ASRAX features: portfolio tracking, market insights, paper trading, dashboard overview, and AI-assisted financial clarity.',
-    h1: 'What you can do in AM Investment',
+    h1: 'Take a spin through the tools',
     paragraphs: [
+      'Drag, swipe or use the arrows.',
+      'What you can do in AM Investment. Ten tools, one workspace. Scenes use sample data. Informational, not advice.',
       'Portfolio, market, trades and journal in one financial intelligence workspace. Pick a feature to see it as it looks in the app.',
       'Open the product at https://am.asrax.in.',
     ],

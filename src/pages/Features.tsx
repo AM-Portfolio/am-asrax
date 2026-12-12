@@ -38,12 +38,18 @@ export default function Features() {
       <style>{FA_CSS}</style>
 
       <main id="main" className="bg-[#ffffff] text-[#101426]">
-        <section className="px-4 pb-10 pt-28 sm:px-6 lg:px-10 lg:pt-36">
+        <section aria-labelledby="h-ring" className="overflow-hidden bg-gradient-to-b from-[#ffffff] via-[#f4f4ff] to-[#ffffff] pb-10 pt-6 sm:pb-24 sm:pt-28 lg:pt-36">
+          <h1 id="h-ring" className="text-center font-display text-2xl font-bold tracking-tight sm:text-3xl">Take a spin through the <span className="text-[#4f46e5]">tools</span></h1>
+          <p className="mx-auto mt-2 mb-4 max-w-xl px-4 text-center text-base text-[#5a6078] sm:mt-3 sm:mb-6">Drag, swipe or use the arrows.</p>
+          <RingCarousel />
+        </section>
+
+        <section aria-labelledby="features-intro" className="px-4 py-8 sm:px-6 sm:py-16 lg:px-10">
           <div className="mx-auto max-w-7xl">
             <Reveal>
               <p className="inline-flex items-center gap-2 rounded-full border border-[#e6e8ee] px-4 py-1.5 text-sm font-semibold text-[#4f46e5]"><LiveDot /> Features</p>
-              <h1 className="mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.4rem]">What you can do in <span className="text-[#4f46e5]">AM Investment</span></h1>
-              <p className="mt-5 max-w-2xl text-lg leading-8 text-[#5a6078]">
+              <h2 id="features-intro" className="mt-5 max-w-3xl font-display text-3xl font-bold leading-[1.12] tracking-tight sm:text-4xl lg:text-[2.7rem]">What you can do in <span className="text-[#4f46e5]">AM Investment</span></h2>
+              <p className="mt-4 max-w-2xl text-base leading-7 text-[#5a6078]">
                 Ten tools, one workspace. Scenes use sample data. Informational, not advice.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -58,12 +64,6 @@ export default function Features() {
               </div>
             </Reveal>
           </div>
-        </section>
-
-        <section aria-labelledby="h-ring" className="overflow-hidden bg-gradient-to-b from-[#ffffff] via-[#f4f4ff] to-[#ffffff] py-16 sm:py-24">
-          <h2 id="h-ring" className="text-center font-display text-3xl font-bold tracking-tight sm:text-5xl">Take a spin through the <span className="text-[#4f46e5]">tools</span></h2>
-          <p className="mx-auto mt-3 mb-6 max-w-xl px-4 text-center text-base text-[#5a6078]">Drag, swipe or use the arrows.</p>
-          <RingCarousel />
         </section>
 
         <section className="px-4 pb-16 sm:px-6 lg:px-10">
@@ -86,7 +86,7 @@ export default function Features() {
                         <FeatureArt id={f.id} label={`${f.name}: illustration of the feature`} />
                       </div>
                       <div className="flex flex-1 flex-col p-5">
-                        <h3 className="font-display text-lg font-bold text-[#101426]">{f.name}</h3>
+                        <h3 className="font-display text-base font-bold text-[#101426]">{f.name}</h3>
                         <p className="mt-2 line-clamp-2 flex-1 text-sm leading-6 text-[#5a6078]">{featureSummary(f)}</p>
                         <span className="mt-4 inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-[#4f46e5]">
                           View feature <ArrowRight className="h-4 w-4 transition duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />

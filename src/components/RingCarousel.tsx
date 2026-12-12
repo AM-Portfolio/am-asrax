@@ -64,11 +64,11 @@ export default function RingCarousel() {
     >
       <motion.div
         onPanEnd={(_, info) => { if (info.offset.x < -40) go(1); else if (info.offset.x > 40) go(-1); }}
-        style={{ perspective: 2600, touchAction: 'pan-y', height: cardH + 80 }}
+        style={{ perspective: 2600, touchAction: 'pan-y', height: cardH + (phone ? 36 : 80) }}
         className="relative cursor-grab overflow-hidden active:cursor-grabbing"
       >
         <motion.div
-          className="absolute left-1/2 top-10"
+          className={`absolute left-1/2 ${phone ? 'top-3' : 'top-10'}`}
           style={{ transformStyle: 'preserve-3d', width: 0, height: cardH, z: -radius }}
           animate={{ rotateY: -active * STEP }}
           transition={reduce ? { duration: 0 } : { duration: 0.9, ease: EASE }}
@@ -121,7 +121,7 @@ export default function RingCarousel() {
         </motion.div>
       </motion.div>
 
-      <div className="mt-4 flex items-center justify-center gap-4">
+      <div className="mt-2 flex items-center justify-center gap-4 sm:mt-4">
         <button type="button" onClick={() => go(-1)} aria-label="Previous feature" className="grid h-11 w-11 place-items-center rounded-full border border-[#e6e8ee] bg-[#ffffff] text-[#101426] transition hover:border-[#4f46e5] hover:text-[#4f46e5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4f46e5]">
           <ArrowLeft className="h-5 w-5" aria-hidden />
         </button>

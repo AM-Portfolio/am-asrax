@@ -62,10 +62,10 @@ export default function About() {
           <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
             <Reveal>
               <p className="inline-flex rounded-full border border-[#e6e8ee] px-4 py-1.5 text-sm font-semibold text-[#4f46e5]">About us</p>
-              <h1 id="about-h" className="mt-5 font-display text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.4rem]">
+              <h1 id="about-h" className="mt-5 font-display text-3xl font-bold leading-[1.12] tracking-tight sm:text-4xl lg:text-[2.7rem]">
                 We make money information <span className="text-[#4f46e5]">easy to see.</span>
               </h1>
-              <p className="mt-5 max-w-xl text-lg leading-8 text-[#5a6078]">ASRAX Technologies builds AM Investment, a calm workspace for individual investors.</p>
+              <p className="mt-4 max-w-xl text-base leading-7 text-[#5a6078]">ASRAX Technologies builds AM Investment, a calm workspace for individual investors.</p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link to="/features" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#4f46e5] px-7 text-base font-semibold text-[#ffffff] shadow-[0_8px_20px_rgba(79,70,229,0.28)] transition hover:-translate-y-0.5 hover:bg-[#4338ca] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f46e5] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                   See what we build <ArrowRight className="h-5 w-5" aria-hidden />
@@ -104,7 +104,7 @@ export default function About() {
         <section aria-labelledby="what-we-build" className="bg-[#f6f7fa] px-4 py-16 sm:px-6 lg:px-10">
           <div className="mx-auto max-w-7xl">
             <Reveal><h2 id="what-we-build" className="font-display text-2xl font-bold tracking-tight sm:text-3xl">What ASRAX builds</h2></Reveal>
-            <Stagger className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <Stagger className="mt-8 grid gap-6 sm:grid-cols-2">
               {BUILD.map((b) => (
                 <StaggerItem key={b.id}>
                   <Link to={featurePath(b.id)} className="group block overflow-hidden rounded-2xl border border-[#e6e8ee] bg-[#ffffff] transition duration-200 hover:-translate-y-1 hover:border-[#c7c3fb] hover:shadow-[0_18px_40px_rgba(16,20,38,0.10)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f46e5] motion-reduce:transition-none motion-reduce:hover:translate-y-0">

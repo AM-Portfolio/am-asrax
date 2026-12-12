@@ -4,7 +4,7 @@ import StoreBadges from '../../components/StoreBadges';
 export default function AppDownloadSection() {
   return (
     <section id="get-the-app" aria-labelledby="get-the-app-heading" className="scroll-mt-20 border-t border-white/5 bg-navy-950 text-white">
-      <div className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-4xl px-4 py-10 text-center sm:px-6 sm:py-16 lg:px-8">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-electric-sky">Mobile apps</p>
         <h2 id="get-the-app-heading" className="font-display text-3xl font-bold sm:text-4xl">
           Get AM Investment on your phone

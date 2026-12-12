@@ -6,7 +6,7 @@ import { FEATURE_GROUPS, SHOWCASE_FEATURES, featurePath } from '../landing/conte
 export default function FeatureNav({ activeId }: { activeId?: string }) {
   return (
     <>
-      <nav aria-label="Features" className="sticky top-16 z-30 -mx-4 mb-8 overflow-x-auto border-b border-white/10 bg-navy-950/90 px-4 py-3 backdrop-blur lg:hidden">
+      <nav aria-label="Features" className="sticky top-16 z-30 -mx-4 mb-3 overflow-x-auto border-b border-white/10 bg-navy-950/90 px-4 py-2 backdrop-blur lg:hidden">
         <ul className="flex gap-2 whitespace-nowrap">
           {SHOWCASE_FEATURES.map((f) => (
             <li key={f.id}>

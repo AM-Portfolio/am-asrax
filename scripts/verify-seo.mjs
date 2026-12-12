@@ -87,7 +87,7 @@ mustContain('about/index.html', [
   'canonical" href="https://asrax.in/about"',
   'id="seo-static"',
 ]);
-mustContain('features/index.html', ['<h1>What you can do in AM Investment</h1>', 'href="/portfolio-heatmap"', 'id="seo-static"']);
+mustContain('features/index.html', ['<h1>Take a spin through the tools</h1>', 'What you can do in AM Investment', 'href="/portfolio-heatmap"', 'id="seo-static"']);
 for (const slug of ['portfolio-dashboard', 'portfolio-overview', 'portfolio-heatmap', 'smart-baskets', 'trade-tracker', 'market-dashboard', 'market-heatmap']) {
   mustContain(`${slug}/index.html`, [`canonical" href="https://asrax.in/${slug}"`, 'id="seo-static"', '<h1>']);
   if (sitemap.includes(`https://asrax.in/${slug}<`)) ok(`sitemap includes /${slug}`); else bad(`sitemap missing /${slug}`);

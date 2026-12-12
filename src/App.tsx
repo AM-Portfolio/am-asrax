@@ -24,6 +24,26 @@ import GlobalMotion from './components/GlobalMotion';
 
 const SECTION_PATHS = new Set(['about', 'features', 'careers']);
 
+/** Client-side navigations keep the old scroll position. Open every new page at the top, or at its hash target. */
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+    const id = hash.replace('#', '');
+    if (id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView();
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+
+  return null;
+}
+
 /** Legacy `/#about` bookmarks → `/about` (and same for features/careers). */
 function HashToPathRedirect() {
   const navigate = useNavigate();
@@ -55,6 +75,7 @@ function AppContent() {
   return (
     <div className="flex min-h-screen flex-col bg-navy-950 font-sans text-slate-100">
       <Navbar variant={isHome ? 'landing' : 'default'} />
+      <ScrollToTop />
       <HashToPathRedirect />
       <ConsentBanner />
       <StickyMobileCta />
