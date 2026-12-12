@@ -7,11 +7,40 @@ ASRAX Technologies builds AM Investment (`https://am.asrax.in`), a login-require
 ## Product
 
 - [Home](https://asrax.in/): Brand story — connect with intelligence around your money
+- [How to choose a portfolio tracker app](https://asrax.in/portfolio-tracker-app-guide): Neutral checklist for comparing portfolio trackers
 - [Features](https://asrax.in/features): Portfolio analytics, market insights, paper trading, dashboard overview
 - [AM Investment](https://asrax.in/am-investment): Product summary and link to the authenticated app
 - [Subscription](https://asrax.in/subscription): Free and Pro plan comparison
+- [Paper trading](https://asrax.in/paper-trading): Practice with simulated cash; no live broker execution
+- [Portfolio tracker](https://asrax.in/portfolio-tracker): Track holdings, allocation, value, and performance
+- [Trade journal](https://asrax.in/trade-journal): Record and review trade decisions and notes
+- [Stock market](https://asrax.in/stock-market): Explore indices, movers, and market context
+- [Stock analysis](https://asrax.in/stock-analysis): Review fundamentals, peers, and financial information
+- [Watchlist](https://asrax.in/watchlist): Follow selected symbols in custom lists
+- [AI investing assistant](https://asrax.in/ai-investing-assistant): Ask questions in plain language after sign-in
+- [Mutual funds](https://asrax.in/mutual-funds): Track and import supported holdings; not investment advice
+- [IPO](https://asrax.in/ipo): Browse available IPO calendar and issue information
 - [About](https://asrax.in/about): Company mission, vision, and leadership
 - [Careers](https://asrax.in/careers): Open roles and how to apply
+
+## Feature pages
+
+- [Portfolio dashboard](https://asrax.in/portfolio-dashboard)
+- [Portfolio overview (X-Ray, Risk Radar, Stress Test)](https://asrax.in/portfolio-overview)
+- [Portfolio heatmap](https://asrax.in/portfolio-heatmap)
+- [Smart baskets (ETF themes)](https://asrax.in/smart-baskets)
+- [Trade tracker: trades and P&L detail](https://asrax.in/trade-tracker)
+- [Market dashboard](https://asrax.in/market-dashboard)
+- [Index heatmap and monthly history](https://asrax.in/market-heatmap)
+
+## Mobile apps
+
+- [AM Investment on Google Play](https://play.google.com/store/apps/details?id=com.asrax.aminvestment): Android app
+- [AM Investment on the App Store](https://apps.apple.com/in/app/am-portfolio/id6814531859): iPhone app (the listing was previously named "AM Portfolio")
+
+## More detail
+
+- [Fact sheet for AI assistants](https://asrax.in/llms-full.txt): products, platforms, plans, limits and contact in one place
 
 ## Legal
 

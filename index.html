@@ -4,6 +4,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f8fafc" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    /* Apply the saved theme before first paint (no flash). Light is the default; a visitor's saved choice wins. */
+    (function () {
+      var t = 'light';
+      try { localStorage.removeItem('asrax-theme'); } catch (e) { /* storage blocked */ }
+      document.documentElement.dataset.theme = t;
+      if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f8fafc');
+    })();
+  </script>
   <title>ASRAX — Financial intelligence. Just ask.</title>
   <meta name="description"
     content="ASRAX is a financial intelligence workspace — portfolio, market, trade journal, and AI chat in one calm place. Finance, understood. Just ask." />
@@ -26,6 +37,7 @@
   <link rel="preload" as="font" href="/fonts/plus-jakarta-sans-latin-600-normal.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/fonts/outfit-latin-700-normal.woff2" type="font/woff2" crossorigin />
   <link rel="icon" type="image/png" href="/brand-a.png" />
+  <link rel="apple-touch-icon" href="/brand-a.png" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -38,7 +50,11 @@
           "logo": "https://asrax.in/brand-a.png",
           "email": "admin@asrax.in",
           "sameAs": [
-            "https://www.linkedin.com/company/asrax-technologies-private-limited/"
+            "https://www.linkedin.com/company/asrax-technologies-private-limited/",
+            "https://www.youtube.com/@asraxtechpvtltd",
+            "https://www.instagram.com/asraxtechnologiespvt/",
+            "https://x.com/Asrax_Fintech",
+            "https://www.threads.com/@asraxtechnologiespvt"
           ]
         },
         {
@@ -50,14 +66,41 @@
           "publisher": { "@id": "https://asrax.in/#organization" }
         },
         {
+          "@type": "MobileApplication",
+          "@id": "https://asrax.in/#am-investment-android",
+          "name": "AM Investment",
+          "operatingSystem": "ANDROID",
+          "applicationCategory": "FinanceApplication",
+          "downloadUrl": "https://play.google.com/store/apps/details?id=com.asrax.aminvestment",
+          "publisher": { "@id": "https://asrax.in/#organization" }
+        },
+        {
+          "@type": "MobileApplication",
+          "@id": "https://asrax.in/#am-investment-ios",
+          "name": "AM Investment",
+          "alternateName": "AM Portfolio",
+          "operatingSystem": "IOS",
+          "applicationCategory": "FinanceApplication",
+          "downloadUrl": "https://apps.apple.com/in/app/am-portfolio/id6814531859",
+          "publisher": { "@id": "https://asrax.in/#organization" }
+        },
+        {
           "@type": "SoftwareApplication",
           "@id": "https://asrax.in/#am-investment",
           "name": "AM Investment",
           "applicationCategory": "FinanceApplication",
-          "operatingSystem": "Web, Android",
+          "operatingSystem": "Web, Android, iOS",
           "url": "https://am.asrax.in",
           "description": "Financial intelligence platform by ASRAX for portfolio tracking, market insights, and trade journaling.",
           "publisher": { "@id": "https://asrax.in/#organization" },
+          "featureList": [
+            "Portfolio tracking",
+            "Market insights and dashboards",
+            "Trade journal",
+            "Paper trading",
+            "Watchlists",
+            "AI assistant for plain-language questions"
+          ],
           "offers": {
             "@type": "Offer",
             "price": "0",

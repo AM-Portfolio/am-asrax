@@ -1,0 +1,380 @@
+{
+  "meta": {
+    "domain": "asrax.in",
+    "audit_date": "2026-12-05",
+    "auditor": "claude-seo v2.7.1 + Claude Code",
+    "audit_type": "full_live",
+    "note": "Live site audit. P0 wave built locally but not yet deployed to production."
+  },
+  "health_score": 34,
+  "grade": "D",
+  "score_basis": {
+    "technical_seo": {"score": 2, "max": 10, "weight": 0.25, "note": "nginx port_in_redirect bug + www duplicate content"},
+    "content_pages": {"score": 2, "max": 10, "weight": 0.20, "note": "9 P0 pages not deployed; 5 existing pages blocked by redirect bug"},
+    "schema_structured_data": {"score": 5, "max": 10, "weight": 0.10, "note": "Homepage Organization+WebSite+SoftwareApplication present; featureList missing; no FAQPage"},
+    "sitemap": {"score": 3, "max": 10, "weight": 0.10, "note": "8/17 URLs; P0 pages absent; all lastmod 2026-12-04"},
+    "robots_crawlability": {"score": 8, "max": 10, "weight": 0.10, "note": "robots.txt correct; AI crawlers allowed; no Content-Signal injection"},
+    "security_headers": {"score": 1, "max": 10, "weight": 0.10, "note": "All headers missing: HSTS, CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy"},
+    "geo_ai_readiness": {"score": 4, "max": 10, "weight": 0.10, "note": "llms.txt present but outdated (no P0 pages); schema present; no off-site seeding"},
+    "analytics": {"score": 2, "max": 10, "weight": 0.05, "note": "No GTM/GA4; Cloudflare Analytics not in prerendered HTML; dataLayer emits unread"}
+  },
+  "production_state": {
+    "last_modified": "2026-12-04",
+    "p0_wave_deployed": false,
+    "nginx_bug_fixed": false,
+    "sitemap_url_count": 8,
+    "llms_txt_has_p0_pages": false
+  },
+  "tls": {
+    "valid": true,
+    "issuer": "Let's Encrypt (YE2)",
+    "subject": "CN=asrax.in",
+    "san": "*.asrax.in",
+    "not_before": "2026-10-19",
+    "not_after": "2027-01-17",
+    "days_remaining": 43,
+    "protocol": "TLSv1.3"
+  },
+  "redirects": {
+    "http_to_https": {"status": 301, "working": true},
+    "www_to_non_www": {"status": 200, "working": false, "note": "www.asrax.in returns 200 — duplicate content, no redirect"}
+  },
+  "pages": {
+    "/": {
+      "http_status": 200,
+      "title": "ASRAX — Financial intelligence. Just ask.",
+      "title_length": 41,
+      "description": "ASRAX is a financial intelligence workspace — portfolio, market, trade journal, and AI chat in one calm place. Finance, understood. Just ask.",
+      "description_length": 141,
+      "canonical": "https://asrax.in/",
+      "canonical_correct": true,
+      "h1": "Connect with intelligence.",
+      "og_title": "ASRAX — Financial intelligence. Just ask.",
+      "og_description": "ASRAX is a financial intelligence workspace — portfolio, market, trade journal, and AI chat in one calm place. Finance, understood. Just ask.",
+      "og_image": "https://asrax.in/videos/asrax-handshake-poster.jpg",
+      "og_image_ok": true,
+      "og_image_width": 1920,
+      "og_image_height": 1080,
+      "schema_types": ["Organization", "WebSite", "SoftwareApplication"],
+      "faq_schema_in_prerender": false,
+      "seo_static_word_count": 56,
+      "preload_count": 4,
+      "internal_links_count": 8,
+      "p0_intent_links_in_html": 0,
+      "cdn_cgi_broken_links": 0
+    },
+    "/about": {
+      "http_status": 301,
+      "redirect_target": "http://asrax.in:8080/about/",
+      "redirect_reachable": false,
+      "issue": "nginx port_in_redirect bug"
+    },
+    "/features": {
+      "http_status": 301,
+      "redirect_target": "http://asrax.in:8080/features/",
+      "redirect_reachable": false,
+      "issue": "nginx port_in_redirect bug"
+    },
+    "/careers": {
+      "http_status": 301,
+      "redirect_target": "http://asrax.in:8080/careers/",
+      "redirect_reachable": false,
+      "issue": "nginx port_in_redirect bug"
+    },
+    "/subscription": {
+      "http_status": 301,
+      "redirect_target": "http://asrax.in:8080/subscription/",
+      "redirect_reachable": false,
+      "issue": "nginx port_in_redirect bug"
+    },
+    "/am-investment": {
+      "http_status": 301,
+      "redirect_target": "http://asrax.in:8080/am-investment/",
+      "redirect_reachable": false,
+      "issue": "nginx port_in_redirect bug"
+    },
+    "/privacy-policy.html": {
+      "http_status": 200,
+      "cdn_cgi_broken_links": 4,
+      "note": "Cloudflare email obfuscation active; cdn-cgi/l/email-protection links return 404"
+    },
+    "/terms-of-service.html": {
+      "http_status": 200,
+      "cdn_cgi_broken_links": 2,
+      "note": "Cloudflare email obfuscation active; cdn-cgi/l/email-protection links return 404"
+    },
+    "/paper-trading": {
+      "http_status": 200,
+      "deployed": false,
+      "canonical": "https://asrax.in/",
+      "title": "ASRAX — Financial intelligence. Just ask.",
+      "note": "Byte-for-byte identical to homepage (confirmed by MD5). P0 wave not deployed."
+    },
+    "/portfolio-tracker": {"http_status": 200, "deployed": false, "canonical": "https://asrax.in/", "note": "Identical to homepage HTML"},
+    "/trade-journal": {"http_status": 200, "deployed": false, "canonical": "https://asrax.in/", "note": "Identical to homepage HTML"},
+    "/stock-market": {"http_status": 200, "deployed": false, "canonical": "https://asrax.in/", "note": "Identical to homepage HTML"},
+    "/stock-analysis": {"http_status": 200, "deployed": false, "canonical": "https://asrax.in/", "note": "Identical to homepage HTML"},
+    "/watchlist": {"http_status": 200, "deployed": false, "canonical": "https://asrax.in/", "note": "Identical to homepage HTML"},
+    "/ai-investing-assistant": {"http_status": 200, "deployed": false, "canonical": "https://asrax.in/", "note": "Identical to homepage HTML"},
+    "/mutual-funds": {"http_status": 200, "deployed": false, "canonical": "https://asrax.in/", "note": "Identical to homepage HTML"},
+    "/ipo": {"http_status": 200, "deployed": false, "canonical": "https://asrax.in/", "note": "Identical to homepage HTML"}
+  },
+  "crawlability": {
+    "robots_txt": {
+      "accessible": true,
+      "content": "User-agent: *\nAllow: /\nSitemap: https://asrax.in/sitemap.xml",
+      "content_signal_injection": false,
+      "ai_crawlers_allowed": true,
+      "correct": true
+    },
+    "sitemap_xml": {
+      "accessible": true,
+      "url_count": 8,
+      "expected_url_count": 17,
+      "has_p0_pages": false,
+      "lastmod_dates": ["2026-12-04"],
+      "lastmod_consistent": true
+    },
+    "llms_txt": {
+      "accessible": true,
+      "has_p0_pages": false,
+      "am_asrax_in_note": "login-required authenticated app",
+      "correct_privacy_note": true
+    }
+  },
+  "security_headers": {
+    "strict_transport_security": false,
+    "content_security_policy": false,
+    "x_content_type_options": false,
+    "x_frame_options": false,
+    "referrer_policy": false,
+    "permissions_policy": false,
+    "x_robots_tag": false
+  },
+  "schema": {
+    "homepage_graph": ["Organization", "WebSite", "SoftwareApplication"],
+    "feature_list_present": false,
+    "faq_page_in_prerender": false,
+    "faq_page_in_react": true,
+    "eeat_ymyl_disclaimers": true,
+    "fake_financial_claims": false
+  },
+  "analytics": {
+    "cloudflare_web_analytics": "not_in_static_html",
+    "gtm": false,
+    "ga4": false,
+    "plausible": false,
+    "data_layer_emits": true,
+    "provider_connected": false
+  },
+  "performance": {
+    "psi_available": false,
+    "psi_note": "PageSpeed Insights rate-limited without API key",
+    "preload_links": 4,
+    "viewport_meta": true,
+    "font_self_hosted": true
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "P0",
+      "confirmed": true,
+      "title": "nginx port_in_redirect breaks 5 live pages + all P0 pages post-deploy",
+      "detail": "listen 8080 + default port_in_redirect on causes 301 to http://asrax.in:8080/{path}/. Affects /about, /features, /careers, /am-investment, /subscription. Will also affect all 9 P0 pages on deploy.",
+      "evidence": "curl -sI https://asrax.in/about → HTTP 301 / Location: http://asrax.in:8080/about/",
+      "fix": "Add 'port_in_redirect off;' to nginx.conf server block",
+      "file": "nginx.conf",
+      "effort_minutes": 2
+    },
+    {
+      "id": "F02",
+      "severity": "P0",
+      "confirmed": true,
+      "title": "P0 intent pages not deployed — all 9 serve homepage HTML byte-for-byte",
+      "detail": "All paths (/paper-trading, /portfolio-tracker, /trade-journal, /stock-market, /stock-analysis, /watchlist, /ai-investing-assistant, /mutual-funds, /ipo) return HTTP 200 with canonical=https://asrax.in/, title='ASRAX — Financial intelligence. Just ask.'. MD5 of /paper-trading === MD5 of /. Google treats these as duplicates of the homepage.",
+      "evidence": "MD5(/paper-trading) === MD5(/) === c23d0276fdb26ed9477c2363ab1a74f7",
+      "fix": "Fix F01 (nginx) and F03 (missing asset), then npm run build && npm run verify:seo, then deploy",
+      "file": "deployment",
+      "effort_minutes": 60
+    },
+    {
+      "id": "F03",
+      "severity": "P0",
+      "confirmed": false,
+      "confirmed_note": "In local build only — not verifiable on live site since P0 wave not deployed",
+      "title": "market-overview.webp referenced but only market-overview.png exists",
+      "detail": "intentPages.ts lines 71 and 126 reference /assets/products/market-overview.webp. The file is market-overview.png. This would cause broken images on /stock-market and /ipo after deploy.",
+      "fix": "Change .webp to .png in src/landing/content/intentPages.ts lines 71 and 126",
+      "file": "src/landing/content/intentPages.ts",
+      "effort_minutes": 2
+    },
+    {
+      "id": "F04",
+      "severity": "P0",
+      "confirmed": true,
+      "title": "www.asrax.in serves duplicate content — no redirect to non-www",
+      "detail": "https://www.asrax.in returns HTTP 200 with identical HTML to https://asrax.in. All canonicals point to https://asrax.in/, so Google should consolidate to the non-www version, but the duplicate is still crawlable and wastes crawl budget.",
+      "evidence": "curl -sI https://www.asrax.in → HTTP/1.1 200 OK",
+      "fix": "Add Cloudflare Redirect Rule: hostname equals www.asrax.in → redirect to https://asrax.in${uri} (301)",
+      "file": "Cloudflare dashboard",
+      "effort_minutes": 5
+    },
+    {
+      "id": "F05",
+      "severity": "P1",
+      "confirmed": true,
+      "title": "Broken internal links: cdn-cgi/l/email-protection returns 404",
+      "detail": "Cloudflare Email Address Obfuscation replaces email addresses in legal pages with /cdn-cgi/l/email-protection#... links. Those paths return 404. Affects 4 links in /privacy-policy.html and 2 links in /terms-of-service.html.",
+      "evidence": "curl -s -o /dev/null -w '%{http_code}' https://asrax.in/cdn-cgi/l/email-protection → 404",
+      "fix": "Cloudflare dashboard → asrax.in → Scrape Shield → Email Address Obfuscation → Off",
+      "file": "Cloudflare dashboard",
+      "effort_minutes": 2
+    },
+    {
+      "id": "F06",
+      "severity": "P1",
+      "confirmed": false,
+      "confirmed_note": "In local build only — prerender.mjs descriptions not verifiable until P0 deployed",
+      "title": "Description mismatch: prerender.mjs INTENT_ROUTES vs intentPages.ts",
+      "detail": "prerender.mjs hardcodes description strings that differ from intentPages.ts (e.g. paper-trading is shorter, missing 'market context'). Post-deploy, prerendered meta description will differ from what React renders.",
+      "fix": "Sync all 9 descriptions in prerender.mjs INTENT_ROUTES to exactly match intentPages.ts",
+      "file": "scripts/prerender.mjs",
+      "effort_minutes": 15
+    },
+    {
+      "id": "F07",
+      "severity": "P1",
+      "confirmed": false,
+      "confirmed_note": "In local build only — FAQPage not verifiable on live P0 pages",
+      "title": "FAQPage JSON-LD not in prerendered HTML (React-only, invisible to crawlers)",
+      "detail": "IntentPage.tsx renders FAQPage JSON-LD via React at hydration time. The prerender.mjs static HTML does not include it. Googlebot with JS rendering will see it, but slower crawlers and AI crawlers may not.",
+      "fix": "Add FAQPage JSON-LD injection to prerender.mjs for each INTENT_ROUTE entry",
+      "file": "scripts/prerender.mjs",
+      "effort_minutes": 20
+    },
+    {
+      "id": "F08",
+      "severity": "P1",
+      "confirmed": true,
+      "title": "Security headers completely absent",
+      "detail": "No Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, or Referrer-Policy headers on any page.",
+      "evidence": "curl -sI https://asrax.in — zero security headers in response",
+      "fix": "Add via Cloudflare Transform Rules (Modify Response Headers) or nginx add_header directives",
+      "file": "nginx.conf or Cloudflare Rules",
+      "effort_minutes": 20
+    },
+    {
+      "id": "F09",
+      "severity": "P1",
+      "confirmed": true,
+      "title": "TLS certificate expires in 43 days (2027-01-17)",
+      "detail": "Let's Encrypt wildcard cert (*.asrax.in) expires 2027-01-17. Auto-renewal via certbot should handle this, but should be confirmed.",
+      "evidence": "openssl s_client → notAfter=Jan 17 21:56:35 2027 GMT",
+      "fix": "Run certbot renew --dry-run on VPS to confirm auto-renewal is working",
+      "file": "VPS certbot",
+      "effort_minutes": 5
+    },
+    {
+      "id": "F10",
+      "severity": "P1",
+      "confirmed": true,
+      "title": "Sitemap has 8/17 URLs — P0 intent pages absent",
+      "detail": "Production sitemap at https://asrax.in/sitemap.xml has only 8 original pages. All 9 P0 intent pages are missing. Resolved by deploying the P0 build (which includes an updated sitemap).",
+      "evidence": "curl -s https://asrax.in/sitemap.xml | grep -c '<url>' → 8",
+      "fix": "Deploy P0 build (sitemap.xml in dist/ already has 17 URLs)",
+      "file": "deployment",
+      "effort_minutes": 0
+    },
+    {
+      "id": "F11",
+      "severity": "P1",
+      "confirmed": true,
+      "title": "llms.txt outdated — P0 intent pages absent, old content only",
+      "detail": "Production llms.txt has 6 product links (home, features, AM Investment, subscription, about, careers). All 9 P0 intent pages are missing. Resolved by deploying the P0 build.",
+      "evidence": "curl -s https://asrax.in/llms.txt | head -40 — no P0 intent paths",
+      "fix": "Deploy P0 build (llms.txt in dist/ already has P0 entries)",
+      "file": "deployment",
+      "effort_minutes": 0
+    },
+    {
+      "id": "F12",
+      "severity": "P1",
+      "confirmed": true,
+      "title": "No funnel analytics connected — CTA clicks and sign-ups unmeasured",
+      "detail": "analytics.ts emits page_view, app_link_click, cta_click, related_intent_click to window.dataLayer only. No provider (GA4, Plausible, Mixpanel) is consuming them. Cloudflare Analytics beacon not found in prerendered HTML. Only session-level metrics available via Cloudflare.",
+      "evidence": "curl -s https://asrax.in | grep -Ei 'beacon|analytics|gtag' → no match",
+      "fix": "Select GA4 or Plausible; wire to src/lib/analytics.ts",
+      "file": "src/lib/analytics.ts",
+      "effort_minutes": 60
+    },
+    {
+      "id": "F13",
+      "severity": "P1",
+      "confirmed": true,
+      "title": "Prerendered nav has zero links to P0 intent pages",
+      "detail": "The #seo-static block injected by prerender.mjs links to: Home, About, Features, Careers, Subscription, AM Investment, Privacy Policy, Terms. No links to any of the 9 P0 intent pages. Static internal linking is essential for Googlebot discovering these pages via crawl.",
+      "evidence": "curl -s https://asrax.in | grep href → 8 links, zero match P0 paths",
+      "fix": "Add P0 intent page links to seoBlock() nav in prerender.mjs",
+      "file": "scripts/prerender.mjs",
+      "effort_minutes": 10
+    },
+    {
+      "id": "F14",
+      "severity": "P2",
+      "confirmed": true,
+      "title": "SoftwareApplication JSON-LD missing featureList",
+      "detail": "The SoftwareApplication schema node does not include a featureList property. This reduces rich snippet eligibility for the app.",
+      "evidence": "Homepage @graph SoftwareApplication node has no 'featureList' key",
+      "fix": "Add featureList array to SoftwareApplication in index.html",
+      "file": "index.html",
+      "effort_minutes": 10
+    },
+    {
+      "id": "F15",
+      "severity": "P2",
+      "confirmed": false,
+      "confirmed_note": "In local build only",
+      "title": "Generic OG image on all intent pages (not page-specific)",
+      "detail": "All P0 intent pages use og:image = https://asrax.in/videos/asrax-handshake-poster.jpg. Each page should ideally have a screenshot or relevant image. The handshake poster is a generic brand image.",
+      "fix": "Add per-page og:image to prerender.mjs replaceMeta(), or use existing screenshot assets",
+      "file": "scripts/prerender.mjs",
+      "effort_minutes": 20
+    },
+    {
+      "id": "F16",
+      "severity": "P2",
+      "confirmed": false,
+      "confirmed_note": "In local build — soft-404 behavior on live site not fully confirmed",
+      "title": "Unknown paths return homepage HTML with 200 (soft-404)",
+      "detail": "React SPA catch-all route returns homepage HTML with HTTP 200 for any unknown path. No noindex meta on these responses. Google may index meaningless SPA shell pages for unrecognized paths.",
+      "fix": "Add Route path='*' NotFound component with <meta name='robots' content='noindex'>",
+      "file": "src/App.tsx",
+      "effort_minutes": 20
+    },
+    {
+      "id": "F17",
+      "severity": "P2",
+      "confirmed": false,
+      "confirmed_note": "In local build only — React key prop issue",
+      "title": "Missing key={page.path} on Route.map() in App.tsx",
+      "detail": "P0_INTENTS.map() renders Route elements without key prop, causing React reconciliation warnings and potentially unexpected behavior during client-side navigation.",
+      "fix": "Add key={page.path} to each Route in the P0_INTENTS.map()",
+      "file": "src/App.tsx",
+      "effort_minutes": 1
+    }
+  ],
+  "summary": {
+    "p0_confirmed_issues": 4,
+    "p1_confirmed_issues": 9,
+    "p1_unconfirmed_local_only": 2,
+    "p2_issues": 4,
+    "total_findings": 17,
+    "pages_working": 3,
+    "pages_broken_redirect": 5,
+    "pages_undeployed": 9,
+    "crawlable_pages": 3,
+    "broken_internal_links": 6,
+    "score_would_reach_after_p0_fixes": 72,
+    "score_would_reach_after_all_p1_fixes": 83
+  }
+}

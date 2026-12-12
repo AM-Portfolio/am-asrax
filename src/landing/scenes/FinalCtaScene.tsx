@@ -1,3 +1,4 @@
+import { track } from '../../lib/analytics';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { APP_URL, type ProductSceneContent } from '../content/products';
@@ -39,7 +40,8 @@ export function FinalCtaScene({ content, active, sceneProgress = 1 }: Props) {
           href={APP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-electric-sky px-7 py-3.5 text-sm font-bold text-navy-950 shadow-[0_0_40px_rgba(56,189,248,0.25)]"
+          onClick={() => track('cta_click', { cta: 'open_app', location: 'final_cta' })}
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-electric-sky px-7 py-3.5 text-sm font-bold text-on-accent shadow-[0_0_40px_rgba(56,189,248,0.25)]"
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.98 }}
         >

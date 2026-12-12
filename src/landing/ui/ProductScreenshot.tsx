@@ -1,3 +1,4 @@
+import { hdSrcSet } from '../../lib/images';
 import { motion } from 'motion/react';
 import { cn } from '../../lib/cn';
 
@@ -60,6 +61,7 @@ export function ProductScreenshot({
       <div className={cn('relative h-full w-full overflow-hidden bg-navy-950', className)}>
         <img
           src={src}
+          srcSet={hdSrcSet(src)}
           alt={alt}
           className="absolute inset-0 h-full w-full object-contain object-top will-change-transform"
           loading="lazy"
@@ -116,7 +118,7 @@ export function ProductScreenshot({
       style={{ perspective: motionMode === 'tilt' ? 1200 : undefined }}
     >
       <div
-        className="relative overflow-hidden rounded-2xl border border-white/10 bg-navy-900 shadow-[0_30px_80px_rgba(0,0,0,0.45)]"
+        className="theme-dark relative overflow-hidden rounded-2xl border border-white/10 bg-navy-900 shadow-[0_30px_80px_rgba(0,0,0,0.45)]"
         style={{
           transform:
             motionMode === 'tilt'
@@ -135,6 +137,7 @@ export function ProductScreenshot({
         <div className="relative overflow-hidden bg-navy-950">
           <img
             src={src}
+            srcSet={hdSrcSet(src)}
             alt={alt}
             className="block h-auto w-full object-contain object-top"
             loading="lazy"

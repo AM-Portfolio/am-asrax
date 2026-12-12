@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>asrax.in — Full Live SEO Audit — 2026-12-05</title>
+<style>
+  :root {
+    --bg: #0f1117; --surface: #1a1d27; --surface2: #22263a; --border: #2e3450;
+    --text: #e2e8f0; --muted: #8892a4; --accent: #6366f1; --accent2: #818cf8;
+    --red: #ef4444; --amber: #f59e0b; --green: #22c55e; --blue: #3b82f6;
+    --red-bg: rgba(239,68,68,.1); --amber-bg: rgba(245,158,11,.1);
+    --green-bg: rgba(34,197,94,.1); --blue-bg: rgba(59,130,246,.1);
+    --radius: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; font-size: 14px; line-height: 1.65; }
+  a { color: var(--accent2); text-decoration: none; }
+
+  .header { background: linear-gradient(135deg,#1a1d27,#0f1117); border-bottom: 1px solid var(--border); padding: 36px 48px 28px; }
+  .header-badge { display:inline-block; background:var(--accent); color:#fff; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:3px 10px; border-radius:20px; margin-bottom:10px; }
+  .header h1 { font-size:26px; font-weight:700; color:#fff; margin-bottom:4px; }
+  .header .sub { color:var(--muted); font-size:13px; margin-bottom:14px; }
+  .header .meta { display:flex; gap:20px; flex-wrap:wrap; }
+  .header .meta span { color:var(--muted); font-size:12px; }
+  .header .meta strong { color:var(--text); }
+
+  .score-row { display:grid; grid-template-columns:auto 1fr; gap:32px; align-items:center; padding:24px 48px; background:var(--surface); border-bottom:1px solid var(--border); }
+  .score-big { font-size:72px; font-weight:800; color:var(--red); line-height:1; }
+  .score-label { font-size:13px; color:var(--muted); margin-top:2px; }
+  .score-note { font-size:12px; color:var(--muted); margin-top:8px; max-width:600px; }
+  .score-cats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:16px; }
+  .score-cat { background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius); padding:10px 14px; }
+  .score-cat .label { font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px; }
+  .score-cat .val { font-size:20px; font-weight:700; }
+  .score-cat.red .val { color:var(--red); }
+  .score-cat.amber .val { color:var(--amber); }
+  .score-cat.green .val { color:var(--green); }
+
+  .container { max-width:1100px; margin:0 auto; padding:32px 48px 80px; }
+  section { margin:36px 0; }
+  section h2 { font-size:17px; font-weight:700; color:#fff; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px; }
+  .snum { background:var(--surface2); color:var(--accent2); font-size:11px; font-weight:700; padding:2px 7px; border-radius:4px; }
+  h3 { font-size:14px; font-weight:700; color:var(--text); margin:18px 0 10px; }
+
+  table { width:100%; border-collapse:collapse; font-size:13px; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; margin:12px 0; }
+  th { text-align:left; padding:8px 12px; background:var(--surface2); color:var(--muted); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid var(--border); }
+  td { padding:9px 12px; border-bottom:1px solid rgba(46,52,80,.5); vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:rgba(255,255,255,.02); }
+
+  .badge { display:inline-block; font-size:11px; font-weight:600; padding:2px 8px; border-radius:20px; white-space:nowrap; }
+  .bp0 { background:rgba(239,68,68,.15); color:#f87171; }
+  .bp1 { background:rgba(245,158,11,.15); color:#fbbf24; }
+  .bp2 { background:rgba(59,130,246,.15); color:#60a5fa; }
+  .bok { background:rgba(34,197,94,.15); color:#4ade80; }
+  .bwarn { background:rgba(245,158,11,.15); color:#fbbf24; }
+  .blog { background:rgba(99,102,241,.15); color:#a5b4fc; }
+
+  .alert { border-radius:var(--radius); padding:14px 18px; margin:14px 0; font-size:13px; border-left:3px solid; display:flex; gap:10px; }
+  .alert-red { background:var(--red-bg); border-color:var(--red); }
+  .alert-amber { background:var(--amber-bg); border-color:var(--amber); }
+  .alert-green { background:var(--green-bg); border-color:var(--green); }
+  .alert-blue { background:var(--blue-bg); border-color:var(--blue); }
+  .alert strong { color:var(--text); }
+  .alert-icon { font-size:16px; flex-shrink:0; }
+
+  code { background:var(--surface2); color:#a5b4fc; padding:2px 6px; border-radius:4px; font-family:'JetBrains Mono',monospace; font-size:12px; }
+  pre { background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius); padding:14px; overflow-x:auto; font-family:'JetBrains Mono',monospace; font-size:12px; line-height:1.7; color:#c4b5fd; margin:10px 0; }
+
+  .finding { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:18px 20px; margin:12px 0; }
+  .finding-header { display:flex; align-items:flex-start; gap:12px; margin-bottom:10px; }
+  .finding-id { font-size:12px; font-weight:700; color:var(--muted); font-family:monospace; white-space:nowrap; }
+  .finding-title { font-size:14px; font-weight:600; color:var(--text); flex:1; }
+  .finding-status { font-size:11px; color:var(--muted); margin-bottom:8px; }
+  .finding-detail { color:var(--muted); font-size:13px; margin-bottom:8px; }
+  .finding-fix { font-size:13px; }
+  .finding-fix strong { color:var(--green); }
+
+  .pages-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .page-chip { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:10px 12px; font-size:12px; }
+  .page-chip.ok { border-color:rgba(34,197,94,.3); }
+  .page-chip.broken { border-color:rgba(239,68,68,.3); }
+  .page-chip.undeployed { border-color:rgba(245,158,11,.3); }
+  .page-chip .path { font-weight:600; color:var(--text); font-family:monospace; }
+  .page-chip .status { color:var(--muted); font-size:11px; margin-top:3px; }
+
+  footer { text-align:center; color:var(--muted); font-size:12px; padding:28px; border-top:1px solid var(--border); }
+
+  @media print {
+    body { background:#fff; color:#111; }
+    .header, .score-row { background:#f8fafc; }
+    code { background:#f1f5f9; color:#6366f1; }
+    pre { background:#f8fafc; color:#334155; }
+    .finding, table, .page-chip { border-color:#e2e8f0; }
+    .score-cat { background:#f8fafc; border-color:#e2e8f0; }
+    section { page-break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-badge">Full Live Audit</div>
+  <h1>asrax.in — SEO Audit Report</h1>
+  <p class="sub">Public marketing &amp; SEO site · React/Vite SPA · Prerendered HTML shells</p>
+  <div class="meta">
+    <span><strong>Audit date:</strong> 2026-12-05</span>
+    <span><strong>Auditor:</strong> claude-seo v2.7.1 + Claude Code</span>
+    <span><strong>Production state:</strong> <span style="color:var(--amber)">Pre-P0 wave (not deployed)</span></span>
+    <span><strong>TLS:</strong> Let's Encrypt — expires 2027-01-17 (43 days)</span>
+  </div>
+</div>
+
+<div class="score-row">
+  <div>
+    <div class="score-big">34</div>
+    <div class="score-label">/ 100 — Grade D</div>
+    <div class="score-note">Score reflects the <strong>live production site</strong> as of 2026-12-05. Projected: ~72 after P0 deploy + nginx fix; ~83 after all P1 fixes.</div>
+  </div>
+  <div>
+    <div class="score-cats">
+      <div class="score-cat red"><div class="label">Technical SEO</div><div class="val">2/10</div></div>
+      <div class="score-cat red"><div class="label">Content / Pages</div><div class="val">2/10</div></div>
+      <div class="score-cat amber"><div class="label">Schema</div><div class="val">5/10</div></div>
+      <div class="score-cat amber"><div class="label">Sitemap</div><div class="val">3/10</div></div>
+      <div class="score-cat green"><div class="label">Robots</div><div class="val">8/10</div></div>
+      <div class="score-cat red"><div class="label">Security</div><div class="val">1/10</div></div>
+      <div class="score-cat amber"><div class="label">GEO / AI</div><div class="val">4/10</div></div>
+      <div class="score-cat red"><div class="label">Analytics</div><div class="val">2/10</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="alert alert-red">
+    <div class="alert-icon">🚨</div>
+    <div><strong>4 confirmed P0 issues block all intent pages from being crawled.</strong> The nginx port_in_redirect bug prevents 5 existing pages from being accessed. All 9 P0 intent pages serve byte-for-byte identical HTML to the homepage (confirmed by MD5). www.asrax.in serves duplicate content. All security headers are missing.</div>
+  </div>
+
+  <!-- Section 1: Page Status -->
+  <section>
+    <h2><span class="snum">01</span> Page Status — Live Site</h2>
+    <div class="pages-grid">
+      <div class="page-chip ok"><div class="path">/</div><div class="status">✅ 200 OK — Canonical correct</div></div>
+      <div class="page-chip ok"><div class="path">/privacy-policy.html</div><div class="status">✅ 200 — 4 broken cdn-cgi links</div></div>
+      <div class="page-chip ok"><div class="path">/terms-of-service.html</div><div class="status">✅ 200 — 2 broken cdn-cgi links</div></div>
+      <div class="page-chip broken"><div class="path">/about</div><div class="status">🔴 301 → http://asrax.in:8080/about/</div></div>
+      <div class="page-chip broken"><div class="path">/features</div><div class="status">🔴 301 → http://asrax.in:8080/features/</div></div>
+      <div class="page-chip broken"><div class="path">/careers</div><div class="status">🔴 301 → http://asrax.in:8080/careers/</div></div>
+      <div class="page-chip broken"><div class="path">/subscription</div><div class="status">🔴 301 → http://asrax.in:8080/subscription/</div></div>
+      <div class="page-chip broken"><div class="path">/am-investment</div><div class="status">🔴 301 → http://asrax.in:8080/am-investment/</div></div>
+      <div class="page-chip undeployed"><div class="path">/paper-trading</div><div class="status">⚠️ 200 — homepage duplicate (MD5 match)</div></div>
+      <div class="page-chip undeployed"><div class="path">/portfolio-tracker</div><div class="status">⚠️ 200 — homepage duplicate</div></div>
+      <div class="page-chip undeployed"><div class="path">/trade-journal</div><div class="status">⚠️ 200 — homepage duplicate</div></div>
+      <div class="page-chip undeployed"><div class="path">/stock-market</div><div class="status">⚠️ 200 — homepage duplicate</div></div>
+      <div class="page-chip undeployed"><div class="path">/stock-analysis</div><div class="status">⚠️ 200 — homepage duplicate</div></div>
+      <div class="page-chip undeployed"><div class="path">/watchlist</div><div class="status">⚠️ 200 — homepage duplicate</div></div>
+      <div class="page-chip undeployed"><div class="path">/ai-investing-assistant</div><div class="status">⚠️ 200 — homepage duplicate</div></div>
+      <div class="page-chip undeployed"><div class="path">/mutual-funds</div><div class="status">⚠️ 200 — homepage duplicate</div></div>
+      <div class="page-chip undeployed"><div class="path">/ipo</div><div class="status">⚠️ 200 — homepage duplicate</div></div>
+    </div>
+    <p style="margin-top:14px;color:var(--muted);font-size:12px">Crawlable as distinct pages: <strong style="color:var(--text)">3 of 17</strong> (homepage, privacy policy, terms of service)</p>
+  </section>
+
+  <!-- Section 2: P0 Findings -->
+  <section>
+    <h2><span class="snum">02</span> P0 Confirmed Issues — Must Fix Before Deploy</h2>
+
+    <div class="finding">
+      <div class="finding-header">
+        <span class="finding-id">F01</span>
+        <span class="badge bp0">P0 🔴</span>
+        <span class="badge bok" style="margin-left:4px">✅ Confirmed Live</span>
+        <span class="finding-title">nginx port_in_redirect breaks 5 live pages + all 9 P0 pages post-deploy</span>
+      </div>
+      <div class="finding-detail">Every directory path returns 301 → <code>http://asrax.in:8080/{path}/</code> — an unreachable address. Port 8080 is nginx's internal listen port inside the container.</div>
+      <pre>curl -sI https://asrax.in/about
+→ HTTP/1.1 301 Moved Permanently
+→ location: http://asrax.in:8080/about/</pre>
+      <div class="finding-fix"><strong>Fix:</strong> Add <code>port_in_redirect off;</code> to <code>nginx.conf</code> server block. Effort: 2 min.</div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <span class="finding-id">F02</span>
+        <span class="badge bp0">P0 🔴</span>
+        <span class="badge bok" style="margin-left:4px">✅ Confirmed Live</span>
+        <span class="finding-title">P0 intent pages not deployed — all 9 serve homepage HTML byte-for-byte</span>
+      </div>
+      <div class="finding-detail">Every intent page path returns HTTP 200, but the HTML is identical to the homepage (confirmed by MD5 hash). Google treats these as 9 duplicate copies of the homepage. Last-modified on production: Fri, 04 Dec 2026.</div>
+      <pre>curl -s https://asrax.in/paper-trading | md5sum
+→ c23d0276fdb26ed9477c2363ab1a74f7
+
+curl -s https://asrax.in | md5sum
+→ c23d0276fdb26ed9477c2363ab1a74f7   # Identical</pre>
+      <div class="finding-fix"><strong>Fix:</strong> Resolve F01 + F03, run <code>npm run build &amp;&amp; npm run verify:seo</code>, then deploy.</div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <span class="finding-id">F03</span>
+        <span class="badge bp0">P0 🔴</span>
+        <span class="badge bwarn" style="margin-left:4px">⚠️ Local build only</span>
+        <span class="finding-title">market-overview.webp missing — blocks deploy without broken images</span>
+      </div>
+      <div class="finding-detail"><code>src/landing/content/intentPages.ts</code> lines 71 &amp; 126 reference <code>/assets/products/market-overview.webp</code>. Only <code>market-overview.png</code> exists. Causes broken images on /stock-market and /ipo.</div>
+      <div class="finding-fix"><strong>Fix:</strong> Change <code>.webp</code> → <code>.png</code> in <code>intentPages.ts</code> lines 71 &amp; 126. Effort: 2 min.</div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <span class="finding-id">F04</span>
+        <span class="badge bp0">P0 🔴</span>
+        <span class="badge bok" style="margin-left:4px">✅ Confirmed Live</span>
+        <span class="finding-title">www.asrax.in serves duplicate content — no redirect to non-www</span>
+      </div>
+      <div class="finding-detail"><code>https://www.asrax.in</code> returns HTTP 200 with identical content to <code>https://asrax.in</code>. No 301 redirect from www to non-www. Canonical tags point to non-www, so Google should consolidate, but the duplicate wastes crawl budget.</div>
+      <pre>curl -sI https://www.asrax.in → HTTP/1.1 200 OK</pre>
+      <div class="finding-fix"><strong>Fix:</strong> Cloudflare → Rules → Redirect Rules: hostname <code>www.asrax.in</code> → <code>https://asrax.in${"{uri}"}</code> (301, Preserve). Effort: 5 min.</div>
+    </div>
+  </section>
+
+  <!-- Section 3: P1 Findings -->
+  <section>
+    <h2><span class="snum">03</span> P1 Issues — Fix Within 1 Week of Deploy</h2>
+    <table>
+      <thead><tr><th>ID</th><th>Confirmed</th><th>Issue</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="badge bp1">F05</span></td>
+          <td><span class="badge bok">✅ Live</span></td>
+          <td>cdn-cgi/l/email-protection → 404: 6 broken internal links in legal pages</td>
+          <td>Cloudflare → Scrape Shield → Email Obfuscation → Off</td>
+        </tr>
+        <tr>
+          <td><span class="badge bp1">F06</span></td>
+          <td><span class="badge bwarn">⚠️ Local</span></td>
+          <td>Description mismatch: prerender.mjs vs intentPages.ts</td>
+          <td>Sync all 9 descriptions in prerender.mjs INTENT_ROUTES</td>
+        </tr>
+        <tr>
+          <td><span class="badge bp1">F07</span></td>
+          <td><span class="badge bwarn">⚠️ Local</span></td>
+          <td>FAQPage JSON-LD not in prerendered HTML (React-only)</td>
+          <td>Add FAQPage JSON-LD injection to prerender.mjs for each INTENT_ROUTE</td>
+        </tr>
+        <tr>
+          <td><span class="badge bp1">F08</span></td>
+          <td><span class="badge bok">✅ Live</span></td>
+          <td>All security headers absent (HSTS, CSP, XCO, XFO, Referrer)</td>
+          <td>Cloudflare Transform Rules or nginx add_header</td>
+        </tr>
+        <tr>
+          <td><span class="badge bp1">F09</span></td>
+          <td><span class="badge bok">✅ Live</span></td>
+          <td>TLS expires in 43 days (2027-01-17)</td>
+          <td>SSH → <code>sudo certbot renew --dry-run</code></td>
+        </tr>
+        <tr>
+          <td><span class="badge bp1">F10</span></td>
+          <td><span class="badge bok">✅ Live</span></td>
+          <td>Sitemap: 8/17 URLs — 9 P0 pages missing</td>
+          <td>Resolved by P0 deploy + GSC sitemap submission</td>
+        </tr>
+        <tr>
+          <td><span class="badge bp1">F11</span></td>
+          <td><span class="badge bok">✅ Live</span></td>
+          <td>llms.txt outdated — no P0 intent pages</td>
+          <td>Resolved by P0 deploy</td>
+        </tr>
+        <tr>
+          <td><span class="badge bp1">F12</span></td>
+          <td><span class="badge bok">✅ Live</span></td>
+          <td>No funnel analytics provider connected</td>
+          <td>Wire GA4 or Plausible to <code>src/lib/analytics.ts</code></td>
+        </tr>
+        <tr>
+          <td><span class="badge bp1">F13</span></td>
+          <td><span class="badge bok">✅ Live</span></td>
+          <td>Prerendered nav has 0 links to P0 intent pages (8 total hrefs)</td>
+          <td>Add P0 links to <code>seoBlock()</code> nav in <code>prerender.mjs</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 4: Homepage profile -->
+  <section>
+    <h2><span class="snum">04</span> Homepage Technical Profile</h2>
+    <table>
+      <thead><tr><th>Check</th><th>Value</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>HTTP status</td><td>200</td><td><span class="badge bok">✅</span></td></tr>
+        <tr><td>HTTPS / TLS</td><td>TLSv1.3 / Let's Encrypt (expires Jan 17 2027)</td><td><span class="badge bwarn">⚠️ 43 days</span></td></tr>
+        <tr><td>HTTP → HTTPS redirect</td><td>301</td><td><span class="badge bok">✅</span></td></tr>
+        <tr><td>www → non-www redirect</td><td>www returns 200 (no redirect)</td><td><span class="badge bp0">🔴 F04</span></td></tr>
+        <tr><td>Title</td><td>"ASRAX — Financial intelligence. Just ask." (41 chars)</td><td><span class="badge bok">✅</span></td></tr>
+        <tr><td>Meta description</td><td>141 characters</td><td><span class="badge bok">✅</span></td></tr>
+        <tr><td>Canonical</td><td>https://asrax.in/</td><td><span class="badge bok">✅</span></td></tr>
+        <tr><td>H1</td><td>"Connect with intelligence."</td><td><span class="badge bok">✅</span></td></tr>
+        <tr><td>OG image</td><td>asrax-handshake-poster.jpg → 200 (1920×1080)</td><td><span class="badge bok">✅</span></td></tr>
+        <tr><td>JSON-LD @graph types</td><td>Organization, WebSite, SoftwareApplication</td><td><span class="badge bok">✅</span></td></tr>
+        <tr><td>SoftwareApplication featureList</td><td>Missing</td><td><span class="badge bp2">P2</span></td></tr>
+        <tr><td>FAQPage schema</td><td>Not present on homepage</td><td><span class="badge bp1">P1 on intent pages</span></td></tr>
+        <tr><td>#seo-static word count</td><td>56 words</td><td><span class="badge bwarn">⚠️ Thin</span></td></tr>
+        <tr><td>Font preloads</td><td>4 (Plus Jakarta Sans, Outfit)</td><td><span class="badge bok">✅</span></td></tr>
+        <tr><td>Internal &lt;a&gt; links in prerender</td><td>8 total — 0 to P0 intent pages</td><td><span class="badge bp1">F13</span></td></tr>
+        <tr><td>Cloudflare managed robots injection</td><td>OFF</td><td><span class="badge bok">✅</span></td></tr>
+        <tr><td>Security headers</td><td>All absent</td><td><span class="badge bp1">F08 🔴</span></td></tr>
+        <tr><td>Funnel analytics</td><td>No provider connected</td><td><span class="badge bp1">F12 🔴</span></td></tr>
+        <tr><td>PSI / Core Web Vitals</td><td>Rate limited — check pagespeed.web.dev post-deploy</td><td><span class="badge blog">N/A</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 5: Robots / Crawl / Sitemap -->
+  <section>
+    <h2><span class="snum">05</span> Crawlability — robots.txt / sitemap.xml / llms.txt</h2>
+
+    <h3>robots.txt ✅</h3>
+    <pre>User-agent: *
+Allow: /
+Sitemap: https://asrax.in/sitemap.xml</pre>
+    <div class="alert alert-green">
+      <div class="alert-icon">✅</div>
+      <div>Correct. Allows all crawlers including GPTBot, Claude-User, Googlebot. No Content-Signal line (Cloudflare AI Crawl Control injection is OFF).</div>
+    </div>
+
+    <h3>sitemap.xml — 8 of 17 expected URLs</h3>
+    <table>
+      <thead><tr><th>URL</th><th>lastmod</th><th>priority</th><th>Live?</th></tr></thead>
+      <tbody>
+        <tr><td>https://asrax.in/</td><td>2026-12-04</td><td>1.0</td><td><span class="badge bok">✅ 200</span></td></tr>
+        <tr><td>https://asrax.in/about</td><td>2026-12-04</td><td>0.8</td><td><span class="badge bp0">301 → :8080</span></td></tr>
+        <tr><td>https://asrax.in/features</td><td>2026-12-04</td><td>0.9</td><td><span class="badge bp0">301 → :8080</span></td></tr>
+        <tr><td>https://asrax.in/careers</td><td>2026-12-04</td><td>0.6</td><td><span class="badge bp0">301 → :8080</span></td></tr>
+        <tr><td>https://asrax.in/subscription</td><td>2026-12-04</td><td>0.8</td><td><span class="badge bp0">301 → :8080</span></td></tr>
+        <tr><td>https://asrax.in/am-investment</td><td>2026-12-04</td><td>0.9</td><td><span class="badge bp0">301 → :8080</span></td></tr>
+        <tr><td>https://asrax.in/privacy-policy.html</td><td>2026-12-04</td><td>0.3</td><td><span class="badge bok">✅ 200</span></td></tr>
+        <tr><td>https://asrax.in/terms-of-service.html</td><td>2026-12-04</td><td>0.3</td><td><span class="badge bok">✅ 200</span></td></tr>
+        <tr><td colspan="4" style="color:var(--muted);font-style:italic">9 P0 intent pages missing — resolved by P0 deploy</td></tr>
+      </tbody>
+    </table>
+
+    <h3>llms.txt — outdated</h3>
+    <div class="alert alert-amber">
+      <div class="alert-icon">⚠️</div>
+      <div>Production llms.txt lists 6 product links (home, features, AM Investment, subscription, about, careers). All 9 P0 intent pages are absent. Resolved automatically by P0 deploy. <strong>am.asrax.in correctly noted as login-required.</strong></div>
+    </div>
+  </section>
+
+  <!-- Section 6: E-E-A-T -->
+  <section>
+    <h2><span class="snum">06</span> E-E-A-T / YMYL</h2>
+    <div class="alert alert-green">
+      <div class="alert-icon">✅</div>
+      <div><strong>No fake financial claims found.</strong> YMYL disclaimers in local build correctly state: not a broker, simulated only (paper trading), no guaranteed returns (mutual funds). No invented SEBI claims, ratings, or returns.</div>
+    </div>
+    <table>
+      <thead><tr><th>Signal</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>YMYL disclaimers on intent pages</td><td><span class="badge bwarn">⚠️ Local build — not live yet</span></td></tr>
+        <tr><td>"Not a broker" statement</td><td><span class="badge bok">✅ Present</span></td></tr>
+        <tr><td>"Simulated only" (paper trading)</td><td><span class="badge bok">✅ Present</span></td></tr>
+        <tr><td>"No advice / no guaranteed returns" (MF)</td><td><span class="badge bok">✅ Present</span></td></tr>
+        <tr><td>About page (company, mission)</td><td><span class="badge bp0">❌ Unreachable (port bug)</span></td></tr>
+        <tr><td>Contact email (in Organization schema)</td><td><span class="badge bok">✅ Present</span></td></tr>
+        <tr><td>LinkedIn sameAs</td><td><span class="badge bok">✅ Present</span></td></tr>
+        <tr><td>AggregateRating / fake reviews</td><td><span class="badge bok">✅ Absent (correct)</span></td></tr>
+        <tr><td>SEBI/broker claims</td><td><span class="badge bok">✅ Absent (correct)</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 7: Findings summary table -->
+  <section>
+    <h2><span class="snum">07</span> All Findings — Prioritized</h2>
+    <table>
+      <thead><tr><th>ID</th><th>Severity</th><th>Confirmed</th><th>Title</th></tr></thead>
+      <tbody>
+        <tr><td>F01</td><td><span class="badge bp0">P0</span></td><td><span class="badge bok">✅ Live</span></td><td>nginx port_in_redirect breaks 5 live pages + all 9 P0 pages post-deploy</td></tr>
+        <tr><td>F02</td><td><span class="badge bp0">P0</span></td><td><span class="badge bok">✅ Live</span></td><td>P0 intent pages not deployed — byte-for-byte homepage duplicates</td></tr>
+        <tr><td>F03</td><td><span class="badge bp0">P0</span></td><td><span class="badge bwarn">⚠️ Local</span></td><td>market-overview.webp missing — blocks deploy without broken images</td></tr>
+        <tr><td>F04</td><td><span class="badge bp0">P0</span></td><td><span class="badge bok">✅ Live</span></td><td>www.asrax.in serves duplicate content — no redirect to non-www</td></tr>
+        <tr><td>F05</td><td><span class="badge bp1">P1</span></td><td><span class="badge bok">✅ Live</span></td><td>cdn-cgi email obfuscation links → 404 (6 broken links in legal pages)</td></tr>
+        <tr><td>F06</td><td><span class="badge bp1">P1</span></td><td><span class="badge bwarn">⚠️ Local</span></td><td>Description mismatch prerender.mjs vs intentPages.ts</td></tr>
+        <tr><td>F07</td><td><span class="badge bp1">P1</span></td><td><span class="badge bwarn">⚠️ Local</span></td><td>FAQPage JSON-LD not in prerendered HTML</td></tr>
+        <tr><td>F08</td><td><span class="badge bp1">P1</span></td><td><span class="badge bok">✅ Live</span></td><td>All security headers absent (HSTS, CSP, XCO, XFO, Referrer)</td></tr>
+        <tr><td>F09</td><td><span class="badge bp1">P1</span></td><td><span class="badge bok">✅ Live</span></td><td>TLS expires in 43 days (2027-01-17)</td></tr>
+        <tr><td>F10</td><td><span class="badge bp1">P1</span></td><td><span class="badge bok">✅ Live</span></td><td>Sitemap: 8/17 URLs — P0 pages absent</td></tr>
+        <tr><td>F11</td><td><span class="badge bp1">P1</span></td><td><span class="badge bok">✅ Live</span></td><td>llms.txt outdated — no P0 intent pages</td></tr>
+        <tr><td>F12</td><td><span class="badge bp1">P1</span></td><td><span class="badge bok">✅ Live</span></td><td>No funnel analytics provider connected</td></tr>
+        <tr><td>F13</td><td><span class="badge bp1">P1</span></td><td><span class="badge bok">✅ Live</span></td><td>Prerendered nav has 0 links to P0 intent pages</td></tr>
+        <tr><td>F14</td><td><span class="badge bp2">P2</span></td><td><span class="badge bok">✅ Live</span></td><td>SoftwareApplication featureList missing from JSON-LD</td></tr>
+        <tr><td>F15</td><td><span class="badge bp2">P2</span></td><td><span class="badge bwarn">⚠️ Local</span></td><td>Generic OG image on all intent pages</td></tr>
+        <tr><td>F16</td><td><span class="badge bp2">P2</span></td><td><span class="badge blog">🟡 Partial</span></td><td>Soft-404: unknown paths return homepage HTML with 200</td></tr>
+        <tr><td>F17</td><td><span class="badge bp2">P2</span></td><td><span class="badge bwarn">⚠️ Local</span></td><td>Missing React key prop on Route.map</td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--muted);font-size:12px;margin-top:12px">✅ Confirmed Live = verified by direct HTTP request to production. ⚠️ Local = confirmed in local codebase but not yet verifiable on live site (P0 wave not deployed).</p>
+  </section>
+
+</div>
+
+<footer>
+  asrax.in SEO Audit · 2026-12-05 · claude-seo v2.7.1 + Claude Code<br>
+  <span style="color:#4b5563">Internal use only. Health score: 34/100.</span>
+</footer>
+
+</body>
+</html>

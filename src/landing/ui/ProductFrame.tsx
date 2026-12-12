@@ -1,3 +1,4 @@
+import { hdSrcSet } from '../../lib/images';
 import type { ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 
@@ -20,7 +21,7 @@ export function ProductFrame({
   return (
     <div
       className={cn(
-        'relative overflow-hidden rounded-2xl border border-white/10 bg-navy-800/80 shadow-[0_30px_80px_rgba(0,0,0,0.45)] backdrop-blur-sm',
+        'theme-dark relative overflow-hidden rounded-2xl border border-white/10 bg-navy-800/80 shadow-[0_30px_80px_rgba(0,0,0,0.45)] backdrop-blur-sm',
         className,
       )}
     >
@@ -34,6 +35,7 @@ export function ProductFrame({
         {imageSrc ? (
           <img
             src={imageSrc}
+            srcSet={hdSrcSet(imageSrc)}
             alt={imageAlt}
             className="absolute inset-0 h-full w-full object-cover object-top opacity-40"
             loading="lazy"

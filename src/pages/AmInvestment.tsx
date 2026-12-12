@@ -1,3 +1,6 @@
+import StoreBadges from '../components/StoreBadges';
+import Collapsible from '../components/Collapsible';
+import { track } from '../lib/analytics';
 import { ArrowRight, BarChart3, BriefcaseBusiness, LineChart } from 'lucide-react';
 import PageSeo from '../components/PageSeo';
 
@@ -41,10 +44,12 @@ export default function AmInvestment() {
         </p>
         <a
           href="https://am.asrax.in"
-          className="mt-8 inline-flex items-center gap-2 rounded-full bg-electric-sky px-6 py-3 font-semibold text-navy-950 transition hover:bg-soft-cyan"
+          onClick={() => track('cta_click', { cta: 'open_app', location: 'am_investment' })}
+          className="mt-8 inline-flex items-center gap-2 rounded-full bg-electric-sky px-6 py-3 font-semibold text-on-accent transition hover:bg-soft-cyan"
         >
           Open AM Investment <ArrowRight size={18} />
         </a>
+        <StoreBadges location="am_investment" className="mt-6" />
       </header>
 
       <section aria-labelledby="capabilities-title" className="mt-16">
@@ -60,6 +65,15 @@ export default function AmInvestment() {
             </section>
           ))}
         </div>
+      </section>
+
+      <section className="mt-16 max-w-3xl" aria-labelledby="who-for">
+        <h2 id="who-for" className="text-2xl font-semibold text-white">Who AM Investment is for</h2>
+        <Collapsible label="Read more">
+          <p>AM Investment is for individual investors who want one place to see what they own, how the market is moving and how their own decisions have played out. It suits people who hold assets in more than one place, people who are learning with paper trading, and people who want to review their trading habits.</p>
+          <p>A common way to start is to open the dashboard for an overview, add your holdings to see allocation and performance, browse the market dashboard for context, and use the trade journal to note why you made each decision. Each of these tools has its own page with screenshots on the features page.</p>
+          <p>The market information can be browsed without an account, while personal portfolios, the journal and the AI assistant need you to sign in. Figures depend on the records you add, so keeping them current gives you a more accurate picture.</p>
+        </Collapsible>
       </section>
 
       <p className="mt-10 max-w-3xl text-sm leading-6 text-slate-400">

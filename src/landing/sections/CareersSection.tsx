@@ -8,17 +8,17 @@ const perks = [
     desc: 'Work with modern stacks and solve complex engineering challenges.',
   },
   {
-    icon: <Heart className="text-rose-400" size={24} />,
+    icon: <Heart className="text-rose-400 light:text-rose-600" size={24} />,
     title: 'Health & Wellness',
     desc: 'Comprehensive health coverage and wellness programs for you and your family.',
   },
   {
-    icon: <Globe2 className="text-emerald-400" size={24} />,
+    icon: <Globe2 className="text-emerald-400 light:text-emerald-700" size={24} />,
     title: 'Remote-First',
     desc: 'Work from anywhere with flexible hours and a supportive remote culture.',
   },
   {
-    icon: <Briefcase className="text-amber-300" size={24} />,
+    icon: <Briefcase className="text-amber-300 light:text-amber-700" size={24} />,
     title: 'Career Growth',
     desc: 'Continuous learning opportunities, mentorship, and clear progression paths.',
   },

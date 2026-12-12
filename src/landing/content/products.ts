@@ -143,3 +143,9 @@ export const HANDSHAKE_VIDEO = {
   src: '/videos/asrax-handshake-nowm.mp4',
   poster: '/videos/asrax-handshake-poster.webp',
 } as const;
+
+/** Verified live store listings (checked 2026-12-06). Update here if a listing URL changes. */
+export const STORE_LINKS = {
+  googlePlay: 'https://play.google.com/store/apps/details?id=com.asrax.aminvestment',
+  appStore: 'https://apps.apple.com/in/app/am-portfolio/id6814531859',
+} as const;

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { HANDSHAKE_VIDEO } from '../content/products';
 import { SceneHeadline } from '../ui/SceneHeadline';
 import type { ProductSceneContent } from '../content/products';
+import GetStartedButtons from '../../components/GetStartedButtons';
 import { scrollPastHandshake } from '../scroll/scrollPastHandshake';
 
 interface HandshakeSceneProps {
@@ -123,6 +124,7 @@ export function HandshakeScene({ content, active, reducedMotion }: HandshakeScen
             active={active}
           />
           <p className="sr-only">{content.srSummary}</p>
+          <GetStartedButtons location="hero" className="mt-7 pb-10 sm:pb-12" />
         </div>
       </div>
     </div>

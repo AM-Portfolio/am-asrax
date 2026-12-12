@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASRAX — SEO Implementation Plan</title>
+<style>
+  :root {
+    --bg:#0f1117; --s1:#1a1d27; --s2:#22263a; --border:#2e3450;
+    --text:#e2e8f0; --muted:#8892a4; --accent:#6366f1; --accent2:#818cf8;
+    --red:#ef4444; --amber:#f59e0b; --green:#22c55e; --blue:#3b82f6;
+    --r:8px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.65}
+
+  /* ── Layout ─────────────────────────────── */
+  .wrap{max-width:900px;margin:0 auto;padding:40px 32px 80px}
+
+  /* ── Cover ──────────────────────────────── */
+  .cover{background:linear-gradient(135deg,#1a1d27 0%,#0f1117 100%);border-bottom:1px solid var(--border);padding:48px 32px 36px;margin-bottom:0}
+  .cover-tag{display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:14px}
+  .cover h1{font-size:30px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:8px}
+  .cover .sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+  .cover-meta{display:flex;gap:28px;flex-wrap:wrap}
+  .cover-meta span{font-size:12px;color:var(--muted)}
+  .cover-meta strong{color:var(--text)}
+
+  /* ── Status bar ─────────────────────────── */
+  .status-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-bottom:1px solid var(--border)}
+  .sb-cell{background:var(--s1);padding:16px 20px;text-align:center}
+  .sb-cell .label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:6px}
+  .sb-cell .value{font-size:24px;font-weight:800;line-height:1}
+  .sb-cell .note{font-size:11px;color:var(--muted);margin-top:4px}
+  .sb-cell.red .value{color:var(--red)}
+  .sb-cell.amber .value{color:var(--amber)}
+  .sb-cell.green .value{color:var(--green)}
+
+  /* ── Typography ─────────────────────────── */
+  h2{font-size:17px;font-weight:700;color:#fff;margin:36px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+  .n{background:var(--s2);color:var(--accent2);font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;letter-spacing:.03em}
+  h3{font-size:13px;font-weight:700;color:var(--text);margin:20px 0 10px;text-transform:uppercase;letter-spacing:.05em}
+  p{color:var(--muted);font-size:13px;margin-bottom:10px}
+
+  /* ── Phase cards ────────────────────────── */
+  .phase{border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin:14px 0}
+  .phase-head{padding:16px 20px;display:flex;align-items:center;gap:14px;cursor:pointer;user-select:none}
+  .phase-head:hover{background:rgba(255,255,255,.02)}
+  .ph-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+  .ph0 .ph-num{background:rgba(239,68,68,.15);color:var(--red)}
+  .ph1 .ph-num{background:rgba(99,102,241,.15);color:var(--accent2)}
+  .ph2 .ph-num{background:rgba(34,197,94,.15);color:var(--green)}
+  .ph3 .ph-num{background:rgba(59,130,246,.15);color:var(--blue)}
+  .ph4 .ph-num{background:rgba(245,158,11,.15);color:var(--amber)}
+  .ph-title{flex:1}
+  .ph-title strong{font-size:14px;font-weight:700;color:var(--text);display:block}
+  .ph-title span{font-size:12px;color:var(--muted)}
+  .ph-badges{display:flex;gap:6px;flex-wrap:wrap}
+  .phase-body{padding:0 20px 20px;border-top:1px solid var(--border)}
+
+  /* ── Task table ─────────────────────────── */
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+  th{text-align:left;padding:8px 10px;background:var(--s2);color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border)}
+  td{padding:10px 10px;border-bottom:1px solid rgba(46,52,80,.4);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:rgba(255,255,255,.02)}
+  .task-name{font-weight:600;color:var(--text);display:block;margin-bottom:3px}
+  .task-why{color:var(--muted);font-size:12px}
+
+  /* ── Badges ─────────────────────────────── */
+  .badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;white-space:nowrap}
+  .b-red{background:rgba(239,68,68,.15);color:#f87171}
+  .b-amber{background:rgba(245,158,11,.15);color:#fbbf24}
+  .b-green{background:rgba(34,197,94,.15);color:#4ade80}
+  .b-blue{background:rgba(59,130,246,.15);color:#60a5fa}
+  .b-purple{background:rgba(99,102,241,.15);color:#a5b4fc}
+  .b-gray{background:rgba(99,102,241,.08);color:var(--muted)}
+
+  /* ── Alerts ─────────────────────────────── */
+  .alert{border-radius:var(--r);padding:13px 16px;margin:12px 0;font-size:13px;border-left:3px solid;display:flex;gap:10px}
+  .a-red{background:rgba(239,68,68,.08);border-color:var(--red);color:#fca5a5}
+  .a-green{background:rgba(34,197,94,.08);border-color:var(--green);color:#86efac}
+  .a-amber{background:rgba(245,158,11,.08);border-color:var(--amber);color:#fde68a}
+  .a-blue{background:rgba(59,130,246,.08);border-color:var(--blue);color:#93c5fd}
+  .alert strong{color:inherit}
+  .ai{flex-shrink:0;font-size:15px}
+
+  /* ── Code ───────────────────────────────── */
+  code{background:var(--s2);color:#a5b4fc;padding:2px 6px;border-radius:4px;font-family:'JetBrains Mono','Fira Code',monospace;font-size:12px}
+  pre{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;overflow-x:auto;font-family:'JetBrains Mono','Fira Code',monospace;font-size:12px;line-height:1.75;color:#c4b5fd;margin:10px 0}
+
+  /* ── Timeline ───────────────────────────── */
+  .timeline{position:relative;padding-left:28px;margin:16px 0}
+  .timeline::before{content:'';position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--border)}
+  .tl{position:relative;margin-bottom:20px}
+  .tl::before{content:'';position:absolute;left:-23px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+  .tl .when{font-size:11px;font-weight:700;color:var(--accent2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+  .tl ul{padding-left:16px;color:var(--muted);font-size:13px}
+  .tl ul li{margin-bottom:4px}
+  .tl ul li strong{color:var(--text)}
+
+  /* ── Metrics ────────────────────────────── */
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+  .metric{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:16px}
+  .metric .m-label{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+  .metric .m-val{font-size:22px;font-weight:800;color:var(--text)}
+  .metric .m-note{font-size:11px;color:var(--muted);margin-top:4px}
+
+  /* ── Rules ──────────────────────────────── */
+  .rules li{color:var(--muted);font-size:13px;margin-bottom:6px;padding-left:4px}
+  .rules li strong{color:var(--text)}
+
+  footer{text-align:center;color:var(--muted);font-size:11px;padding:28px 0;border-top:1px solid var(--border);margin-top:48px}
+
+  @media(max-width:640px){
+    .status-bar{grid-template-columns:repeat(2,1fr)}
+    .metrics{grid-template-columns:1fr 1fr}
+    .cover-meta{gap:14px}
+    .wrap{padding:24px 16px 60px}
+    .cover{padding:32px 16px 24px}
+  }
+  @media print{
+    body{background:#fff;color:#111}
+    .cover,.status-bar{background:#f8fafc}
+    .phase,.metric,.alert{border-color:#e2e8f0}
+    code,pre{background:#f1f5f9;color:#334155}
+    .tl::before{background:#6366f1}
+  }
+</style>
+</head>
+<body>
+
+<!-- Cover -->
+<div class="cover">
+  <div class="cover-tag">Internal Plan</div>
+  <h1>ASRAX — SEO Implementation Plan</h1>
+  <p class="sub">asrax.in public marketing site · Full audit to production-ready</p>
+  <div class="cover-meta">
+    <span><strong>Prepared:</strong> 2026-12-06</span>
+    <span><strong>Based on:</strong> Live audit 2026-12-05</span>
+    <span><strong>Owner:</strong> Engineering + Ops</span>
+    <span><strong>Projected timeline:</strong> Day 0 → Week 4</span>
+  </div>
+</div>
+
+<!-- Status bar -->
+<div class="status-bar">
+  <div class="sb-cell red">
+    <div class="label">Current Score</div>
+    <div class="value">34</div>
+    <div class="note">/ 100 — Grade D</div>
+  </div>
+  <div class="sb-cell amber">
+    <div class="label">After P0 Deploy</div>
+    <div class="value">~72</div>
+    <div class="note">nginx fix + 9 intent pages live</div>
+  </div>
+  <div class="sb-cell green">
+    <div class="label">After P1 Fixes</div>
+    <div class="value">~83</div>
+    <div class="note">headers + analytics + FAQPage</div>
+  </div>
+  <div class="sb-cell amber">
+    <div class="label">TLS Expires</div>
+    <div class="value">43d</div>
+    <div class="note">Jan 17 2027 — confirm auto-renew</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- Context -->
+  <h2><span class="n">00</span> Context &amp; Current State</h2>
+
+  <p>The ASRAX public site (<strong>asrax.in</strong>) is a React/Vite SPA with prerendered HTML shells for each route. A P0 SEO wave of 9 intent pages has been built locally but not yet deployed. The live production build is dated <strong>2026-12-04</strong>.</p>
+
+  <div class="alert a-red">
+    <span class="ai">🚨</span>
+    <div><strong>Effective crawlable pages today: 3 of 17.</strong> The homepage, privacy policy, and terms of service are the only pages Google can access. 5 existing pages return broken 301 redirects. All 9 P0 intent pages serve byte-for-byte identical HTML to the homepage.</div>
+  </div>
+
+  <table>
+    <thead><tr><th>Category</th><th>Live Score</th><th>Main Issue</th></tr></thead>
+    <tbody>
+      <tr><td>Technical SEO</td><td><span class="badge b-red">2 / 10</span></td><td>nginx port_in_redirect bug + www duplicate content</td></tr>
+      <tr><td>Content / Pages</td><td><span class="badge b-red">2 / 10</span></td><td>9 intent pages not deployed; 5 existing pages broken</td></tr>
+      <tr><td>Schema / Structured Data</td><td><span class="badge b-amber">5 / 10</span></td><td>Homepage schema good; FAQPage not in prerendered HTML</td></tr>
+      <tr><td>Sitemap</td><td><span class="badge b-amber">3 / 10</span></td><td>8 of 17 URLs — P0 pages missing</td></tr>
+      <tr><td>Robots / Crawlability</td><td><span class="badge b-green">8 / 10</span></td><td>✅ Correct — AI crawlers allowed; no Content-Signal</td></tr>
+      <tr><td>Security Headers</td><td><span class="badge b-red">1 / 10</span></td><td>HSTS, CSP, X-Content-Type-Options — all absent</td></tr>
+      <tr><td>GEO / AI Readiness</td><td><span class="badge b-amber">4 / 10</span></td><td>llms.txt present but outdated; schema good</td></tr>
+      <tr><td>Analytics</td><td><span class="badge b-red">2 / 10</span></td><td>No funnel provider wired; dataLayer emits unread</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Phase 0 -->
+  <h2><span class="n">01</span> Phase 0 — Pre-Deploy Fixes</h2>
+  <p style="margin-bottom:14px">These are <strong style="color:var(--red)">blockers</strong>. Deploy must not happen without all five steps complete. Total effort: ~30 minutes.</p>
+
+  <div class="phase ph0">
+    <div class="phase-head">
+      <div class="ph-num">0</div>
+      <div class="ph-title">
+        <strong>Code fixes — am-asrax/ repo</strong>
+        <span>Engineer · 20 min</span>
+      </div>
+      <div class="ph-badges">
+        <span class="badge b-red">Blocker</span>
+        <span class="badge b-gray">Code</span>
+      </div>
+    </div>
+    <div class="phase-body">
+      <table>
+        <thead><tr><th>Step</th><th>File</th><th>Change</th><th>Verify</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="task-name">0.1 — nginx port_in_redirect</span><span class="task-why">Unblocks ALL directory pages for crawlers. Without this, 14 pages are unreachable after deploy.</span></td>
+            <td><code>nginx.conf</code><br><small style="color:var(--muted)">server block</small></td>
+            <td>Add <code>port_in_redirect off;</code></td>
+            <td><code>curl -sI https://asrax.in/about → 200</code></td>
+          </tr>
+          <tr>
+            <td><span class="task-name">0.2 — Missing image asset</span><span class="task-why">market-overview.webp does not exist. Causes broken images on /stock-market and /ipo after deploy.</span></td>
+            <td><code>src/landing/content/intentPages.ts</code><br><small style="color:var(--muted)">lines 71 &amp; 126</small></td>
+            <td>Change <code>.webp</code> → <code>.png</code></td>
+            <td>No 404 on /stock-market after build</td>
+          </tr>
+          <tr>
+            <td><span class="task-name">0.3 — Sync prerender descriptions</span><span class="task-why">prerender.mjs hardcodes descriptions that differ from intentPages.ts. Inconsistent pre/post-JS metadata confuses crawlers.</span></td>
+            <td><code>scripts/prerender.mjs</code><br><small style="color:var(--muted)">INTENT_ROUTES array</small></td>
+            <td>Copy description strings exactly from <code>intentPages.ts</code> for all 9 routes</td>
+            <td>Grep diff between both files shows 0 mismatches</td>
+          </tr>
+          <tr>
+            <td><span class="task-name">0.4 — Add P0 intent links to static nav</span><span class="task-why">prerender.mjs nav has 0 links to intent pages. Googlebot can only find them via JS. Static links make discovery reliable.</span></td>
+            <td><code>scripts/prerender.mjs</code><br><small style="color:var(--muted)">seoBlock() function</small></td>
+            <td>Add <code>&lt;a href="/paper-trading"&gt;</code> etc. for all 9 P0 paths</td>
+            <td><code>curl -s https://asrax.in | grep paper-trading</code> returns match</td>
+          </tr>
+          <tr>
+            <td><span class="task-name">0.5 — Add FAQPage JSON-LD to prerendered HTML</span><span class="task-why">Currently FAQPage JSON-LD only renders in React. AI crawlers (ChatGPT, Perplexity) and slow Googlebot passes don't execute JS — they miss the FAQ schema entirely.</span></td>
+            <td><code>scripts/prerender.mjs</code><br><small style="color:var(--muted)">per-route injection</small></td>
+            <td>Inject <code>&lt;script type="application/ld+json"&gt;</code> FAQPage block from each intent's <code>faqs</code> array</td>
+            <td><code>curl -s https://asrax.in/paper-trading | grep FAQPage</code> returns match</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="alert a-amber" style="margin-top:8px">
+        <span class="ai">⚡</span>
+        <div>After steps 0.1–0.5: <code>npm run build &amp;&amp; npm run verify:seo</code> — must report <strong>0 failures</strong> before proceeding to deploy.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 1 -->
+  <h2><span class="n">02</span> Phase 1 — Deploy + Cloudflare Ops</h2>
+  <p style="margin-bottom:14px">Deploy the P0 build, then immediately run three Cloudflare actions. Total effort: ~25 min.</p>
+
+  <div class="phase ph1">
+    <div class="phase-head">
+      <div class="ph-num">1</div>
+      <div class="ph-title">
+        <strong>Deploy + same-day Cloudflare actions</strong>
+        <span>Engineer + Ops · 25 min</span>
+      </div>
+      <div class="ph-badges">
+        <span class="badge b-purple">Day 1</span>
+        <span class="badge b-gray">Deploy + CF</span>
+      </div>
+    </div>
+    <div class="phase-body">
+      <table>
+        <thead><tr><th>Step</th><th>Action</th><th>Where</th><th>Verify</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="task-name">1.1 — Deploy P0 build</span></td>
+            <td>Push build output to production (via asrax-publish.yml or manual)</td>
+            <td>CI / VPS</td>
+            <td><code>curl -s https://asrax.in/paper-trading | grep canonical</code> → <code>paper-trading</code></td>
+          </tr>
+          <tr>
+            <td><span class="task-name">1.2 — Redirect www to non-www</span><span class="task-why">www.asrax.in currently returns 200 with identical content — duplicate content risk.</span></td>
+            <td>Cloudflare → Rules → Redirect Rules<br>Hostname: <code>www.asrax.in</code> → <code>https://asrax.in${"{URI}"}</code> (301, Preserve)</td>
+            <td>Cloudflare</td>
+            <td><code>curl -sI https://www.asrax.in → 301</code></td>
+          </tr>
+          <tr>
+            <td><span class="task-name">1.3 — Disable Email Obfuscation</span><span class="task-why">Currently creates 6 broken links in legal pages (cdn-cgi/l/email-protection → 404).</span></td>
+            <td>Cloudflare → asrax.in → Scrape Shield → Email Address Obfuscation → <strong>Off</strong></td>
+            <td>Cloudflare</td>
+            <td><code>curl -s https://asrax.in/privacy-policy.html | grep cdn-cgi</code> → no match</td>
+          </tr>
+          <tr>
+            <td><span class="task-name">1.4 — Verify all 9 P0 canonical URLs</span></td>
+            <td>Check each intent page has its own canonical, not <code>https://asrax.in/</code></td>
+            <td>Terminal</td>
+            <td>Loop: <code>curl -s https://asrax.in/{path} | grep canonical</code> for all 9 paths</td>
+          </tr>
+          <tr>
+            <td><span class="task-name">1.5 — Confirm robots injection still OFF</span></td>
+            <td>Cloudflare AI Crawl Control must remain disabled</td>
+            <td>Cloudflare + terminal</td>
+            <td><code>curl -s https://asrax.in/robots.txt</code> → no Content-Signal line</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Phase 2 -->
+  <h2><span class="n">03</span> Phase 2 — GSC + Analytics Setup</h2>
+  <p style="margin-bottom:14px">These ops must happen within 24 hours of deploy. No code changes required.</p>
+
+  <div class="phase ph2">
+    <div class="phase-head">
+      <div class="ph-num">2</div>
+      <div class="ph-title">
+        <strong>Google Search Console + Analytics</strong>
+        <span>Ops · 30 min</span>
+      </div>
+      <div class="ph-badges">
+        <span class="badge b-green">Day 1–2</span>
+        <span class="badge b-gray">GSC + Analytics</span>
+      </div>
+    </div>
+    <div class="phase-body">
+      <table>
+        <thead><tr><th>Step</th><th>Action</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="task-name">2.1 — Submit sitemap to GSC</span></td>
+            <td>GSC → asrax.in → Sitemaps → Submit <code>https://asrax.in/sitemap.xml</code></td>
+            <td>Post-deploy sitemap has 17 URLs. GSC must be told it changed.</td>
+          </tr>
+          <tr>
+            <td><span class="task-name">2.2 — Request indexing × 9 P0 URLs</span></td>
+            <td>GSC → URL Inspection → enter each P0 path → "Request Indexing" (repeat × 9)</td>
+            <td>Tells Google to crawl these new pages immediately rather than waiting for organic discovery</td>
+          </tr>
+          <tr>
+            <td><span class="task-name">2.3 — Wire analytics provider</span><span class="task-why">analytics.ts already emits events to window.dataLayer — it just needs a consumer. All CTA clicks, page views, and sign-up funnel data are currently lost.</span></td>
+            <td>Select GA4 or Plausible → add token to <code>src/lib/analytics.ts</code> → rebuild + deploy</td>
+            <td>Can't measure post-launch performance without this. Do before Day 1 if possible.</td>
+          </tr>
+          <tr>
+            <td><span class="task-name">2.4 — Run PageSpeed Insights (mobile)</span></td>
+            <td>Open <a href="https://pagespeed.web.dev" target="_blank" style="color:var(--accent2)">pagespeed.web.dev</a> → test each P0 URL on mobile</td>
+            <td>Establish baseline LCP, CLS, INP. Target: SEO 100, Performance ≥ 90.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Phase 3 -->
+  <h2><span class="n">04</span> Phase 3 — Security + Infrastructure</h2>
+  <p style="margin-bottom:14px">No user-visible impact, but required for fintech trust signals and browser security. Within 1 week of deploy.</p>
+
+  <div class="phase ph3">
+    <div class="phase-head">
+      <div class="ph-num">3</div>
+      <div class="ph-title">
+        <strong>Security headers + TLS + Cache</strong>
+        <span>Engineer / DevOps · 30 min</span>
+      </div>
+      <div class="ph-badges">
+        <span class="badge b-blue">Week 1</span>
+        <span class="badge b-gray">Infrastructure</span>
+      </div>
+    </div>
+    <div class="phase-body">
+      <table>
+        <thead><tr><th>Step</th><th>Header / Action</th><th>Recommended value</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="task-name">3.1 — HSTS</span><span class="task-why">Browsers pin HTTPS. Without it, browsers allow downgrade attacks even after visiting via HTTPS.</span></td>
+            <td>Add via Cloudflare Transform Rules or nginx <code>add_header</code></td>
+            <td><code>Strict-Transport-Security: max-age=31536000; includeSubDomains</code></td>
+          </tr>
+          <tr>
+            <td><span class="task-name">3.2 — X-Content-Type-Options</span></td>
+            <td>Cloudflare or nginx</td>
+            <td><code>X-Content-Type-Options: nosniff</code></td>
+          </tr>
+          <tr>
+            <td><span class="task-name">3.3 — X-Frame-Options</span></td>
+            <td>Cloudflare or nginx</td>
+            <td><code>X-Frame-Options: SAMEORIGIN</code></td>
+          </tr>
+          <tr>
+            <td><span class="task-name">3.4 — Referrer-Policy</span></td>
+            <td>Cloudflare or nginx</td>
+            <td><code>Referrer-Policy: strict-origin-when-cross-origin</code></td>
+          </tr>
+          <tr>
+            <td><span class="task-name">3.5 — TLS auto-renewal check</span><span class="task-why">Let's Encrypt cert (*.asrax.in) expires 2027-01-17 — 43 days. Both asrax.in and am.asrax.in share this cert.</span></td>
+            <td>SSH to VPS</td>
+            <td><code>sudo certbot renew --dry-run</code> must succeed. If it fails, fix certbot config before Jan 3.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <pre>
+# Add to nginx.conf inside server { } block
+add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header X-Frame-Options "SAMEORIGIN" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;</pre>
+    </div>
+  </div>
+
+  <!-- Phase 4 -->
+  <h2><span class="n">05</span> Phase 4 — Schema + Content Improvements</h2>
+  <p style="margin-bottom:14px">These improve structured data quality and AI visibility. Post wave-1 (after first GSC data arrives).</p>
+
+  <div class="phase ph4">
+    <div class="phase-head">
+      <div class="ph-num">4</div>
+      <div class="ph-title">
+        <strong>JSON-LD, 404 handling, schema improvements</strong>
+        <span>Engineer · 1–2 hours</span>
+      </div>
+      <div class="ph-badges">
+        <span class="badge b-amber">Week 2–4</span>
+        <span class="badge b-gray">Code</span>
+      </div>
+    </div>
+    <div class="phase-body">
+      <table>
+        <thead><tr><th>Step</th><th>File</th><th>Change</th><th>Impact</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="task-name">4.1 — Add featureList to SoftwareApplication</span></td>
+            <td><code>index.html</code></td>
+            <td>Add <code>"featureList": ["Paper Trading", "Portfolio Tracker", ...]</code> to SoftwareApplication JSON-LD</td>
+            <td>Richer app rich snippets</td>
+          </tr>
+          <tr>
+            <td><span class="task-name">4.2 — Per-page OG image on intent pages</span></td>
+            <td><code>scripts/prerender.mjs</code><br>replaceMeta()</td>
+            <td>Use page-specific screenshot or category image instead of generic brand poster</td>
+            <td>Better social sharing previews per page</td>
+          </tr>
+          <tr>
+            <td><span class="task-name">4.3 — 404 page with noindex</span></td>
+            <td><code>src/App.tsx</code> + new <code>src/pages/NotFound.tsx</code></td>
+            <td>Add <code>&lt;Route path="*"&gt;</code> component with <code>&lt;meta name="robots" content="noindex"&gt;</code></td>
+            <td>Prevents Google indexing SPA shell as content pages</td>
+          </tr>
+          <tr>
+            <td><span class="task-name">4.4 — React key prop fix</span></td>
+            <td><code>src/App.tsx</code></td>
+            <td>Add <code>key={"{page.path}"}</code> to Route.map()</td>
+            <td>Removes React reconciliation warning</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <h2><span class="n">06</span> Timeline</h2>
+
+  <div class="timeline">
+    <div class="tl">
+      <div class="when">Day 0 — Today</div>
+      <ul>
+        <li><strong>nginx.conf:</strong> <code>port_in_redirect off;</code></li>
+        <li><strong>intentPages.ts:</strong> market-overview.webp → .png</li>
+        <li><strong>prerender.mjs:</strong> sync descriptions, add P0 nav links, add FAQPage JSON-LD</li>
+        <li><code>npm run build &amp;&amp; npm run verify:seo</code> → 0 failures</li>
+      </ul>
+    </div>
+    <div class="tl">
+      <div class="when">Day 1 — Deploy</div>
+      <ul>
+        <li>Deploy P0 build to production</li>
+        <li>Cloudflare: www.asrax.in → redirect rule (301)</li>
+        <li>Cloudflare: Scrape Shield → Email Obfuscation → Off</li>
+        <li>Verify all 9 P0 canonical URLs resolve correctly</li>
+      </ul>
+    </div>
+    <div class="tl">
+      <div class="when">Day 2 — GSC + Analytics</div>
+      <ul>
+        <li>Submit sitemap in Google Search Console</li>
+        <li>Request indexing × 9 P0 URLs in GSC</li>
+        <li>Wire analytics provider (GA4 or Plausible) to <code>analytics.ts</code></li>
+        <li>Run PageSpeed Insights on each P0 URL</li>
+      </ul>
+    </div>
+    <div class="tl">
+      <div class="when">Week 1 — Security</div>
+      <ul>
+        <li>Add HSTS, XCO, XFO, Referrer-Policy headers (nginx or Cloudflare)</li>
+        <li><code>certbot renew --dry-run</code> on VPS — confirm TLS auto-renewal before Jan 3</li>
+      </ul>
+    </div>
+    <div class="tl">
+      <div class="when">Week 2–3 — Measure</div>
+      <ul>
+        <li>GSC: check if P0 URLs are indexed (expect first impressions data)</li>
+        <li>Analytics: verify CTA click events are firing</li>
+        <li>First AI prompt matrix: search "ASRAX" / "AM Investment" in ChatGPT, Gemini, Perplexity</li>
+      </ul>
+    </div>
+    <div class="tl">
+      <div class="when">Week 4 — Schema + Content Improvements</div>
+      <ul>
+        <li>Add featureList to SoftwareApplication JSON-LD</li>
+        <li>Add NotFound route with noindex</li>
+        <li>Add per-page OG images to intent pages</li>
+      </ul>
+    </div>
+    <div class="tl">
+      <div class="when">Month 2+ — Wave Expansion</div>
+      <ul>
+        <li>Ship P1 wave (9 more intent pages)</li>
+        <li>LinkedIn posts per P0 URL cluster (off-site seeding)</li>
+        <li>Monthly GSC + AI prompt visibility review</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Success Metrics -->
+  <h2><span class="n">07</span> Success Metrics</h2>
+
+  <div class="metrics">
+    <div class="metric">
+      <div class="m-label">SEO Health Score</div>
+      <div class="m-val">34 → 83</div>
+      <div class="m-note">After all P1 fixes (target: week 1)</div>
+    </div>
+    <div class="metric">
+      <div class="m-label">Crawlable Pages</div>
+      <div class="m-val">3 → 17</div>
+      <div class="m-note">After nginx fix + P0 deploy</div>
+    </div>
+    <div class="metric">
+      <div class="m-label">Indexed Pages (GSC)</div>
+      <div class="m-val">0 → 17</div>
+      <div class="m-note">Expected within 2–4 weeks of deploy</div>
+    </div>
+    <div class="metric">
+      <div class="m-label">Broken Internal Links</div>
+      <div class="m-val">6 → 0</div>
+      <div class="m-note">After disabling Cloudflare email obfuscation</div>
+    </div>
+    <div class="metric">
+      <div class="m-label">First GSC Impressions</div>
+      <div class="m-val">Week 2–3</div>
+      <div class="m-note">After sitemap submission + indexing request</div>
+    </div>
+    <div class="metric">
+      <div class="m-label">AI Answer Visibility</div>
+      <div class="m-val">Week 6–12</div>
+      <div class="m-note">Requires off-site seeding (LinkedIn, articles)</div>
+    </div>
+  </div>
+
+  <!-- What NOT to do -->
+  <h2><span class="n">08</span> Rules — What NOT to Change</h2>
+
+  <div class="alert a-blue">
+    <span class="ai">🔒</span>
+    <div>These must remain unchanged regardless of other work in the codebase.</div>
+  </div>
+
+  <ul class="rules" style="padding-left:18px;margin-top:12px">
+    <li><strong>robots.txt on asrax.in</strong> — <code>User-agent: * Allow: /</code> is correct. Do not add Disallow rules for public pages.</li>
+    <li><strong>Cloudflare AI Crawl Control (Content-Signal injection)</strong> — must remain OFF. If enabled, it blocks AI crawlers like GPTBot and Claude-User from the public site.</li>
+    <li><strong>am.asrax.in routes in asrax.in sitemap</strong> — the app domain must never appear in the public sitemap.</li>
+    <li><strong>YMYL disclaimers on intent pages</strong> — do not remove or weaken. ASRAX is not a broker, provides no investment advice, and paper trading is simulated only. These are legal safeguards.</li>
+    <li><strong>Analytics events</strong> — do not add portfolio holdings, trade data, document content, AI conversation content, or authenticated user identifiers to any analytics event payload.</li>
+    <li><strong>am.asrax.in as a public SEO page</strong> — the authenticated app must never be treated as a public indexable page. Its robots.txt (Disallow: /) and noindex meta must remain in place.</li>
+  </ul>
+
+  <!-- Who does what -->
+  <h2><span class="n">09</span> Responsibility Matrix</h2>
+
+  <table>
+    <thead><tr><th>Task group</th><th>Role</th><th>Phase</th><th>Effort</th></tr></thead>
+    <tbody>
+      <tr><td>nginx.conf fix, intentPages.ts, prerender.mjs changes</td><td>Frontend Engineer</td><td>Phase 0</td><td>~20 min</td></tr>
+      <tr><td>Build verification (<code>verify:seo</code>)</td><td>Frontend Engineer</td><td>Phase 0</td><td>5 min</td></tr>
+      <tr><td>Production deploy</td><td>DevOps / Engineer</td><td>Phase 1</td><td>10 min</td></tr>
+      <tr><td>Cloudflare rules (www redirect, email obfuscation)</td><td>Ops / DevOps</td><td>Phase 1</td><td>10 min</td></tr>
+      <tr><td>GSC sitemap submit + indexing requests</td><td>Ops / Product</td><td>Phase 2</td><td>15 min</td></tr>
+      <tr><td>Analytics provider selection + wiring</td><td>Frontend Engineer + Product</td><td>Phase 2</td><td>1 hr</td></tr>
+      <tr><td>Security headers (nginx or Cloudflare)</td><td>DevOps</td><td>Phase 3</td><td>20 min</td></tr>
+      <tr><td>TLS renewal check (<code>certbot --dry-run</code>)</td><td>DevOps</td><td>Phase 3</td><td>5 min</td></tr>
+      <tr><td>Schema improvements (featureList, 404 route)</td><td>Frontend Engineer</td><td>Phase 4</td><td>1 hr</td></tr>
+      <tr><td>GSC monitoring, AI prompt matrix</td><td>Product / Growth</td><td>Week 2–4</td><td>Ongoing</td></tr>
+    </tbody>
+  </table>
+
+</div>
+
+<footer>
+  ASRAX SEO Implementation Plan · Prepared 2026-12-06 · Based on live audit of asrax.in<br>
+  Health score 34 → 83 · Internal use only
+</footer>
+
+</body>
+</html>

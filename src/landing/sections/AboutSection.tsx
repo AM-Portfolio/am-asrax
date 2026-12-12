@@ -60,7 +60,7 @@ export default function AboutSection({ asPage = false }: { asPage?: boolean }) {
             transition={{ duration: 0.5, delay: 0.15 }}
             className="rounded-2xl border border-white/10 bg-navy-900/50 p-6 backdrop-blur-sm"
           >
-            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-amber-400/20 bg-amber-400/10 text-amber-300">
+            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-amber-400/20 bg-amber-400/10 text-amber-300 light:text-amber-700">
               <Lightbulb size={22} />
             </div>
             <h3 className="mb-3 font-display text-2xl font-bold">Our Vision</h3>

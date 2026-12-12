@@ -1,0 +1,378 @@
+{
+  "meta": {
+    "audit_id": "asrax-in-20261205",
+    "domain": "asrax.in",
+    "url": "https://asrax.in",
+    "audit_date": "2026-12-05",
+    "auditor": "Claude SEO (claude-seo v2.7.1) + Claude Code",
+    "business_type": "SaaS",
+    "industry": "FinTech / Financial Intelligence Platform",
+    "deployment_state": "pre-P0-wave (old build live; P0 wave built locally but not yet deployed)"
+  },
+  "summary": {
+    "health_score": 38,
+    "health_grade": "D",
+    "critical_count": 2,
+    "high_count": 7,
+    "medium_count": 6,
+    "low_count": 4,
+    "quick_wins": ["Fix nginx port_in_redirect", "Deploy P0 wave", "Add port_in_redirect off to nginx.conf"],
+    "top_opportunity": "Deploy P0 wave after nginx fix — unlocks 9 intent pages for indexing",
+    "note": "PSI/CrUX data unavailable (no Google API key). Crawl partial: 5 of 9 linked pages return 301 to unreachable port 8080 — Googlebot cannot currently crawl About, Features, Subscription, AM Investment, or Careers pages."
+  },
+  "crawl": {
+    "pages_crawled": 9,
+    "pages_200": 3,
+    "pages_301": 5,
+    "pages_404": 1,
+    "crawl_complete": false,
+    "sitemap_urls": 8,
+    "robots_status": "ok",
+    "crawl_blocked_reason": null,
+    "note": "5 pages return 301 to http://asrax.in:8080/{path}/ — crawler refuses cross-scheme/port redirect. Only homepage, privacy-policy.html and terms-of-service.html are crawlable."
+  },
+  "technical": {
+    "score": 2,
+    "https": true,
+    "tls_valid": true,
+    "tls_days_remaining": 43,
+    "tls_issuer": "Let's Encrypt (YE2)",
+    "hsts": false,
+    "csp": false,
+    "x_content_type_options": false,
+    "x_frame_options": false,
+    "referrer_policy": false,
+    "port_in_redirect_bug": true,
+    "affected_paths": ["/about", "/features", "/subscription", "/am-investment", "/careers", "all P0 intent pages after deploy"],
+    "redirect_target": "http://asrax.in:8080/{path}/ (unreachable)",
+    "cloudflare_analytics": true,
+    "cloudflare_managed_robots_injection": false,
+    "content_signal_header": false,
+    "www_redirect_verified": false,
+    "broken_links": [
+      {"url": "https://asrax.in/cdn-cgi/l/email-protection", "status": 404, "source": ["privacy-policy.html", "terms-of-service.html"]}
+    ]
+  },
+  "content": {
+    "score": 35,
+    "homepage_word_count": 51,
+    "homepage_is_thin": true,
+    "p0_pages_deployed": false,
+    "p0_pages_built_locally": true,
+    "duplicate_titles": false,
+    "duplicate_descriptions": false,
+    "ymyl_disclaimer_present": true,
+    "eeat_about_page": true,
+    "h1_on_homepage": "Connect with intelligence.",
+    "seo_static_block_present": true,
+    "analytics_connected": "Cloudflare Web Analytics (beacon.min.js) — no GA4/Plausible yet"
+  },
+  "schema": {
+    "score": 65,
+    "homepage_schema_types": ["Organization", "SoftwareApplication", "WebSite"],
+    "faqpage_schema_in_prerender": false,
+    "faqpage_schema_in_react": true,
+    "softwareapplication_featurelist": false,
+    "aggregate_rating": false,
+    "issues": [
+      "FAQPage JSON-LD rendered by React only — not in prerendered HTML shells for intent pages",
+      "SoftwareApplication featureList missing from homepage schema"
+    ]
+  },
+  "sitemap": {
+    "score": 40,
+    "production_url_count": 8,
+    "local_build_url_count": 17,
+    "p0_pages_in_production_sitemap": false,
+    "p0_pages_in_local_sitemap": true,
+    "lastmod_inconsistency": true,
+    "am_asrax_in_in_sitemap": false,
+    "issues": [
+      "Production sitemap has only 8 URLs (pre-P0 wave). 9 P0 intent page URLs are missing.",
+      "lastmod dates: original pages use 2026-12-04, P0 entries use 2026-12-05 — inconsistent."
+    ]
+  },
+  "llms_txt": {
+    "production_has_p0_entries": false,
+    "local_build_has_p0_entries": true,
+    "structure_valid": true,
+    "am_asrax_in_private_app_noted": true,
+    "issues": ["Production llms.txt is pre-P0 — 9 P0 intent pages missing from AI discovery file."]
+  },
+  "robots_txt": {
+    "status": 200,
+    "allow_all": true,
+    "ai_crawlers_allowed": true,
+    "gptbot_blocked": false,
+    "content_signal_present": false,
+    "sitemap_declared": true,
+    "issues": []
+  },
+  "performance": {
+    "score": null,
+    "note": "PSI rate limited (no API key). Manual check required. Run PageSpeed Insights at pagespeed.web.dev after deploy.",
+    "mobile_seo_score": null,
+    "lcp": null,
+    "cls": null,
+    "inp": null
+  },
+  "geo_ai": {
+    "score": 42,
+    "llms_txt_present": true,
+    "llms_txt_p0_complete": false,
+    "ai_crawlers_allowed": true,
+    "entity_in_schema": true,
+    "offsite_linkedin": "https://www.linkedin.com/company/asrax-technologies-private-limited/",
+    "issues": [
+      "llms.txt outdated — P0 intent pages not listed, so AI crawlers cannot discover these capabilities",
+      "No off-site citations yet (LinkedIn posts, long-form articles) for GEO/ChatGPT shortlisting"
+    ]
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "P0",
+      "category": "technical",
+      "title": "nginx port_in_redirect breaks ALL directory paths in production",
+      "url": "https://asrax.in/about, /features, /subscription, /am-investment, /careers",
+      "observed": true,
+      "detail": "Every path that is a directory (served via try_files $uri $uri/ /index.html) triggers an nginx 301 redirect with Location: http://asrax.in:8080/{path}/. This is caused by nginx defaulting port_in_redirect on while listening on port 8080. The redirect target is unreachable externally, so Googlebot, crawlers, and browsers cannot access any of these pages.",
+      "evidence": "curl -sI https://asrax.in/about → HTTP/1.1 301 location: http://asrax.in:8080/about/. Same for /features, /subscription, /am-investment, /careers.",
+      "fix": "Add `port_in_redirect off;` to the server {} block in nginx.conf",
+      "file": "nginx.conf",
+      "verify": "After deploy: curl -sI https://asrax.in/about must return 200, not 301. curl -sI https://asrax.in/subscription must return 200."
+    },
+    {
+      "id": "F02",
+      "severity": "P0",
+      "category": "deployment",
+      "title": "P0 intent pages (9 URLs) not deployed to production",
+      "url": "https://asrax.in/paper-trading, /portfolio-tracker, /trade-journal, /stock-market, /stock-analysis, /watchlist, /ai-investing-assistant, /mutual-funds, /ipo",
+      "observed": true,
+      "detail": "All 9 P0 intent pages return the homepage HTML with canonical=https://asrax.in/, title='ASRAX — Financial intelligence. Just ask.'. The local dist/ build is correct with all pages. Production shows last-modified: Fri, 04 Dec 2026.",
+      "evidence": "curl -s https://asrax.in/paper-trading | grep canonical → href='https://asrax.in/'",
+      "fix": "Deploy the current local dist/ build after F01 (nginx fix) is applied. Run npm.cmd run build && npm.cmd run verify:seo first.",
+      "file": "Deployment pipeline",
+      "verify": "curl -s https://asrax.in/paper-trading | grep canonical → must return href='https://asrax.in/paper-trading'"
+    },
+    {
+      "id": "F03",
+      "severity": "P0",
+      "category": "asset",
+      "title": "market-overview.webp missing — broken images on /stock-market and /ipo",
+      "url": "https://asrax.in/stock-market, https://asrax.in/ipo",
+      "observed": true,
+      "detail": "intentPages.ts references /assets/products/market-overview.webp for stock-market and ipo intent pages. Only market-overview.png exists in public/assets/products/. After deploy these two pages will have broken images.",
+      "evidence": "ls public/assets/products/ — no market-overview.webp. intentPages.ts lines 71 and 126.",
+      "fix": "Change screenshot reference in intentPages.ts lines 71 and 126 from market-overview.webp to market-overview.png",
+      "file": "src/landing/content/intentPages.ts",
+      "verify": "After build: dist/stock-market/index.html must reference /assets/products/market-overview.png not .webp"
+    },
+    {
+      "id": "F04",
+      "severity": "P1",
+      "category": "technical",
+      "title": "Broken Cloudflare email obfuscation links in legal pages (404)",
+      "url": "https://asrax.in/privacy-policy.html, https://asrax.in/terms-of-service.html",
+      "observed": true,
+      "detail": "Cloudflare has obfuscated email addresses in the legal pages by replacing them with links to /cdn-cgi/l/email-protection#... These links return 404. Privacy policy and ToS have broken internal links, which Google may flag as crawl errors.",
+      "evidence": "crawl-summary.json: broken_internal_links includes {url: https://asrax.in/cdn-cgi/l/email-protection, status: 404}",
+      "fix": "Disable Cloudflare Email Address Obfuscation in Cloudflare dashboard for asrax.in zone, or ensure the cdn-cgi path is handled. Navigate: Cloudflare → asrax.in → Scrape Shield → Email Address Obfuscation → Off.",
+      "file": "Cloudflare dashboard",
+      "verify": "curl -sI https://asrax.in/cdn-cgi/l/email-protection must not return 404"
+    },
+    {
+      "id": "F05",
+      "severity": "P1",
+      "category": "schema",
+      "title": "FAQPage JSON-LD not in prerendered HTML — only in React runtime",
+      "url": "https://asrax.in/paper-trading (and all 9 P0 intent pages)",
+      "observed": true,
+      "detail": "IntentPage.tsx generates FAQPage JSON-LD at runtime via React. The prerendered HTML shells in dist/*/index.html contain only the global Organization/WebSite/SoftwareApplication schema. AI crawlers (and Googlebot light crawls) that do not render JavaScript will not see FAQ structured data.",
+      "evidence": "grep 'FAQPage' dist/paper-trading/index.html → no match",
+      "fix": "Add FAQPage JSON-LD injection to scripts/prerender.mjs for INTENT_ROUTES. Each route needs its faqs array serialized into a <script type='application/ld+json'> in the <head>.",
+      "file": "scripts/prerender.mjs",
+      "verify": "grep 'FAQPage' dist/paper-trading/index.html must return a match after rebuild"
+    },
+    {
+      "id": "F06",
+      "severity": "P1",
+      "category": "content",
+      "title": "Description mismatch between prerender.mjs and intentPages.ts",
+      "url": "https://asrax.in/paper-trading (and other P0 pages)",
+      "observed": true,
+      "detail": "Description strings in prerender.mjs INTENT_ROUTES are manually duplicated from intentPages.ts but do not match exactly. Example: paper-trading prerender description is shorter and missing 'market context'. The prerendered meta description differs from the React-rendered one, so Google may see inconsistent content.",
+      "evidence": "Compare intentPages.ts slug paper-trading description with prerender.mjs INTENT_ROUTES entry",
+      "fix": "Sync all 9 description strings in prerender.mjs to exactly match intentPages.ts. Long term: refactor to import from a shared .mjs source.",
+      "file": "scripts/prerender.mjs",
+      "verify": "Build and confirm dist/paper-trading/index.html meta description matches intentPages.ts"
+    },
+    {
+      "id": "F07",
+      "severity": "P1",
+      "category": "technical",
+      "title": "Missing security headers on asrax.in",
+      "url": "https://asrax.in",
+      "observed": true,
+      "detail": "Transport check confirms: no Strict-Transport-Security (HSTS), no Content-Security-Policy, no X-Content-Type-Options, no X-Frame-Options, no Referrer-Policy. These are standard security headers expected by PageSpeed SEO audit and security scanners.",
+      "evidence": "transport_check.py output: hsts.present=false, csp.present=false, x_content_type_options.present=false",
+      "fix": "Add security headers via Cloudflare Transform Rules or nginx add_header directives in nginx.conf server block",
+      "file": "nginx.conf or Cloudflare Rules",
+      "verify": "curl -sI https://asrax.in | grep -i strict → must show Strict-Transport-Security header"
+    },
+    {
+      "id": "F08",
+      "severity": "P1",
+      "category": "technical",
+      "title": "TLS certificate expires in 43 days",
+      "url": "https://asrax.in, https://am.asrax.in",
+      "observed": true,
+      "detail": "Let's Encrypt certificate (issuer: YE2) for *.asrax.in expires 2027-01-17. Auto-renewal must be confirmed. If renewal fails, both asrax.in and am.asrax.in will show TLS errors to all users and crawlers.",
+      "evidence": "transport_check.py: not_after=2027-01-17T21:56:35Z, days_until_expiry=43",
+      "fix": "Confirm certbot/acme auto-renewal is active on the VPS. Run certbot renew --dry-run.",
+      "file": "VPS/Kubernetes certbot configuration",
+      "verify": "After renewal: transport_check.py days_until_expiry > 60"
+    },
+    {
+      "id": "F09",
+      "severity": "P1",
+      "category": "content",
+      "title": "Homepage has only 51 words visible pre-JS (extremely thin for crawlers)",
+      "url": "https://asrax.in/",
+      "observed": true,
+      "detail": "The prerendered #seo-static block has only 51 words: tagline, two sentences, and a nav. The full marketing content (product scenes, features, testimonials, etc.) is in the React app and requires JavaScript. Light crawlers see near-empty content.",
+      "evidence": "crawl-summary.json page[0].word_count = 51",
+      "fix": "Add more substantive text to the #seo-static block for the homepage: product summary, key features, company description.",
+      "file": "scripts/prerender.mjs (ROUTES entry for /)",
+      "verify": "Rebuild and check dist/index.html seo-static word count > 150"
+    },
+    {
+      "id": "F10",
+      "severity": "P1",
+      "category": "sitemap",
+      "title": "Production sitemap missing 9 P0 intent pages",
+      "url": "https://asrax.in/sitemap.xml",
+      "observed": true,
+      "detail": "Production sitemap has only 8 URLs (original pages only). After P0 deploy, the sitemap will have 17 URLs. Currently Google cannot discover the intent pages via sitemap even if they were accessible.",
+      "evidence": "sitemap_discovery.py found 1 valid sitemap with 8 URLs. Local dist/sitemap.xml has 17 URLs.",
+      "fix": "Deploy P0 wave (resolves automatically — the new sitemap.xml is part of the dist/)",
+      "file": "public/sitemap.xml",
+      "verify": "After deploy: https://asrax.in/sitemap.xml must contain /paper-trading, /portfolio-tracker, etc."
+    },
+    {
+      "id": "F11",
+      "severity": "P1",
+      "category": "geo_ai",
+      "title": "Production llms.txt missing 9 P0 intent pages",
+      "url": "https://asrax.in/llms.txt",
+      "observed": true,
+      "detail": "Production llms.txt lists only the original 6 product pages. The 9 P0 intent pages are not discoverable by AI crawlers reading llms.txt.",
+      "evidence": "Fetched https://asrax.in/llms.txt — no /paper-trading, /portfolio-tracker, etc. Local dist/llms.txt has all P0 entries.",
+      "fix": "Deploy P0 wave (resolves automatically)",
+      "file": "public/llms.txt",
+      "verify": "After deploy: https://asrax.in/llms.txt must list all 9 P0 intent page URLs"
+    },
+    {
+      "id": "F12",
+      "severity": "P1",
+      "category": "content",
+      "title": "No analytics provider connected (beyond Cloudflare Web Analytics)",
+      "url": "https://asrax.in",
+      "observed": true,
+      "detail": "Cloudflare Web Analytics beacon is active (confirmed via beacon.min.js in HTML). However, no GA4 or Plausible has been wired to src/lib/analytics.ts events. Cloudflare Analytics is session-level only — it cannot track CTA clicks, app-link clicks, sign-up conversions, or funnel metrics.",
+      "evidence": "HTML source contains data-cf-beacon with token 842c92554b91491c96379be016db6d3d. analytics.ts emits only to window.dataLayer and custom events.",
+      "fix": "Select GA4 or Plausible and wire analytics.ts track() to the provider. VITE_ANALYTICS_ID env var is already defined.",
+      "file": "src/lib/analytics.ts, IMPLEMENTATION_TODO.md Phase 1",
+      "verify": "CTA clicks on /paper-trading appear in analytics dashboard within 5 minutes of wiring"
+    },
+    {
+      "id": "F13",
+      "severity": "P1",
+      "category": "content",
+      "title": "Prerendered nav does not link to P0 intent pages",
+      "url": "All prerendered HTML pages",
+      "observed": true,
+      "detail": "The seoBlock() nav in prerender.mjs lists: Home, About, Features, Careers, Subscription, AM Investment, Privacy Policy, Terms. It does not include any P0 intent pages. Static internal link equity from prerendered HTML to intent pages is zero.",
+      "evidence": "dist/index.html seo-static nav has no <a href='/paper-trading'> etc.",
+      "fix": "Add P0 intent page links to the links block in seoBlock() in prerender.mjs",
+      "file": "scripts/prerender.mjs",
+      "verify": "dist/index.html seo-static nav must contain <a href='/paper-trading'>"
+    },
+    {
+      "id": "F14",
+      "severity": "P2",
+      "category": "schema",
+      "title": "SoftwareApplication featureList missing from JSON-LD",
+      "url": "https://asrax.in/",
+      "observed": true,
+      "detail": "The SoftwareApplication schema on the homepage does not include featureList. AI crawlers reading schema to understand what AM Investment does see only a generic description. PLAN.md A5 specifies expanding featureList.",
+      "evidence": "dist/index.html JSON-LD: SoftwareApplication node has no featureList property",
+      "fix": "Add featureList array to the SoftwareApplication node in index.html with the 9 P0 capability names",
+      "file": "index.html",
+      "verify": "curl -s https://asrax.in | grep featureList must return a match"
+    },
+    {
+      "id": "F15",
+      "severity": "P2",
+      "category": "schema",
+      "title": "og:image on intent pages is generic homepage poster",
+      "url": "All 9 P0 intent pages",
+      "observed": true,
+      "detail": "prerender.mjs replaceMeta() replaces og:title, og:description, og:url but not og:image. All prerendered intent pages show asrax-handshake-poster.jpg as OG image. Twitter/LinkedIn link previews show the homepage video poster, not the page screenshot.",
+      "evidence": "dist/paper-trading/index.html: og:image = https://asrax.in/videos/asrax-handshake-poster.jpg",
+      "fix": "Add og:image replacement to replaceMeta() in prerender.mjs using the route's screenshot path",
+      "file": "scripts/prerender.mjs",
+      "verify": "dist/paper-trading/index.html og:image must be /assets/products/paper-trading.webp"
+    },
+    {
+      "id": "F16",
+      "severity": "P2",
+      "category": "technical",
+      "title": "No 404 route — soft-404 for unknown paths",
+      "url": "https://asrax.in/nonexistent-page",
+      "observed": true,
+      "detail": "Unknown paths return 200 with homepage HTML. Google may try to index these as valid pages. No React <Route path='*'> component exists to render a noindex 404 page.",
+      "evidence": "curl -sI https://asrax.in/nonexistent-xyz → HTTP 200",
+      "fix": "Add <Route path='*' element={<NotFound />} /> to App.tsx. NotFound component should include <meta name='robots' content='noindex'>",
+      "file": "src/App.tsx + new src/pages/NotFound.tsx",
+      "verify": "Navigate to /nonexistent → returns noindex page, not homepage content"
+    },
+    {
+      "id": "F17",
+      "severity": "P2",
+      "category": "technical",
+      "title": "Missing React key prop on Route map",
+      "url": "src/App.tsx:53",
+      "observed": true,
+      "detail": "P0_INTENTS.map((page) => <Route ... />) missing key prop. React console warning on each render.",
+      "evidence": "src/App.tsx line 53",
+      "fix": "Add key={page.path} to the Route element",
+      "file": "src/App.tsx",
+      "verify": "npm run dev, open browser console — no React key warning"
+    }
+  ],
+  "action_plan": {
+    "immediate": [
+      "F03: Fix market-overview.webp reference in intentPages.ts (5 min, blocks deploy)",
+      "F01: Add port_in_redirect off to nginx.conf (2 min, P0 production fix)",
+      "F05: Sync prerender.mjs descriptions to intentPages.ts (15 min)",
+      "F13: Add P0 intent page links to prerender seoBlock nav (10 min)",
+      "F05+F09: Add FAQPage JSON-LD to prerender.mjs (20 min)",
+      "Build + verify:seo + deploy"
+    ],
+    "post_deploy": [
+      "F04: Disable Cloudflare Email Address Obfuscation (Cloudflare dashboard)",
+      "F07: Add security headers (nginx.conf or Cloudflare Transform Rules)",
+      "F08: Confirm TLS auto-renewal (VPS certbot)",
+      "F10+F11: GSC: submit sitemap and request indexing for 9 P0 URLs",
+      "F12: Connect analytics provider (GA4 or Plausible) to analytics.ts"
+    ],
+    "wave_2": [
+      "F14: Add featureList to SoftwareApplication JSON-LD",
+      "F15: Add per-page og:image to prerender.mjs",
+      "F16: Add NotFound route with noindex",
+      "F09: Expand homepage seo-static word count",
+      "F17: Add key prop to Route map"
+    ]
+  }
+}

@@ -1,3 +1,5 @@
+import { track } from '../../lib/analytics';
+import { hdSrcSet } from '../../lib/images';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { useRef } from 'react';
 import { ArrowRight, BarChart3, PieChart, Wallet, LayoutDashboard } from 'lucide-react';
@@ -62,6 +64,7 @@ function FeatureRow({ feature, index }: { feature: FeatureItem; index: number })
         <div className="overflow-hidden rounded-2xl border border-white/15 bg-navy-900 shadow-[0_30px_80px_rgba(0,0,0,0.35),0_0_40px_rgba(56,189,248,0.08)]">
           <motion.img
             src={feature.image}
+            srcSet={hdSrcSet(feature.image)}
             alt={feature.title}
             className="h-auto w-full object-contain object-top will-change-transform"
             style={{ y: imgY, filter: 'brightness(1.14) contrast(1.06)' }}
@@ -77,7 +80,7 @@ function FeatureRow({ feature, index }: { feature: FeatureItem; index: number })
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.5, delay: 0.08 }}
         >
-          <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-electric-sky text-navy-950">
+          <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-electric-sky text-on-accent">
             <Icon className="h-6 w-6" aria-hidden />
           </div>
           <h3 className="font-display text-3xl font-bold tracking-tight">{feature.title}</h3>
@@ -86,6 +89,7 @@ function FeatureRow({ feature, index }: { feature: FeatureItem; index: number })
             href={APP_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => track('cta_click', { cta: 'open_in_app', location: 'features' })}
             className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-electric-sky hover:text-soft-cyan"
           >
             Open in app <ArrowRight className="h-4 w-4" />
