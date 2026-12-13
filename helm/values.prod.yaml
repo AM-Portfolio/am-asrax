@@ -18,6 +18,7 @@ ingress:
 
 env:
   NODE_ENV: "production"
+  CONTENT_ENABLED: "1"
 
 vault:
   secretPaths:
