@@ -7,6 +7,7 @@ import path from 'node:path';
 import { after, before, beforeEach, describe, it } from 'node:test';
 import { createApp } from '../app';
 import { createPagesHandler } from '../content/routes';
+import { notifyIndexNow } from '../content/indexnow';
 import { MemoryStore, type ContentStore, type PublicArticle } from '../content/store';
 import { article, jpeg } from './fixtures';
 
@@ -250,6 +251,34 @@ describe('feeds', () => {
     assert.ok(!body.includes('/news/stale'));
     assert.ok(!body.includes('a-blog-post'), 'blog posts are not news');
     assert.ok(body.includes('<news:title>Fresh</news:title>'));
+  });
+
+  it('the blog sitemap holds /blog and blog articles only', async () => {
+    await store.put(article({ id: 'n1', section: 'news', slug: 'only-news', title: 'Only news' }));
+    const { res, body } = await text('/blog-sitemap.xml');
+    assert.equal(res.status, 200);
+    assert.ok(body.includes('<loc>https://asrax.in/blog</loc>'));
+    assert.ok(body.includes('<loc>https://asrax.in/blog/rbi-holds-the-rate</loc>'));
+    assert.ok(!body.includes('/news/only-news'), 'news items are excluded from blog sitemap');
+  });
+
+  it('indexnow sends payload and never throws when the endpoint fails', async () => {
+    let sent: unknown = null;
+    const ok = await notifyIndexNow(['/blog/rbi-holds-the-rate'], {
+      fetchImpl: (async (_url: string | URL | Request, init?: RequestInit) => {
+        sent = JSON.parse(String(init?.body));
+        return new Response(null, { status: 202 });
+      }) as typeof fetch,
+    });
+    assert.equal(ok, true);
+    assert.deepEqual((sent as { urlList: string[] }).urlList, ['https://asrax.in/blog/rbi-holds-the-rate']);
+
+    const failed = await notifyIndexNow(['/blog/rbi-holds-the-rate'], {
+      fetchImpl: (async () => {
+        throw new Error('network down');
+      }) as typeof fetch,
+    });
+    assert.equal(failed, false);
   });
 });
 

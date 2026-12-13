@@ -1,6 +1,6 @@
 /** RSS and sitemaps. Everything shown is escaped as XML; addresses always use the canonical host. */
 import { SITE, articlePath, iso, xml } from './head';
-import type { ContentStore, PublicArticle } from './store';
+import type { ContentStore, PublicArticle, Section } from './store';
 
 const PAGE = 50;
 /** Stops a sitemap at 2,000 addresses until it is split into several files. */
@@ -37,10 +37,11 @@ ${rows}
 `;
 }
 
-export async function articleSitemap(store: ContentStore): Promise<string> {
-  const urls: { loc: string; lastmod?: string }[] = [{ loc: `${SITE}/blog` }, { loc: `${SITE}/news` }];
+async function sitemapXml(store: ContentStore, section?: Section): Promise<string> {
+  const roots = section ? [{ loc: `${SITE}/${section}` }] : [{ loc: `${SITE}/blog` }, { loc: `${SITE}/news` }];
+  const urls: { loc: string; lastmod?: string }[] = [...roots];
   for (let page = 1; page <= MAX_PAGES; page++) {
-    const { items, total } = await store.list({ page, perPage: PAGE });
+    const { items, total } = await store.list({ section, page, perPage: PAGE });
     for (const a of items) urls.push({ loc: `${SITE}${articlePath(a)}`, lastmod: iso(a.updatedAt) });
     if (page * PAGE >= total) break;
   }
@@ -50,6 +51,14 @@ export async function articleSitemap(store: ContentStore): Promise<string> {
 ${rows}
 </urlset>
 `;
+}
+
+export async function articleSitemap(store: ContentStore): Promise<string> {
+  return sitemapXml(store);
+}
+
+export async function blogSitemap(store: ContentStore): Promise<string> {
+  return sitemapXml(store, 'blog');
 }
 
 /** Only the last 48 hours of news: that is all a news sitemap may hold. */

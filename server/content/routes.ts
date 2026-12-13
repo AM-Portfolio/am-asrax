@@ -7,7 +7,7 @@ import path from 'node:path';
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
 import { CATEGORY_LABELS, PER_PAGE, SECTION_LABELS, isFiltered, listHref, parseListQuery, type SectionId } from '../../src/content/list-query';
 import { normalizePath } from '../site';
-import { articleSitemap, newsSitemap, rss } from './feeds';
+import { articleSitemap, blogSitemap, newsSitemap, rss } from './feeds';
 import { SITE, DEFAULT_IMAGE, articlePath, describe, mediaUrl, toCard } from './head';
 import { articleHtml, articleJsonLd, fill, goneHtml, listHtml, unavailableHtml } from './render';
 import type { ContentStore } from './store';
@@ -17,6 +17,7 @@ const ARTICLE = /^\/(blog|news)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/;
 const FEEDS: Record<string, { type: string }> = {
   '/rss.xml': { type: 'application/rss+xml; charset=utf-8' },
   '/sitemap-articles.xml': { type: 'application/xml; charset=utf-8' },
+  '/blog-sitemap.xml': { type: 'application/xml; charset=utf-8' },
   '/news-sitemap.xml': { type: 'application/xml; charset=utf-8' },
 };
 
@@ -117,6 +118,7 @@ export function createPagesHandler({ store, distDir, now = Date.now }: PagesOpti
     const body =
       pathname === '/rss.xml' ? await rss(store)
       : pathname === '/sitemap-articles.xml' ? await articleSitemap(store)
+      : pathname === '/blog-sitemap.xml' ? await blogSitemap(store)
       : await newsSitemap(store, now());
     res.status(200);
     res.setHeader('Content-Type', FEEDS[pathname].type);

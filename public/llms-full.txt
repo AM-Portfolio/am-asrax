@@ -37,6 +37,12 @@ A Free plan is available alongside paid plans. Current plan details: https://asr
 ## Guidance for comparing portfolio trackers
 A neutral checklist: https://asrax.in/portfolio-tracker-app-guide
 
+## Blog, News and Feeds
+- Blog: https://asrax.in/blog (guides and explainers on markets, personal finance, tax, regulation and the economy)
+- News: https://asrax.in/news (short, sourced market and economy reports)
+- RSS feed: https://asrax.in/rss.xml
+- Sitemaps: https://asrax.in/sitemap.xml, https://asrax.in/sitemap-articles.xml, https://asrax.in/blog-sitemap.xml, https://asrax.in/news-sitemap.xml
+
 ## Contact and legal
 - Email: admin@asrax.in
 - LinkedIn: https://www.linkedin.com/company/asrax-technologies-private-limited/

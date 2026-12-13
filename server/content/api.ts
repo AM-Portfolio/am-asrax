@@ -12,7 +12,8 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
 import { normalizePath } from '../site';
-import { describe } from './head';
+import { describe, SITE } from './head';
+import { notifyIndexNow } from './indexnow';
 import { createPagesHandler } from './routes';
 import {
   type Block,
@@ -415,6 +416,7 @@ export function createContentRouter({ store, token, now = Date.now }: ContentOpt
       throw new Invalid('slug', 'the address and the article disagree', 'address_mismatch');
     }
     const status = await store.put(stored);
+    void notifyIndexNow([`${SITE}/${section}/${slug}`, `${SITE}/${section}`]);
     send(res, status === 'created' ? 201 : 200, { status, path: `/${section}/${slug}`, revision: stored.revision });
   }
 
@@ -431,6 +433,7 @@ export function createContentRouter({ store, token, now = Date.now }: ContentOpt
     if (!(await store.remove(section as Section, slug))) {
       return send(res, 404, { code: 'not_found', message: 'nothing was published at this address' });
     }
+    void notifyIndexNow([`${SITE}/${section}/${slug}`, `${SITE}/${section}`]);
     send(res, 200, { status: 'removed', path: `/${section}/${slug}` });
   }
 

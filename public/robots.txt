@@ -6,3 +6,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://asrax.in/sitemap.xml
+Sitemap: https://asrax.in/sitemap-articles.xml
+Sitemap: https://asrax.in/blog-sitemap.xml
+Sitemap: https://asrax.in/news-sitemap.xml

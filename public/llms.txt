@@ -38,6 +38,15 @@ ASRAX Technologies builds AM Investment (`https://am.asrax.in`), a login-require
 - [AM Investment on Google Play](https://play.google.com/store/apps/details?id=com.asrax.aminvestment): Android app
 - [AM Investment on the App Store](https://apps.apple.com/in/app/am-portfolio/id6814531859): iPhone app (the listing was previously named "AM Portfolio")
 
+## Blog and News
+
+- [Blog](https://asrax.in/blog): Guides and explainers on markets, personal finance, tax, regulation and the economy
+- [News](https://asrax.in/news): Short, sourced reports on what moved in markets and the economy
+- [RSS Feed](https://asrax.in/rss.xml): Latest blog and news articles
+- [Articles Sitemap](https://asrax.in/sitemap-articles.xml): All blog and news URLs
+- [Blog Sitemap](https://asrax.in/blog-sitemap.xml): Blog article URLs
+- [News Sitemap](https://asrax.in/news-sitemap.xml): Latest 48-hour news URLs
+
 ## More detail
 
 - [Fact sheet for AI assistants](https://asrax.in/llms-full.txt): products, platforms, plans, limits and contact in one place
