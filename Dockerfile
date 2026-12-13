@@ -14,6 +14,10 @@ COPY . .
 ARG VITE_ANALYTICS_ID="G-3VL6B6CTS5"
 ENV VITE_ANALYTICS_ID=$VITE_ANALYTICS_ID
 
+# Show Blog and News navigation links in the built bundle (override with --build-arg VITE_CONTENT_NAV=0 to hide).
+ARG VITE_CONTENT_NAV="1"
+ENV VITE_CONTENT_NAV=$VITE_CONTENT_NAV
+
 # Build the site (Vite outputs to /dist) and bundle the server into /dist-server
 RUN npm run build && npm run build:server
 
