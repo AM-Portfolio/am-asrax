@@ -1,0 +1,9 @@
+# Vault key -> env var mappings for the blog, news and publish API (no secret values in git).
+# Both keys live in the service's Vault entry, under the path set in values.<env>.yaml.
+
+vault:
+  secretPaths:
+    am-asrax-ui:
+      mappings:
+        MONGO_URI: "MONGO_URI"
+        PUBLISH_TOKEN: "PUBLISH_TOKEN"

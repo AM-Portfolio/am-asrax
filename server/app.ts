@@ -7,7 +7,7 @@ export interface AppOptions {
   /** Sends X-Robots-Tag: noindex on every response (non-production). */
   noindex: boolean;
   /** Blog, news and content API routes; mounted before the static catch-all. */
-  content?: express.Router;
+  content?: express.RequestHandler;
 }
 
 export function createApp({ distDir, noindex, content }: AppOptions): express.Express {

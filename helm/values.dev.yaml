@@ -1,0 +1,16 @@
+# Dev overlay for the marketing site's blog, news and publish API.
+# The feature is off until CONTENT_ENABLED is "1"; the site is kept out of search engines.
+# Turning Vault on for this service is a gitops change (am-gitops dev/agents/am-asrax-ui.yaml
+# and overlays/dev/extra-am-asrax-ui.yaml); this file only says where the secrets live.
+
+vault:
+  secretPaths:
+    am-asrax-ui:
+      path: "apps/data/dev/services/am-asrax-ui"
+
+env:
+  NODE_ENV: "production"
+  NOINDEX: "1"
+  CONTENT_ENABLED: "0"
+  # Dev shares a database with other services, so the collections carry a prefix.
+  CONTENT_COLLECTION_PREFIX: "content_"
