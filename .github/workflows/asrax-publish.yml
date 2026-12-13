@@ -15,6 +15,7 @@ on:
       - "helm/**"
       - "Dockerfile"
       - "nginx.conf"
+      - "nginx-security-headers.conf"
       - ".github/workflows/**"
 
   pull_request:
@@ -31,6 +32,7 @@ on:
       - "helm/**"
       - "Dockerfile"
       - "nginx.conf"
+      - "nginx-security-headers.conf"
       - ".github/workflows/**"
 
   workflow_dispatch:

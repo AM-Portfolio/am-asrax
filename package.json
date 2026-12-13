@@ -11,8 +11,9 @@
     "preview": "vite preview",
     "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
     "lint": "tsc --noEmit",
-    "build:server": "esbuild server/index.ts --bundle --platform=node --target=node20 --format=cjs --outfile=dist-server/index.cjs",
-    "test:server": "node --import tsx --test server/test/*.test.ts"
+    "build:server": "esbuild server/index.ts --bundle --platform=node --target=node24 --format=cjs --outfile=dist-server/index.cjs",
+    "test:server": "node --import tsx --test server/test/*.test.ts",
+    "test": "npm run test:server"
   },
   "dependencies": {
     "@google/genai": "^1.29.0",

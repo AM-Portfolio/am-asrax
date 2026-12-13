@@ -1,5 +1,5 @@
 # ── Stage 1: Build ──────────────────────────────────────────────────────────
-FROM node:20-alpine AS build
+FROM node:24-alpine AS build
 
 WORKDIR /app
 
@@ -19,7 +19,7 @@ RUN npm run build && npm run build:server
 
 # ── Stage 2: Run ────────────────────────────────────────────────────────────
 # nginx.conf stays in the repo as the reference for server/; the previous image is the rollback.
-FROM node:20-alpine
+FROM node:24-alpine
 
 WORKDIR /app
 ENV NODE_ENV=production

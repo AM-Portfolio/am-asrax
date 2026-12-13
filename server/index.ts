@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { createApp } from './app';
+import { configureServer } from './serve';
 
 const port = Number(process.env.PORT) || 8080;
 const app = createApp({
@@ -8,15 +9,7 @@ const app = createApp({
 });
 
 const server = app.listen(port, () => console.log(`asrax site listening on ${port}`));
-
-// Access log on stdout, as nginx wrote one.
-server.on('request', (req, res) => {
-  res.on('finish', () => console.log(`${req.method} ${req.url} ${res.statusCode}`));
-});
-
-// Keep idle connections as long as nginx did, so the proxy in front never reuses a closed one.
-server.keepAliveTimeout = 75_000;
-server.headersTimeout = 76_000;
+configureServer(server);
 
 // As the container's first process, Node ignores SIGTERM unless it is handled.
 for (const signal of ['SIGTERM', 'SIGINT'] as const) {
