@@ -12,7 +12,7 @@ service:
   type: ClusterIP
   port: 8080
 
-# Health probe configuration for Nginx
+# Health probe configuration for the Node site server
 probes:
   port: 8080
   liveness:
@@ -24,11 +24,11 @@ probes:
     initialDelaySeconds: 5
     periodSeconds: 10
 
-# Resource requirements (Small frontend footprint)
+# Resource requirements (Node site server)
 resources:
   limits:
     cpu: 200m
-    memory: 256Mi
+    memory: 512Mi
   requests:
     cpu: 100m
     memory: 128Mi

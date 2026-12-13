@@ -14,21 +14,24 @@ COPY . .
 ARG VITE_ANALYTICS_ID="G-3VL6B6CTS5"
 ENV VITE_ANALYTICS_ID=$VITE_ANALYTICS_ID
 
-# Build the application (Vite outputs to /dist)
-RUN npm run build
+# Build the site (Vite outputs to /dist) and bundle the server into /dist-server
+RUN npm run build && npm run build:server
 
 # ── Stage 2: Run ────────────────────────────────────────────────────────────
-FROM nginx:stable-alpine
+# nginx.conf stays in the repo as the reference for server/; the previous image is the rollback.
+FROM node:20-alpine
 
-# Copy the build output from Stage 1 to Nginx's html directory
-COPY --from=build /app/dist /usr/share/nginx/html
+WORKDIR /app
+ENV NODE_ENV=production
 
-# Copy the custom Nginx configuration
-COPY nginx.conf /etc/nginx/nginx.conf
-COPY nginx-security-headers.conf /etc/nginx/security-headers.conf
+# The bundle holds its dependencies, so no node_modules here
+COPY --from=build /app/dist ./dist
+COPY --from=build /app/dist-server ./dist-server
+
+# Non-root (uid 1000); numeric so Kubernetes can check runAsNonRoot
+USER 1000
 
 # Expose port 8080
 EXPOSE 8080
 
-
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["node", "dist-server/index.cjs"]
