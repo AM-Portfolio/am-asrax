@@ -154,7 +154,7 @@ function article(raw: unknown): PublicArticle {
   };
 
   const id = need('id');
-  if (typeof id !== 'string' || !/^[^\s\u0000-\u001f\u007f]{1,200}$/u.test(id)) throw new Invalid('id', 'id must be 1 to 200 characters without spaces');
+  if (typeof id !== 'string' || !/^[^\s\u0000-\u001f\u007f]{1,200}$/u.test(id) || LONE_SURROGATE.test(id)) throw new Invalid('id', 'id must be 1 to 200 characters without spaces');
   const hash = need('hash');
   if (typeof hash !== 'string' || !/^[A-Za-z0-9._:-]{1,128}$/.test(hash)) throw new Invalid('hash', 'hash must be 1 to 128 letters, digits or . _ : -');
   const section = need('section');
@@ -487,6 +487,12 @@ export function createContentRouter({ store, token, now = Date.now }: ContentOpt
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Accept-Ranges', 'bytes');
 
+    // If-Match comes first (RFC 9110): strong comparison, so a weak tag never matches.
+    const must = req.headers['if-match'];
+    if (must && must.trim() !== '*' && !must.split(',').some((tag) => tag.trim() === etag)) {
+      return void res.status(412).end();
+    }
+
     const none = req.headers['if-none-match'];
     if (none && (none.trim() === '*' || none.split(',').some((tag) => tag.trim().replace(/^W\//, '') === etag))) {
       for (const [header, value] of Object.entries(caching)) res.setHeader(header, value);
@@ -498,7 +504,8 @@ export function createContentRouter({ store, token, now = Date.now }: ContentOpt
     let partial = false;
     const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? '');
     const ifRange = req.headers['if-range'];
-    if (range && (range[1] || range[2]) && (!ifRange || ifRange === etag)) {
+    // Range applies to GET only: HEAD reports the whole file.
+    if (req.method === 'GET' && range && (range[1] || range[2]) && (!ifRange || ifRange === etag)) {
       const [first, last] = [range[1], range[2]];
       if (!first) {
         const wanted = Number(last);

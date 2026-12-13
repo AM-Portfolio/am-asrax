@@ -124,9 +124,9 @@ describe('the key', () => {
     assert.equal(res.status, 401);
   });
 
-  test('is compared in constant time', () => {
+  test('is compared with timingSafeEqual', () => {
     const source = readFileSync(path.join(repo, 'server/content/api.ts'), 'utf8');
-    assert.match(source, /timingSafeEqual/);
+    assert.match(source, /timingSafeEqual\(digest\(given\), wanted\)/);
   });
 });
 
@@ -210,6 +210,7 @@ describe('publishing', () => {
     ['publishedAt', { publishedAt: '2026-12-10' }], ['publishedAt', { publishedAt: PUBLISHED * 1000 }],
     ['updatedAt', { updatedAt: PUBLISHED - 1 }],
     ['note', { note: 'x'.repeat(501) }], ['pinned', { pinned: 'yes' }],
+    ['id', { id: 'a\ud800b' }],
   ];
 
   test('every field a page will show is validated', async () => {
@@ -354,6 +355,12 @@ describe('media', () => {
     const head = await send(target, { method: 'HEAD' });
     assert.equal(head.headers['content-length'], '1000');
     assert.equal(head.body.length, 0);
+    const headRange = await send(target, { method: 'HEAD', headers: { range: 'bytes=0-99' } });
+    assert.equal(headRange.status, 200); // Range is for GET only
+    assert.equal(headRange.headers['content-length'], '1000');
+    const wrong = await send(target, { headers: { 'if-match': '"other"' } });
+    assert.equal(wrong.status, 412);
+    for (const ok of [whole.headers.etag!, '*']) assert.equal((await send(target, { headers: { 'if-match': ok } })).status, 200);
   });
 
   test('unknown media is the site\'s 404', async () => {

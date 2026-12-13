@@ -81,6 +81,13 @@ class FakeCollection {
     return { matchedCount: 1 };
   }
 
+  async updateOne(filter: Doc, update: { $set: Doc }) {
+    const at = this.docs().findIndex((other) => matches(other, filter));
+    if (at < 0) return { matchedCount: 0 };
+    this.rows[at] = BSON.serialize({ ...this.docs()[at], ...update.$set });
+    return { matchedCount: 1 };
+  }
+
   async deleteOne(filter: Doc) {
     const at = this.docs().findIndex((doc) => matches(doc, filter));
     if (at >= 0) this.rows.splice(at, 1);
@@ -242,6 +249,17 @@ for (const [name, make] of [['MemoryStore', () => new MemoryStore()], ['MongoSto
       assert.equal(await s.put(numbered(5, { section: 'news', pinned: true })), 'created');
       await s.patch('blog', 'slug-1', { pinned: false });
       assert.equal((await s.patch('blog', 'slug-4', { pinned: true })).pinned, true);
+    });
+
+    test('two patches to different fields both stay', async () => {
+      const s = store();
+      await s.put(article());
+      await Promise.all([
+        s.patch('blog', 'rbi-holds-the-rate', { category: 'tax' }),
+        s.patch('blog', 'rbi-holds-the-rate', { pinned: true }),
+      ]);
+      const row = (await s.get('blog', 'rbi-holds-the-rate')) as { category: string; pinned: boolean };
+      assert.deepEqual([row.category, row.pinned], ['tax', true]);
     });
 
     test('patch changes the category and keeps the rest', async () => {

@@ -122,6 +122,8 @@ abstract class Store implements ContentStore {
   protected abstract insert(row: Row): Promise<void>;
   /** Throws `concurrent_change` when `prev` is no longer what is stored. */
   protected abstract replace(prev: Row, next: Row): Promise<void>;
+  /** Changes only the named fields, so two edits to different fields both stay. Refused if the row moved on. */
+  protected abstract setFields(prev: Row, fields: Partial<Row>): Promise<void>;
   protected abstract livePinned(section: Section, exceptId: string): Promise<number>;
   protected abstract mediaUsed(name: string): Promise<boolean>;
   protected abstract hasMedia(name: string): Promise<boolean>;
@@ -200,7 +202,10 @@ abstract class Store implements ContentStore {
       }
       next.pinned = change.pinned;
     }
-    await this.replace(row, next);
+    const fields: Partial<PublicArticle> = {};
+    if (change.category !== undefined) fields.category = change.category;
+    if (change.pinned !== undefined) fields.pinned = change.pinned;
+    await this.setFields(row, fields);
     return next;
   }
 
@@ -241,6 +246,14 @@ export class MemoryStore extends Store {
       throw new ContentError('concurrent_change', 409, 'changed by another request');
     }
     this.rows.set(next.id, structuredClone(next));
+  }
+
+  protected async setFields(prev: Row, fields: Partial<Row>) {
+    const current = this.rows.get(prev.id);
+    if (!current || current.revision !== prev.revision || isMarker(current)) {
+      throw new ContentError('concurrent_change', 409, 'changed by another request');
+    }
+    Object.assign(current, structuredClone(fields));
   }
 
   private live(): PublicArticle[] {
@@ -336,7 +349,12 @@ export class MongoStore extends Store {
     if (!this.connection) {
       const attempt = (async () => {
         const db = await this.connect(this.uri);
-        await this.createIndexes(db);
+        try {
+          await this.createIndexes(db);
+        } catch (error) {
+          await (db as { client?: { close?: () => Promise<void> } }).client?.close?.().catch(() => {}); // do not leak the connection
+          throw error;
+        }
         return db;
       })();
       this.connection = attempt;
@@ -387,6 +405,11 @@ export class MongoStore extends Store {
     } catch (error) {
       throw duplicate(error) ? changed() : error;
     }
+  }
+
+  protected async setFields(prev: Row, fields: Partial<Row>) {
+    const result = await (await this.articles()).updateOne({ id: prev.id, revision: prev.revision, removed: null }, { $set: fields });
+    if (result.matchedCount === 0) throw changed();
   }
 
   protected async livePinned(section: Section, exceptId: string) {

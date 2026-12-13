@@ -174,7 +174,12 @@ export function staticSite(distDir: string): RequestHandler {
 
       res.sendFile(file, { root, etag: false, cacheControl: false, dotfiles: 'allow' }, (error) => {
         const failure = error as (Error & { status?: number; headers?: Record<string, string> }) | undefined;
-        if (!failure || res.headersSent) return;
+        if (!failure) return;
+        if (res.headersSent) {
+          // the first bytes are out: a client that left needs nothing; anything else closes the connection
+          if ((failure as { code?: string }).code !== 'ECONNABORTED') next(failure);
+          return;
+        }
         if (failure.status !== 412 && failure.status !== 416) return next(failure);
         // nginx adds cache headers to successful responses only
         res.removeHeader('Cache-Control');
