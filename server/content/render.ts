@@ -92,7 +92,6 @@ export function articleHtml(a: PublicArticle, related: Card[]): string {
     a.takeaways.length ? `<h2>Key takeaways</h2><ul>${a.takeaways.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '',
     body,
     a.note ? `<p><em>${esc(a.note)}</em></p>` : '',
-    `<h2>Sources</h2><ul>${a.sources.map((s) => `<li><a href="${esc(s.url)}" rel="nofollow noopener noreferrer">${esc(s.title || s.publisher)}</a> (${esc(s.publisher)})</li>`).join('')}</ul>`,
     `<p><small>${NOT_ADVICE}</small></p>`,
     related.length ? `<h2>More in ${esc(CATEGORY_LABELS[a.category])}</h2><ul>${related.map(cardHtml).join('')}</ul>` : '',
   ].join('\n');

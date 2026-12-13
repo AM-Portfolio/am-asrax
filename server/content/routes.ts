@@ -24,7 +24,7 @@ const PAGE_CACHE = 'public, max-age=60';
 const FEED_CACHE = 'public, max-age=300';
 
 const LEDE: Record<SectionId, string> = {
-  blog: 'Guides and explainers on markets, money, tax and the economy, each with its sources.',
+  blog: 'Guides and explainers on markets, money, tax and the economy.',
   news: 'Short, sourced reports on what moved in markets and the economy.',
 };
 
@@ -98,6 +98,7 @@ export function createPagesHandler({ store, distDir, now = Date.now }: PagesOpti
     }
     const sameCategory = await store.list({ section, category: found.category, page: 1, perPage: 4 });
     const related = sameCategory.items.filter((a) => a.id !== found.id).slice(0, 3).map(toCard);
+    const { sources: _sources, ...publicArticle } = found;
     const html = fill(await shell(), {
       title: `${found.title} | ASRAX`,
       description: found.description,
@@ -107,7 +108,7 @@ export function createPagesHandler({ store, distDir, now = Date.now }: PagesOpti
       type: 'article',
       jsonLd: articleJsonLd(found),
       staticHtml: articleHtml(found, related),
-      data: { kind: 'article', path: `/${section}/${slug}${search ? `?${search}` : ''}`, article: found, related },
+      data: { kind: 'article', path: `/${section}/${slug}${search ? `?${search}` : ''}`, article: publicArticle, related },
     });
     send(res, 200, html, PAGE_CACHE);
   }

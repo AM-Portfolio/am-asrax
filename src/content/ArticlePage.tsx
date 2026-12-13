@@ -65,13 +65,7 @@ export default function ArticlePage({ section }: { section: SectionId }) {
           {a.note && <p className="mt-6 rounded-xl bg-[#fff8e6] p-4 text-sm text-[#7a5b00]">{a.note}</p>}
 
           <section className="mt-10 border-t border-[#e3e6f0] pt-6">
-            <h2 className="text-lg font-bold">Sources</h2>
-            <ul className="mt-3 space-y-1.5 text-sm">
-              {a.sources.map((s) => (
-                <li key={s.url}><a href={s.url} target="_blank" rel="nofollow noopener noreferrer" className="font-medium text-[#4f46e5] hover:underline">{s.title || s.publisher}</a> <span className="text-[#7a8099]">({s.publisher})</span></li>
-              ))}
-            </ul>
-            <p className="mt-4 text-xs text-[#7a8099]">General information, not investment advice.</p>
+            <p className="text-xs text-[#7a8099]">General information, not investment advice.</p>
           </section>
         </article>
 

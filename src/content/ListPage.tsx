@@ -7,7 +7,7 @@ import { readEmbedded, type ListData } from './embedded';
 import { CATEGORY_IDS, CATEGORY_LABELS, PER_PAGE, SECTION_LABELS, listHref, parseListQuery, type SectionId } from './list-query';
 
 const LEDE: Record<SectionId, string> = {
-  blog: 'Guides and explainers on markets, money, tax and the economy, each with its sources.',
+  blog: 'Guides and explainers on markets, money, tax and the economy.',
   news: 'Short, sourced reports on what moved in markets and the economy.',
 };
 

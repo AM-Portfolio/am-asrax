@@ -74,7 +74,7 @@ const jsonLd = (html: string) =>
   [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).filter((l) => l['@type'] !== 'Organization'); // the site's own block stays
 
 describe('article page', () => {
-  it('holds the navigation, the full text, the sources and the head tags, and replaces the home shell', async () => {
+  it('holds the navigation, the full text and the head tags, hides sources, and replaces the home shell', async () => {
     const { res, body } = await text('/blog/rbi-holds-the-rate');
     assert.equal(res.status, 200);
     assert.match(res.headers.get('content-type')!, /^text\/html/);
@@ -82,9 +82,11 @@ describe('article page', () => {
     assert.match(body, /<title>RBI holds the rate \| ASRAX<\/title>/);
     assert.equal(meta(body, /<link rel="canonical" href="([^"]+)"/), 'https://asrax.in/blog/rbi-holds-the-rate');
     assert.equal(meta(body, /<meta name="description" content="([^"]+)"/), 'What the decision means for savers.');
-    for (const part of ['<nav aria-label="Site">', '<h1>RBI holds the rate</h1>', '<h2>What happened</h2>', '<p>The bank kept the rate unchanged.</p>', '<li>Deposits</li>', 'https://www.rbi.org.in/press', 'not investment advice']) {
+    for (const part of ['<nav aria-label="Site">', '<h1>RBI holds the rate</h1>', '<h2>What happened</h2>', '<p>The bank kept the rate unchanged.</p>', '<li>Deposits</li>', 'not investment advice']) {
       assert.ok(body.includes(part), part);
     }
+    assert.ok(!body.includes('<h2>Sources</h2>'), 'sources heading is hidden');
+    assert.ok(!body.includes('https://www.rbi.org.in/press'), 'source url is hidden');
     assert.ok(!body.includes('Home headline'), 'home block is gone');
     assert.ok(!body.includes('FAQPage'), 'home FAQ data is gone');
     assert.ok(!body.includes('home description') && !body.includes('ASRAX home'));
