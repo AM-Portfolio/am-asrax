@@ -57,7 +57,31 @@ export default function ListPage({ section }: { section: SectionId }) {
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
           <p className="text-sm font-semibold uppercase tracking-wide text-[#4f46e5]">ASRAX {label}</p>
           <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">{label}</h1>
-          <p className="mt-3 max-w-2xl text-lg text-[#5a6078]">{LEDE[section]}</p>
+          <div className="mt-5 flex flex-wrap gap-3" role="navigation" aria-label="Content sections">
+            <Link
+              to="/blog"
+              aria-current={section === 'blog' ? 'page' : undefined}
+              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition ${section === 'blog' ? 'border-[#4f46e5] bg-[#4f46e5] text-[#ffffff]' : 'border-[#d9dce8] bg-[#ffffff] text-[#3a4058] hover:border-[#4f46e5] hover:text-[#4f46e5]'}`}
+            >
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              </svg>
+              Blog
+            </Link>
+            <Link
+              to="/news"
+              aria-current={section === 'news' ? 'page' : undefined}
+              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition ${section === 'news' ? 'border-[#4f46e5] bg-[#4f46e5] text-[#ffffff]' : 'border-[#d9dce8] bg-[#ffffff] text-[#3a4058] hover:border-[#4f46e5] hover:text-[#4f46e5]'}`}
+            >
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                <path d="M18 14h-8" />
+                <path d="M15 18h-5" />
+                <path d="M10 6h8v4h-8V6Z" />
+              </svg>
+              News
+            </Link>
+          </div>
 
           <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <nav aria-label="Categories" className="flex flex-wrap gap-2">
