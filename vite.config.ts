@@ -16,6 +16,11 @@ export default defineConfig(({mode}) => {
       },
     },
     server: {
+      // Blog and news data comes from the Node server (npm run build:server; CONTENT_ENABLED=1).
+      proxy: {
+        '/content-api': `http://127.0.0.1:${process.env.CONTENT_PROXY_PORT || 8099}`,
+        '/content-media': `http://127.0.0.1:${process.env.CONTENT_PROXY_PORT || 8099}`,
+      },
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',

@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { APP_URL } from '../landing/content/products';
 import { track } from '../lib/analytics';
 import { SHOWCASE_FEATURES, featurePath, hasOwnPage } from '../landing/content/featureShowcase';
+import { CONTENT_NAV } from '../content/embedded';
 
 const FEATURE_PAGE_PATHS = new Set(SHOWCASE_FEATURES.filter((f) => hasOwnPage(f.id)).map((f) => featurePath(f.id)));
 
@@ -16,6 +17,7 @@ const links: { name: string; path: string }[] = [
   { name: 'Home', path: '/' },
   { name: 'About', path: '/about' },
   { name: 'Features', path: '/features' },
+  ...(CONTENT_NAV ? [{ name: 'Blog', path: '/blog' }, { name: 'News', path: '/news' }] : []),
   { name: 'Careers', path: '/careers' },
 ];
 

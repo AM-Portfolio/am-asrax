@@ -4,11 +4,12 @@ import { contentFromEnv } from './content/api';
 import { configureServer } from './serve';
 
 const port = Number(process.env.PORT) || 8080;
+const distDir = path.resolve(process.env.DIST_DIR || 'dist');
 const app = createApp({
-  distDir: path.resolve(process.env.DIST_DIR || 'dist'),
+  distDir,
   noindex: process.env.NOINDEX === '1',
   // Blog, news and the publish API; off unless CONTENT_ENABLED=1.
-  content: contentFromEnv(),
+  content: contentFromEnv(process.env, distDir),
 });
 
 const server = app.listen(port, () => console.log(`asrax site listening on ${port}`));

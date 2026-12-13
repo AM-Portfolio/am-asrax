@@ -12,6 +12,8 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
 import { normalizePath } from '../site';
+import { describe } from './head';
+import { createPagesHandler } from './routes';
 import {
   type Block,
   CATEGORIES,
@@ -306,15 +308,6 @@ function refuse(req: Request, res: Response, status: number, body: unknown, head
   req.on('close', finish);
 }
 
-/** Error text for the log, without an address that may carry a password. */
-function describe(error: unknown): string {
-  const e = error as { name?: string; code?: string | number; message?: string };
-  const message = String(e?.message ?? error)
-    .replace(/[a-z][a-z0-9+.-]*:\/\/\S+/gi, '<address>')
-    .slice(0, 200);
-  return `${e?.name ?? 'Error'}${e?.code ? ` ${e.code}` : ''}: ${message}`;
-}
-
 function fail(res: Response, error: unknown) {
   if (res.headersSent) return void res.destroy();
   if (error instanceof Invalid) return send(res, 400, { code: error.code, field: error.field, message: error.message });
@@ -590,12 +583,16 @@ function unavailable(): ContentStore {
  * The content routes, or undefined (no routes at all) unless CONTENT_ENABLED is exactly 1.
  * Without a database address the routes answer 503; without a key every write is refused.
  */
-export function contentFromEnv(env: Record<string, string | undefined> = process.env): RequestHandler | undefined {
+export function contentFromEnv(env: Record<string, string | undefined> = process.env, distDir?: string): RequestHandler | undefined {
   if (env.CONTENT_ENABLED !== '1') return undefined;
   const token = (env.PUBLISH_TOKEN ?? '').trim();
   const uri = (env.MONGO_URI ?? '').trim();
   if (!token) console.warn('content: PUBLISH_TOKEN is not set; no write will be accepted');
   if (!uri) console.warn('content: MONGO_URI is not set; content answers 503');
   const store = uri ? new MongoStore(uri, driverConnect(env.MONGO_DB?.trim()), env.CONTENT_COLLECTION_PREFIX?.trim() ?? '') : unavailable();
-  return createContentRouter({ store, token });
+  const api = createContentRouter({ store, token });
+  if (!distDir) return api;
+  // The API first; whatever it does not own may be a blog or news page.
+  const pages = createPagesHandler({ store, distDir });
+  return (req, res, next) => api(req, res, (error?: unknown) => (error ? next(error) : pages(req, res, next)));
 }

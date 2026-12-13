@@ -21,6 +21,8 @@ import ConsentBanner from './components/ConsentBanner';
 import StickyMobileCta from './components/StickyMobileCta';
 import AmiCompanion from './components/AmiCompanion';
 import GlobalMotion from './components/GlobalMotion';
+import ListPage from './content/ListPage';
+import ArticlePage from './content/ArticlePage';
 
 const SECTION_PATHS = new Set(['about', 'features', 'careers']);
 
@@ -91,6 +93,10 @@ function AppContent() {
               <Route path={featurePath(f.id)} element={<FeaturePage feature={f} />} />
             </Fragment>
           ))}
+          <Route path="/blog" element={<ListPage section="blog" />} />
+          <Route path="/blog/:slug" element={<ArticlePage section="blog" />} />
+          <Route path="/news" element={<ListPage section="news" />} />
+          <Route path="/news/:slug" element={<ArticlePage section="news" />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/subscription" element={<Subscription />} />
           <Route path="/download" element={<Download />} />

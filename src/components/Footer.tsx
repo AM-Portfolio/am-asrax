@@ -4,6 +4,7 @@ import { SOCIALS } from '../lib/social';
 import StoreBadges from './StoreBadges';
 import { ANALYTICS_ENABLED } from '../lib/analytics';
 import { OPEN_CONSENT_EVENT } from './ConsentBanner';
+import { CONTENT_NAV } from '../content/embedded';
 
 export const LINKEDIN_URL =
   'https://www.linkedin.com/company/asrax-technologies-private-limited/';
@@ -33,6 +34,7 @@ const COLUMNS: { title: string; links: { label: string; to: string; external?: b
     title: 'Company',
     links: [
       { label: 'About', to: '/about' },
+      ...(CONTENT_NAV ? [{ label: 'Blog', to: '/blog' }, { label: 'News', to: '/news' }] : []),
       { label: 'Careers', to: '/careers' },
       { label: 'FAQ', to: '/#faq' },
       { label: 'Contact', to: 'mailto:admin@asrax.in', external: true },
