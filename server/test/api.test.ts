@@ -563,4 +563,13 @@ describe('CONTENT_ENABLED', () => {
       ['PUBLISH_TOKEN', 'PUBLISH_TOKEN'],
     ]);
   });
+
+  test('allowWrites=false blocks PUT, PATCH and DELETE even with a valid key while keeping GET', async () => {
+    const store = new MemoryStore();
+    const send = await listen(createContentRouter({ store, token: TOKEN, allowWrites: false }));
+    assert.equal((await send('/content-api/articles')).status, 200);
+    assert.equal((await send(ADDRESS, { method: 'PUT', key: TOKEN, json: article() })).status, 404);
+    assert.equal((await send(ADDRESS, { method: 'PATCH', key: TOKEN, json: { pinned: true } })).status, 404);
+    assert.equal((await send(ADDRESS, { method: 'DELETE', key: TOKEN })).status, 404);
+  });
 });

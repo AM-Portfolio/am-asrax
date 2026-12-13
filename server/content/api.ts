@@ -380,9 +380,11 @@ export interface ContentOptions {
   token: string;
   /** Milliseconds; replaced in tests. */
   now?: () => number;
+  /** Whether PUT/PATCH/DELETE are enabled on this router (false on public ingress). */
+  allowWrites?: boolean;
 }
 
-export function createContentRouter({ store, token, now = Date.now }: ContentOptions): RequestHandler {
+export function createContentRouter({ store, token, now = Date.now, allowWrites = true }: ContentOptions): RequestHandler {
   const wanted = digest(token);
   const writes: number[] = [];
 
@@ -550,6 +552,9 @@ export function createContentRouter({ store, token, now = Date.now }: ContentOpt
 
     // The key comes first for every write, whatever it is aimed at.
     const write = WRITE_METHODS.has(req.method);
+    if (write && !allowWrites) {
+      return send(res, 404, { code: 'not_found', message: 'no such address' });
+    }
     if (write && !authorised(req)) {
       return refuse(req, res, 401, { code: 'unauthorized', message: 'a valid key is required' }, { 'WWW-Authenticate': 'Bearer' });
     }
@@ -586,6 +591,25 @@ function unavailable(): ContentStore {
  * The content routes, or undefined (no routes at all) unless CONTENT_ENABLED is exactly 1.
  * Without a database address the routes answer 503; without a key every write is refused.
  */
+export function contentServersFromEnv(
+  env: Record<string, string | undefined> = process.env,
+  distDir?: string,
+): { publicHandler?: RequestHandler; internalHandler?: RequestHandler } {
+  if (env.CONTENT_ENABLED !== '1') return {};
+  const token = (env.PUBLISH_TOKEN ?? '').trim();
+  const uri = (env.MONGO_URI ?? '').trim();
+  if (!token) console.warn('content: PUBLISH_TOKEN is not set; no write will be accepted');
+  if (!uri) console.warn('content: MONGO_URI is not set; content answers 503');
+  const store = uri ? new MongoStore(uri, driverConnect(env.MONGO_DB?.trim()), env.CONTENT_COLLECTION_PREFIX?.trim() ?? '') : unavailable();
+  const internalHandler = createContentRouter({ store, token, allowWrites: true });
+  const publicApi = createContentRouter({ store, token, allowWrites: false });
+  if (!distDir) return { publicHandler: publicApi, internalHandler };
+  const pages = createPagesHandler({ store, distDir });
+  const publicHandler: RequestHandler = (req, res, next) =>
+    publicApi(req, res, (error) => (error ? next(error) : pages(req, res, next)));
+  return { publicHandler, internalHandler };
+}
+
 export function contentFromEnv(env: Record<string, string | undefined> = process.env, distDir?: string): RequestHandler | undefined {
   if (env.CONTENT_ENABLED !== '1') return undefined;
   const token = (env.PUBLISH_TOKEN ?? '').trim();
