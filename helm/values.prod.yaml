@@ -18,3 +18,8 @@ ingress:
 
 env:
   NODE_ENV: "production"
+
+vault:
+  secretPaths:
+    am-asrax-ui:
+      path: "apps/data/prod/services/am-asrax-ui"
