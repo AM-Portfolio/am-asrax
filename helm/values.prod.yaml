@@ -24,3 +24,7 @@ vault:
   secretPaths:
     am-asrax-ui:
       path: "apps/data/prod/services/am-asrax-ui"
+
+# The publish API listens on 8081; only other pods reach it (mkt-agent). Not on the ingress.
+internalService:
+  port: 8081
